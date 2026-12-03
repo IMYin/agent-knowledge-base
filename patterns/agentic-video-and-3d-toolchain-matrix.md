@@ -14,6 +14,7 @@ tags:
 summary: "面向视频生成、手绘/作画动效、智能剪辑、盲超分、Web 3D/Blender 双模自动化与跨宿主 Skill 编译分发的全栈选型矩阵、架构边界及实测避坑指南。"
 sources:
   - "../repos/browser-use__video-use.md"
+  - "../repos/xinntao__Real-ESRGAN.md"
   - "../repos/mrdoob__three.js.md"
   - "../repos/pbakaus__impeccable.md"
   - "../repos/Nutlope__hallmark.md"
@@ -52,7 +53,7 @@ visibility: "public"
 | **2D 手绘与作画特效** | `rough-stuff/rough@56a2762` | `Generator -> OpSet[] -> Canvas/SVG` IR + 双笔弓形抖动 + 6 种扫描线填充 | 科普黑板图解、图表草图、Excalidraw 风格动画 | 纯静态帧几何库（动画按固定周期调 `seed` 做可控沸腾）；`DotFiller` 未走种子 PRNG |
 | **Agent 自动剪辑** | [`browser-use/video-use@43cfc56`](../repos/browser-use__video-use.md) | `-60 dBFS` 静音门 + 10× 词级压缩 `takes_packed.md` + 5 阶段确定性 FFmpeg 渲染 | 口播/教程粗剪、无人值守 CLI 自动加字幕/HDR 映射/调色/混音 | 强绑定 ElevenLabs Scribe；非 0 号音轨 `.trackN.json` 与字幕查找路径存在错配隐患 |
 | **Agent 自动剪辑** | `Forward-Future/scarlet@fcb077e` | Tauri 2 + Node SEA + 有理数 `TimeMap` Rebase + `side_check_slots` + 分段缓存 | 人类审校 + 多 Agent 并发精剪交互式桌面工作站 | 强绑定本地桌面 CLI（Claude/Codex/Gemini）；局部拒撤 `replayHistoryEdit` 限 4 类 Op |
-| **盲超分辨率修复** | `xinntao/Real-ESRGAN@a4abfb2` | `RRDBNet`（重型静态）vs `SRVGGNetCompact`（视频轻型 LR 卷积）+ 二阶退化 | 旧素材/低清渲染升频至 1080p/4K（强烈建议卸载 Colab L4 GPU） | 默认 `tile=0` 易 OOM 且异常捕获有 Bug；逐帧推理无时序防闪；`bgr24` 裸管道易成 4K 瓶颈 |
+| **盲超分辨率修复** | [`xinntao/Real-ESRGAN@a4abfb2`](../repos/xinntao__Real-ESRGAN.md) | `RRDBNet`（重型静态）vs `SRVGGNetCompact`（视频轻型 LR 卷积）+ 二阶退化 | 旧素材/低清渲染升频至 1080p/4K（强烈建议卸载 Colab L4 GPU） | 默认 `tile=0` 易 OOM 且异常捕获有 Bug；逐帧推理无时序防闪；`bgr24` 裸管道易成 4K 瓶颈 |
 | **Web 3D 与 Blender** | [`mrdoob/three.js@940edbc`](../repos/mrdoob__three.js.md) · `ahujasid/mcp-for-blender@a5a8acf` · `EL4CTEO/blender-skills@1a1cc6c` | Three.js `Timer`+`WebGPURenderer`；MCP 单 Timer 桥；Blender 5.x 无头 `@@JSON@@` 契约 | 浏览器物理光追视频（Three.js）；实时探索建模（MCP）与批量装配/换装/QA（Headless） | `mcp-for-blender` 禁无头且**必设 `DISABLE_TELEMETRY=true`**；Blender 5.x 动画改用 Slotted Actions |
 | **跨宿主 Skill 编排** | `remotion-dev/skills@a3f4098` · [`pbakaus/impeccable@2fc5e14`](../repos/pbakaus__impeccable.md) · [`Nutlope/hallmark@04977e1`](../repos/Nutlope__hallmark.md) · `greensock/gsap-skills@aed9cfd` | 路由+嵌入式编译、22 宿主生成器、`token-budget.json` 与 `SKILL.md <= 19 KB` 硬顶 | 构建高信噪比、跨 Claude/Codex/Cursor/Antigravity/Copilot 发布的领域技能包 | Claude 插件上限 `512` 文件 / `256 KiB`；共享团队规则须压在 `<= 40` 行内防止效率腰斩 |
 
@@ -101,5 +102,5 @@ visibility: "public"
 
 ## 源码锚点与参考
 
-- 源码实例：`remotion-dev/remotion@53975c8` · `remotion-dev/skills@a3f4098` · `heygen-com/hyperframes@7c217d9` · `motion-canvas/motion-canvas@7b91435` · `JDhruv14/line-art-animation@c43d698` · `finktheartist/sakuga-vfx@c3dabb1` · `rough-stuff/rough@56a2762` · [`browser-use/video-use@43cfc56`](../repos/browser-use__video-use.md) · `Forward-Future/scarlet@fcb077e` · `xinntao/Real-ESRGAN@a4abfb2` · [`mrdoob/three.js@940edbc`](../repos/mrdoob__three.js.md) · `ahujasid/mcp-for-blender@a5a8acf` · `EL4CTEO/blender-skills@1a1cc6c` · [`pbakaus/impeccable@2fc5e14`](../repos/pbakaus__impeccable.md) · [`Nutlope/hallmark@04977e1`](../repos/Nutlope__hallmark.md) · `greensock/gsap-skills@aed9cfd`
+- 源码实例：`remotion-dev/remotion@53975c8` · `remotion-dev/skills@a3f4098` · `heygen-com/hyperframes@7c217d9` · `motion-canvas/motion-canvas@7b91435` · `JDhruv14/line-art-animation@c43d698` · `finktheartist/sakuga-vfx@c3dabb1` · `rough-stuff/rough@56a2762` · [`browser-use/video-use@43cfc56`](../repos/browser-use__video-use.md) · `Forward-Future/scarlet@fcb077e` · [`xinntao/Real-ESRGAN@a4abfb2`](../repos/xinntao__Real-ESRGAN.md) · [`mrdoob/three.js@940edbc`](../repos/mrdoob__three.js.md) · `ahujasid/mcp-for-blender@a5a8acf` · `EL4CTEO/blender-skills@1a1cc6c` · [`pbakaus/impeccable@2fc5e14`](../repos/pbakaus__impeccable.md) · [`Nutlope/hallmark@04977e1`](../repos/Nutlope__hallmark.md) · `greensock/gsap-skills@aed9cfd`
 - 2026-11-28 增补：[papercraft-threejs-diorama-film-and-webcodecs-capture](papercraft-threejs-diorama-film-and-webcodecs-capture.md) · [`xikhar/papercraft@30e9aaf`](../repos/xikhar__papercraft.md)（Agent Skill 形态的 three.js 纸艺短片工具链：Skill 固化质感 + Agent 现写场景）

@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![KB Lint](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml/badge.svg)](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml)
-![Coverage](https://img.shields.io/badge/KB-5%20Guides%20%C2%B7%209%20Patterns%20%C2%B7%2018%20Repo%20Audits-teal)
+![Coverage](https://img.shields.io/badge/KB-6%20Guides%20%C2%B7%2011%20Patterns%20%C2%B7%2022%20Repo%20Audits-teal)
 
 A source-verified engineering knowledge base for AI coding agents and engineers—distilling commit-anchored open-source repository audits, failure-mode postmortems, and cross-project architectural patterns into an agent-ready playbook.
 
@@ -78,14 +78,20 @@ python3 scripts/check-kb.py
 - **Pattern**: [Local Agent Memory, Second Brain & Prefix Caching](./patterns/local-agent-memory-second-brain-and-prefix-caching.md)
 - **Audited Repos**: [`MemPalace/mempalace`](./repos/MemPalace__mempalace.md) · [`basicmachines-co/basic-memory`](./repos/basicmachines-co__basic-memory.md) · [`huytieu/COG-second-brain`](./repos/huytieu__COG-second-brain.md)
 
+### 6. Cloud GPU Offload, Zero-Drift Rough-Cut & 4K60 Mastering
+- **Guide**: [Cloud GPU Offload & 4K60 Mastering: Inverted-Funnel Cuts, In-VRAM Downscaling & Forced Teardown](./guides/cloud-gpu-offload-and-4k60-mastering.md)
+- **Patterns**: [Low-Cost AI Video Assembly & Cloud 4K60 Mastering](./patterns/low-cost-ai-video-assembly-and-cloud-4k60-mastering.md) · [Headless Colab GPU Offload & ComfyUI Video Relay](./patterns/colab-gpu-offload-and-headless-comfyui-video-pipeline.md)
+- **Audited Repos**: [`FFmpeg/FFmpeg`](./repos/FFmpeg__FFmpeg.md) · [`xinntao/Real-ESRGAN`](./repos/xinntao__Real-ESRGAN.md) · [`hzwer/Practical-RIFE`](./repos/hzwer__Practical-RIFE.md) · [`googlecolab/google-colab-cli`](./repos/googlecolab__google-colab-cli.md)
+
 ---
 
-## Audited Repositories (18)
+## Audited Repositories (22)
 
 | Repository | Pinned Commit | Engineering Summary | Source Audit |
 |---|---|---|---|
 | [`0xpratzyy/dissect`](https://github.com/0xpratzyy/dissect) | `66993ef` | Video reverse-engineering toolkit with frame-exact CV/audio measurement, contradiction-checked blueprints, and 100-point rebuild scoring. | [Audit](./repos/0xpratzyy__dissect.md) |
 | [`2akouwu/reverify`](https://github.com/2akouwu/reverify) | `f32ea84` | Zero-dep Python MCP/CLI claim verifier with CORE anti-gaming weights, Unicorn/Z3/angr tiers, SHA-256 ledger, and summary-free context rollover. | [Audit](./repos/2akouwu__reverify.md) |
+| [`FFmpeg/FFmpeg`](https://github.com/FFmpeg/FFmpeg) | `64b26fd` | Core multimedia engine powering frame-boundary cuts, `qsin` crossfades, Lanczos scaling, `h264_nvenc` piping, EBU R128 loudness QA, and `tmix` motion blur. | [Audit](./repos/FFmpeg__FFmpeg.md) |
 | [`JuneYaooo/rea-video`](https://github.com/JuneYaooo/rea-video) | `0d0d1e1` | Video-forensics planner fusing kinematics checks and Bayesian VLM scoring to classify 11 visual sources into tiered `VIDEO.md` packs. | [Audit](./repos/JuneYaooo__rea-video.md) |
 | [`MemPalace/mempalace`](https://github.com/MemPalace/mempalace) | `87ae502` | Local-first verbatim AI memory (`sqlite_exact`, 3-tool light MCP, temporal KG); audited for Antigravity JSONL & CJK tokenization gaps. | [Audit](./repos/MemPalace__mempalace.md) |
 | [`MengTo/Skills`](https://github.com/MengTo/Skills) | `8b526e8` | 223 Markdown frontend and motion skills enforcing anti-slop subtraction gates, quantitative design tokens, and sandboxed demo checks. | [Audit](./repos/MengTo__Skills.md) |
@@ -97,11 +103,14 @@ python3 scripts/check-kb.py
 | [`finiking/model-lab`](https://github.com/finiking/model-lab) | `71e379c` | Single-file WebGL A/B benchmark arena plus source audits of Chongqing 8D dioramas covering Metal ANGLE NaN guards and draw-call batching. | [Audit](./repos/finiking__model-lab.md) |
 | [`google-gemini/demolab`](https://github.com/google-gemini/demolab) | `6a5e364` | 13-file Apache-2.0 multi-host plugin tuning Gemini 4 research and anti-slop UI via 16KB Markdown budgets, without scripts or linters. | [Audit](./repos/google-gemini__demolab.md) |
 | [`google/elephant-goldfish-model`](https://github.com/google/elephant-goldfish-model) | `4693375` | Google's Elephant-Goldfish plugin separating stateful builder context from zero-history read-only reviewers across 7+ hosts via trace probes. | [Audit](./repos/google__elephant-goldfish-model.md) |
+| [`googlecolab/google-colab-cli`](https://github.com/googlecolab/google-colab-cli) | `7370b25` | Official Apache-2.0 CLI exposing Colab GPUs/TPUs over Jupyter & SSH WebSocket tunnels with idempotent retry backoff and guaranteed `_teardown()`. | [Audit](./repos/googlecolab__google-colab-cli.md) |
 | [`huytieu/COG-second-brain`](https://github.com/huytieu/COG-second-brain) | `144c7a3` | Pure-Markdown Obsidian+Git vault & 43-skill/10-agent multi-host pack (not an MCP server); strong V-model/CRM patterns, heavy bloat & doc drift. | [Audit](./repos/huytieu__COG-second-brain.md) |
+| [`hzwer/Practical-RIFE`](https://github.com/hzwer/Practical-RIFE) | `bbfd2ea` | Arbitrary-timestep IFNet optical-flow interpolator supporting 2-frame `2:3` 60fps cadence, SSIM cut protection, and `256px` mirror padding. | [Audit](./repos/hzwer__Practical-RIFE.md) |
 | [`karpathy/llm-council`](https://github.com/karpathy/llm-council) | `92e1fcc` | Karpathy's 3-stage LLM council (FastAPI + React + OpenRouter); audit flags missing Stage 2 shuffling/self-eval filter and Stage 3 name leaks. | [Audit](./repos/karpathy__llm-council.md) |
 | [`mrdoob/three.js`](https://github.com/mrdoob/three.js) | `940edbc` | JavaScript 3D engine offering ping-pong animation mixers, glTF spline interpolation, and WebGL2/WebGPU backends for deterministic code films. | [Audit](./repos/mrdoob__three.js.md) |
 | [`pbakaus/impeccable`](https://github.com/pbakaus/impeccable) | `2fc5e14` | 20-crate Rust engine delivering cross-22-harness design linting with 62 deterministic anti-slop rules, dual-agent critique, and live edit hooks. | [Audit](./repos/pbakaus__impeccable.md) |
 | [`xikhar/papercraft`](https://github.com/xikhar/papercraft) | `30e9aaf` | Agent skill building Three.js r187 pop-up papercraft worlds (matte BRDF, `FlapSpring` hinges, PCSS shadows) rendered via Playwright WebCodecs. | [Audit](./repos/xikhar__papercraft.md) |
+| [`xinntao/Real-ESRGAN`](https://github.com/xinntao/Real-ESRGAN) | `a4abfb2` | Blind super-resolution framework with `SRVGGNetCompact`, DNI denoising interpolation, Py3.12 runtime shims, and in-VRAM 4K downscaling. | [Audit](./repos/xinntao__Real-ESRGAN.md) |
 
 ---
 

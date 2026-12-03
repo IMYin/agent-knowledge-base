@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![KB Lint](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml/badge.svg)](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml)
-![Coverage](https://img.shields.io/badge/KB-5%20专题指南%20%C2%B7%209%20工程模式%20%C2%B7%2018%20源码剖析-teal)
+![Coverage](https://img.shields.io/badge/KB-6%20专题指南%20%C2%B7%2011%20工程模式%20%C2%B7%2022%20源码剖析-teal)
 
 面向 AI 编码智能体与软件工程师的**源码级工程知识库**：将绑定精确 Git Commit 与源码行号（`path#Lxx-Lyy`）的开源仓库解剖、常见踩坑边界与跨项目工程模式沉淀为可直接挂载复用的工程记忆体系。
 
@@ -76,14 +76,20 @@ python3 scripts/check-kb.py
 - **工程模式**：[本地优先 Agent 记忆架构、Obsidian 知识图谱与前缀缓存选型模式](./patterns/local-agent-memory-second-brain-and-prefix-caching.md)
 - **源码剖析**：[`MemPalace/mempalace`](./repos/MemPalace__mempalace.md) · [`basicmachines-co/basic-memory`](./repos/basicmachines-co__basic-memory.md) · [`huytieu/COG-second-brain`](./repos/huytieu__COG-second-brain.md)
 
+### 6. 云端 GPU 无头卸载、零漂移粗剪与 4K60 母带化
+- **专题指南**：[云端 GPU 无头卸载与 4K 60fps 视频母带化工程实战：倒置漏斗定剪、显存内缩与强制停机](./guides/cloud-gpu-offload-and-4k60-mastering.md)
+- **工程模式**：[低成本 AI 视频粗剪编排与云端 L4 4K 60fps 母带化管线](./patterns/low-cost-ai-video-assembly-and-cloud-4k60-mastering.md) · [无头 Colab GPU 算力卸载、ComfyUI/MiniMax H3 分幕接力与 Blender 4K60 避坑管线](./patterns/colab-gpu-offload-and-headless-comfyui-video-pipeline.md)
+- **源码剖析**：[`FFmpeg/FFmpeg`](./repos/FFmpeg__FFmpeg.md) · [`xinntao/Real-ESRGAN`](./repos/xinntao__Real-ESRGAN.md) · [`hzwer/Practical-RIFE`](./repos/hzwer__Practical-RIFE.md) · [`googlecolab/google-colab-cli`](./repos/googlecolab__google-colab-cli.md)
+
 ---
 
-## 已收录源码级仓库剖析（18 仓）
+## 已收录源码级仓库剖析（22 仓）
 
 | 开源仓库 | 审计 Commit | 一句话核心结论 | 详情 |
 |---|---|---|---|
 | [`0xpratzyy/dissect`](https://github.com/0xpratzyy/dissect) | `66993ef` | 逐帧视觉声学测量配百分制重制验收，视频逆向闭环扎实 | [源码剖析](./repos/0xpratzyy__dissect.md) |
 | [`2akouwu/reverify`](https://github.com/2akouwu/reverify) | `f32ea84` | 确定性工具裁决断言，账本与无摘要轮换抗幻觉 | [源码剖析](./repos/2akouwu__reverify.md) |
+| [`FFmpeg/FFmpeg`](https://github.com/FFmpeg/FFmpeg) | `64b26fd` | 帧边界对齐、qsin 等功率交叉、Lanczos 与 NVENC/响度质检核心引擎 | [源码剖析](./repos/FFmpeg__FFmpeg.md) |
 | [`JuneYaooo/rea-video`](https://github.com/JuneYaooo/rea-video) | `0d0d1e1` | 确定性运动取证融合贝叶斯判源，沉淀分层 `VIDEO.md` | [源码剖析](./repos/JuneYaooo__rea-video.md) |
 | [`MemPalace/mempalace`](https://github.com/MemPalace/mempalace) | `87ae502` | 原话检索与 3 工具轻 MCP 出色，多宿主与中文检索需补丁 | [源码剖析](./repos/MemPalace__mempalace.md) |
 | [`MengTo/Skills`](https://github.com/MengTo/Skills) | `8b526e8` | 223 个前端与动效技能库：反 AI 套路门禁加自包含沙箱验证 | [源码剖析](./repos/MengTo__Skills.md) |
@@ -95,11 +101,14 @@ python3 scripts/check-kb.py
 | [`finiking/model-lab`](https://github.com/finiking/model-lab) | `71e379c` | 单文件 3D 双盲评测台，拆解重庆沙盘零外链与渲染防坑 | [源码剖析](./repos/finiking__model-lab.md) |
 | [`google-gemini/demolab`](https://github.com/google-gemini/demolab) | `6a5e364` | 13 文件紧凑纯文档技能，以硬数值约束反模板但缺脚本校验 | [源码剖析](./repos/google-gemini__demolab.md) |
 | [`google/elephant-goldfish-model`](https://github.com/google/elephant-goldfish-model) | `4693375` | 长记忆开发配失忆金鱼只读盲审，跨 7 宿主落定上下文隔离 | [源码剖析](./repos/google__elephant-goldfish-model.md) |
+| [`googlecolab/google-colab-cli`](https://github.com/googlecolab/google-colab-cli) | `7370b25` | 官方无头 Colab CLI，WebSocket 隧道调度与 `finally: _teardown()` 自动停机 | [源码剖析](./repos/googlecolab__google-colab-cli.md) |
 | [`huytieu/COG-second-brain`](https://github.com/huytieu/COG-second-brain) | `144c7a3` | 纯 Markdown 多宿主技能包（无 MCP）；闭环佳但存在膨胀与漂移 | [源码剖析](./repos/huytieu__COG-second-brain.md) |
+| [`hzwer/Practical-RIFE`](https://github.com/hzwer/Practical-RIFE) | `bbfd2ea` | 任意时间步 IFNet 光流插帧，支持两帧滑窗 2:3 节拍与 SSIM 切镜防鬼影 | [源码剖析](./repos/hzwer__Practical-RIFE.md) |
 | [`karpathy/llm-council`](https://github.com/karpathy/llm-council) | `92e1fcc` | 三阶段匿名评议藏多处坑：未洗牌、未剔自评且主席能见原名 | [源码剖析](./repos/karpathy__llm-council.md) |
 | [`mrdoob/three.js`](https://github.com/mrdoob/three.js) | `940edbc` | WebGL2/WebGPU 双后端，混合器与 `Timer` 稳跑确定性成片 | [源码剖析](./repos/mrdoob__three.js.md) |
 | [`pbakaus/impeccable`](https://github.com/pbakaus/impeccable) | `2fc5e14` | Rust 多包引擎跨 22 端反 AI 味校验，配双 Agent 互审 | [源码剖析](./repos/pbakaus__impeccable.md) |
 | [`xikhar/papercraft`](https://github.com/xikhar/papercraft) | `30e9aaf` | 立体书纸艺 Three.js 套件，固定时钟 WebCodecs 编码直出视频 | [源码剖析](./repos/xikhar__papercraft.md) |
+| [`xinntao/Real-ESRGAN`](https://github.com/xinntao/Real-ESRGAN) | `a4abfb2` | 盲超分框架：DNI 去噪插值、Py3.12 零改垫片与显存内 4K 直缩降 85.94% 带宽 | [源码剖析](./repos/xinntao__Real-ESRGAN.md) |
 
 ---
 
