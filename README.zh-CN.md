@@ -1,0 +1,117 @@
+# Agent Knowledge Base（AI Agent 工程知识库）
+
+> [English](./README.md) | **简体中文**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![KB Lint](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml/badge.svg)](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml)
+![Coverage](https://img.shields.io/badge/KB-5%20专题指南%20%C2%B7%209%20工程模式%20%C2%B7%2018%20源码剖析-teal)
+
+面向 AI 编码智能体与软件工程师的**源码级工程知识库**：将绑定精确 Git Commit 与源码行号（`path#Lxx-Lyy`）的开源仓库解剖、常见踩坑边界与跨项目工程模式沉淀为可直接挂载复用的工程记忆体系。
+
+---
+
+## 三层知识与上下文架构
+
+在保证深度可核验的同时，严格控制 Agent 上下文占用并保护隐式前缀缓存：
+
+1. **Tier 1 — 紧凑全局索引（[`PLAYBOOK.md`](./PLAYBOOK.md)）**
+   - 保持高信噪比与紧凑篇幅（`<= 200` 行），按技术域汇总核心选型结论与红线指针，适合编码 Agent 在会话启动或架构选型前优先检索。
+2. **Tier 2 — 专题工程指南与跨仓模式（`guides/*.md`, `patterns/*.md`）**
+   - `guides/`：按工程问题域组织的设计指南，串联关键工程法则与对应开源组件。
+   - `patterns/`：跨多个仓库提炼的通用设计蓝图，包含触发场景、问题本质、最小实现骨架、反模式与源码锚点。
+3. **Tier 3 — 源码级仓库审计（`repos/*.md`）**
+   - 拒绝复读 `README.md`；绑定 `owner/repo@<short-sha>` 直读入口、状态机、Prompt/Schema、构建打包、隐藏遥测与许可证限制。
+
+---
+
+## 快速上手（挂载到你的 Coding Agent）
+
+克隆仓库到本地：
+
+```bash
+git clone https://github.com/IMYin/agent-knowledge-base.git
+```
+
+在项目或全局的 `AGENTS.md`、`CLAUDE.md`、`GEMINI.md` 或 `.cursorrules` 中加入轻量指针，让 Agent 先读索引、再按需展开对应模式或仓库笔记：
+
+```markdown
+## Engineering Knowledge Base
+在架构设计、开源工具选型或编写复杂前端 / 3D / 视频管线代码前：
+1. 优先读取 `/path/to/agent-knowledge-base/PLAYBOOK.md`。
+2. 仅针对当前任务按需展开对应的 `guides/*.md`、`patterns/*.md` 或 `repos/*.md`，避免整库塞入导致上下文膨胀。
+```
+
+运行本地结构与断链自检（纯 Python 3 标准库，零外部依赖）：
+
+```bash
+python3 scripts/check-kb.py
+```
+
+---
+
+## 按技术域浏览知识目录
+
+### 1. 前端反 AI Slop 审美门禁与数值提示词
+- **专题指南**：[反 AI Slop 前端设计：物理数值约束、状态化发牌与像素验收](./guides/anti-ai-slop-frontend-design.md)
+- **工程模式**：[反 AI Slop 审美门禁、防收敛发牌与物理数值提示词体系](./patterns/anti-ai-slop-design-and-numeric-prompts.md)
+- **源码剖析**：[`Nutlope/hallmark`](./repos/Nutlope__hallmark.md) · [`MengTo/Skills`](./repos/MengTo__Skills.md) · [`google-gemini/demolab`](./repos/google-gemini__demolab.md) · [`pbakaus/impeccable`](./repos/pbakaus__impeccable.md)
+
+### 2. 多 Agent 上下文隔离、匿名评议与确定性账本
+- **专题指南**：[对抗 Agent 幻觉与自证偏置：上下文隔离、匿名评议与确定性账本](./guides/anti-self-deception-agent-review.md)
+- **工程模式**：[跨厂商 LLM Council 盲审、沙盒化外部 CLI 评审与多模型升级梯模式](./patterns/cross-vendor-llm-council-and-sandboxed-cli-review.md)
+- **源码剖析**：[`google/elephant-goldfish-model`](./repos/google__elephant-goldfish-model.md) · [`karpathy/llm-council`](./repos/karpathy__llm-council.md) · [`2akouwu/reverify`](./repos/2akouwu__reverify.md)
+
+### 3. 零资产程序化 3D、Metal ANGLE 护栏与确定性渲染
+- **专题指南**：[零外部资产程序化 3D 微缩场景：纸艺铰链、硬件裁刀与 WebCodecs 确定性渲染](./guides/zero-asset-procedural-3d-diorama.md)
+- **工程模式**：[纸艺立体书与页内 WebCodecs 出片](./patterns/papercraft-threejs-diorama-film-and-webcodecs-capture.md) · [立体剖面沙盘与 Metal ANGLE 护栏](./patterns/cutaway-3d-diorama-metal-webgl-and-ab-harness.md) · [零资产程序化建筑漫游管线](./patterns/zero-asset-procedural-architecture-and-plan-walkthrough.md)
+- **源码剖析**：[`xikhar/papercraft`](./repos/xikhar__papercraft.md) · [`drashyakuruwa/Google-I-O-2026-Journey`](./repos/drashyakuruwa__Google-I-O-2026-Journey.md) · [`finiking/model-lab`](./repos/finiking__model-lab.md) · [`mrdoob/three.js`](./repos/mrdoob__three.js.md)
+
+### 4. 确定性视频逆向拆解、动效复刻与工具链矩阵
+- **专题指南**：[确定性视频逆向拆解与复刻管线：取证分流、三轨分音、VIDEO.md 与帧级闭环](./guides/deterministic-video-reverse-engineering.md)
+- **工程模式**：[视频逆向拆解与 VIDEO.md 分层上下文](./patterns/video-reverse-engineering-and-videomd-layered-context.md) · [手绘像素风格化与逐帧复刻闭环](./patterns/hand-drawn-pixel-stylization-and-animation-remake-loop.md) · [视频、3D 与跨宿主 Skill 选型矩阵](./patterns/agentic-video-and-3d-toolchain-matrix.md)
+- **源码剖析**：[`JuneYaooo/rea-video`](./repos/JuneYaooo__rea-video.md) · [`0xpratzyy/dissect`](./repos/0xpratzyy__dissect.md) · [`NiazMorshed2007/reanimate`](./repos/NiazMorshed2007__reanimate.md) · [`browser-use/video-use`](./repos/browser-use__video-use.md)
+
+### 5. 本地优先 Agent 记忆系统、双向图谱与前缀缓存
+- **专题指南**：[本地优先 Agent 记忆系统与前缀缓存架构：无损原话、双向图谱与 CJK/AGPL 护栏](./guides/local-first-agent-memory-and-prefix-cache.md)
+- **工程模式**：[本地优先 Agent 记忆架构、Obsidian 知识图谱与前缀缓存选型模式](./patterns/local-agent-memory-second-brain-and-prefix-caching.md)
+- **源码剖析**：[`MemPalace/mempalace`](./repos/MemPalace__mempalace.md) · [`basicmachines-co/basic-memory`](./repos/basicmachines-co__basic-memory.md) · [`huytieu/COG-second-brain`](./repos/huytieu__COG-second-brain.md)
+
+---
+
+## 已收录源码级仓库剖析（18 仓）
+
+| 开源仓库 | 审计 Commit | 一句话核心结论 | 详情 |
+|---|---|---|---|
+| [`0xpratzyy/dissect`](https://github.com/0xpratzyy/dissect) | `66993ef` | 逐帧视觉声学测量配百分制重制验收，视频逆向闭环扎实 | [源码剖析](./repos/0xpratzyy__dissect.md) |
+| [`2akouwu/reverify`](https://github.com/2akouwu/reverify) | `f32ea84` | 确定性工具裁决断言，账本与无摘要轮换抗幻觉 | [源码剖析](./repos/2akouwu__reverify.md) |
+| [`JuneYaooo/rea-video`](https://github.com/JuneYaooo/rea-video) | `0d0d1e1` | 确定性运动取证融合贝叶斯判源，沉淀分层 `VIDEO.md` | [源码剖析](./repos/JuneYaooo__rea-video.md) |
+| [`MemPalace/mempalace`](https://github.com/MemPalace/mempalace) | `87ae502` | 原话检索与 3 工具轻 MCP 出色，多宿主与中文检索需补丁 | [源码剖析](./repos/MemPalace__mempalace.md) |
+| [`MengTo/Skills`](https://github.com/MengTo/Skills) | `8b526e8` | 223 个前端与动效技能库：反 AI 套路门禁加自包含沙箱验证 | [源码剖析](./repos/MengTo__Skills.md) |
+| [`NiazMorshed2007/reanimate`](https://github.com/NiazMorshed2007/reanimate) | `3f7a55a` | 虚拟时钟配引擎场景探针，像素级克隆 WebGL 网页动效 | [源码剖析](./repos/NiazMorshed2007__reanimate.md) |
+| [`Nutlope/hallmark`](https://github.com/Nutlope/hallmark) | `04977e1` | 前端反套路双层门禁：主题发牌防趋同配像素级冷审 | [源码剖析](./repos/Nutlope__hallmark.md) |
+| [`basicmachines-co/basic-memory`](https://github.com/basicmachines-co/basic-memory) | `9a99b36` | 双向 Markdown 图谱扎实，默认英文向量与 AGPL-3.0 需防 | [源码剖析](./repos/basicmachines-co__basic-memory.md) |
+| [`browser-use/video-use`](https://github.com/browser-use/video-use) | `43cfc56` | 语音词级索引先定位再抽帧，FFmpeg 分段无损拼接剪辑 | [源码剖析](./repos/browser-use__video-use.md) |
+| [`drashyakuruwa/Google-I-O-2026-Journey`](https://github.com/drashyakuruwa/Google-I-O-2026-Journey) | `0a92c98` | 零资产 R3F 等轴测 3D 城，程序化建筑漫游技术母体 | [源码剖析](./repos/drashyakuruwa__Google-I-O-2026-Journey.md) |
+| [`finiking/model-lab`](https://github.com/finiking/model-lab) | `71e379c` | 单文件 3D 双盲评测台，拆解重庆沙盘零外链与渲染防坑 | [源码剖析](./repos/finiking__model-lab.md) |
+| [`google-gemini/demolab`](https://github.com/google-gemini/demolab) | `6a5e364` | 13 文件紧凑纯文档技能，以硬数值约束反模板但缺脚本校验 | [源码剖析](./repos/google-gemini__demolab.md) |
+| [`google/elephant-goldfish-model`](https://github.com/google/elephant-goldfish-model) | `4693375` | 长记忆开发配失忆金鱼只读盲审，跨 7 宿主落定上下文隔离 | [源码剖析](./repos/google__elephant-goldfish-model.md) |
+| [`huytieu/COG-second-brain`](https://github.com/huytieu/COG-second-brain) | `144c7a3` | 纯 Markdown 多宿主技能包（无 MCP）；闭环佳但存在膨胀与漂移 | [源码剖析](./repos/huytieu__COG-second-brain.md) |
+| [`karpathy/llm-council`](https://github.com/karpathy/llm-council) | `92e1fcc` | 三阶段匿名评议藏多处坑：未洗牌、未剔自评且主席能见原名 | [源码剖析](./repos/karpathy__llm-council.md) |
+| [`mrdoob/three.js`](https://github.com/mrdoob/three.js) | `940edbc` | WebGL2/WebGPU 双后端，混合器与 `Timer` 稳跑确定性成片 | [源码剖析](./repos/mrdoob__three.js.md) |
+| [`pbakaus/impeccable`](https://github.com/pbakaus/impeccable) | `2fc5e14` | Rust 多包引擎跨 22 端反 AI 味校验，配双 Agent 互审 | [源码剖析](./repos/pbakaus__impeccable.md) |
+| [`xikhar/papercraft`](https://github.com/xikhar/papercraft) | `30e9aaf` | 立体书纸艺 Three.js 套件，固定时钟 WebCodecs 编码直出视频 | [源码剖析](./repos/xikhar__papercraft.md) |
+
+---
+
+## 审计方法论与质量标准
+
+- **源码实证优先**：每篇 `repos/*.md` 均直读核心源码、状态机、Hook 与配置，绝不复述宣传文案。
+- **版本与行号双锚定**：全部论据绑定 `owner/repo@<short-sha>` 与 `path#Lxx-Lyy` 行号，确保可复现、可核查。
+- **坦诚披露边界与风险**：显式标出非宽松协议（AGPL-3.0、PolyForm Noncommercial、Source-Available）、默认出网遥测/静默更新、CJK 分词盲区及跨端图形坑点。
+
+---
+
+## 参与贡献与开源协议
+
+- 欢迎提交 Issue 或 PR 补充源码剖析与跨仓模式，贡献规范与校验命令见 [CONTRIBUTING.md](./CONTRIBUTING.md)。
+- 本仓库基于 [MIT License](./LICENSE) 开源。

@@ -1,0 +1,119 @@
+# Agent Knowledge Base
+
+> **English** | [简体中文](./README.zh-CN.md)
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![KB Lint](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml/badge.svg)](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml)
+![Coverage](https://img.shields.io/badge/KB-5%20Guides%20%C2%B7%209%20Patterns%20%C2%B7%2018%20Repo%20Audits-teal)
+
+A source-verified engineering knowledge base for AI coding agents and engineers—distilling commit-anchored open-source repository audits, failure-mode postmortems, and cross-project architectural patterns into an agent-ready playbook.
+
+> **Language note**: Top-level documentation (`README.md`, `CONTRIBUTING.md`, `PLAYBOOK.md`) is maintained in English (with a full Chinese mirror at [`README.zh-CN.md`](./README.zh-CN.md)). Deep-dive engineering guides, patterns, and repository audits under `guides/`, `patterns/`, and `repos/` are primarily written in Chinese alongside English technical terms, exact file paths, and symbol/line citations (`path#Lxx-Lyy`).
+
+---
+
+## Three-Tier Knowledge Architecture
+
+Designed for token efficiency and prompt-cache preservation when wired into coding agents:
+
+1. **Tier 1 — Compact Index ([`PLAYBOOK.md`](./PLAYBOOK.md))**
+   - High-signal, one-line architectural pointers and hard guardrails (`<= 200` lines). Agents read this upfront without blowing context budgets.
+2. **Tier 2 — Domain Guides & Reusable Patterns (`guides/*.md`, `patterns/*.md`)**
+   - `guides/`: Problem-first engineering syntheses linking concrete rules of thumb to audited repositories.
+   - `patterns/`: Cross-repository design blueprints covering triggers, minimal implementation skeletons, edge-case trade-offs, and anti-patterns.
+3. **Tier 3 — Commit-Anchored Repository Audits (`repos/*.md`)**
+   - Source-level analyses bound to exact `owner/repo@<short-sha>` revisions—documenting entry points, state machines, tool schemas, licensing boundaries, hidden telemetry, and real bugs.
+
+---
+
+## Quick Start for AI Coding Agents
+
+Clone the repository locally:
+
+```bash
+git clone https://github.com/IMYin/agent-knowledge-base.git
+```
+
+Reference [`PLAYBOOK.md`](./PLAYBOOK.md) inside your project or global `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, or `.cursorrules` so your agent loads compact pointers first and lazily reads deep dives only when relevant:
+
+```markdown
+## Engineering Knowledge Base
+Before designing new modules, selecting open-source agent tools, or building 3D/video pipelines:
+1. Read `/path/to/agent-knowledge-base/PLAYBOOK.md`.
+2. Lazily open only the specific `guides/*.md`, `patterns/*.md`, or `repos/*.md` files matching the current task to avoid bloating the system prompt.
+```
+
+Validate structure, frontmatter, and relative links locally at any time (zero external dependencies):
+
+```bash
+python3 scripts/check-kb.py
+```
+
+---
+
+## Knowledge Catalog by Engineering Domain
+
+### 1. Frontend Anti-Slop & Quantitative Design Gates
+- **Guide**: [Anti-AI-Slop Frontend Design: Numeric Constraints, Stateful Dealing & Pixel Linting](./guides/anti-ai-slop-frontend-design.md)
+- **Pattern**: [Anti-AI-Slop & Numeric Prompting](./patterns/anti-ai-slop-design-and-numeric-prompts.md)
+- **Audited Repos**: [`Nutlope/hallmark`](./repos/Nutlope__hallmark.md) · [`MengTo/Skills`](./repos/MengTo__Skills.md) · [`google-gemini/demolab`](./repos/google-gemini__demolab.md) · [`pbakaus/impeccable`](./repos/pbakaus__impeccable.md)
+
+### 2. Multi-Agent Review, Context Isolation & Verification Ledgers
+- **Guide**: [Anti-Self-Deception Agent Review: Context Isolation, Debiased Councils & Claim Ledgers](./guides/anti-self-deception-agent-review.md)
+- **Pattern**: [Cross-Vendor LLM Council & Sandboxed CLI Review](./patterns/cross-vendor-llm-council-and-sandboxed-cli-review.md)
+- **Audited Repos**: [`google/elephant-goldfish-model`](./repos/google__elephant-goldfish-model.md) · [`karpathy/llm-council`](./repos/karpathy__llm-council.md) · [`2akouwu/reverify`](./repos/2akouwu__reverify.md)
+
+### 3. Zero-Asset Procedural 3D, WebGL2 Safety & Deterministic Rendering
+- **Guide**: [Zero-Asset Procedural 3D Dioramas: Papercraft Hinges, Hardware Clipping & WebCodecs Capture](./guides/zero-asset-procedural-3d-diorama.md)
+- **Patterns**: [Papercraft 3D & WebCodecs Capture](./patterns/papercraft-threejs-diorama-film-and-webcodecs-capture.md) · [Cutaway 3D Diorama, Metal ANGLE Safety & A/B Arena](./patterns/cutaway-3d-diorama-metal-webgl-and-ab-harness.md) · [Zero-Asset Procedural Architecture](./patterns/zero-asset-procedural-architecture-and-plan-walkthrough.md)
+- **Audited Repos**: [`xikhar/papercraft`](./repos/xikhar__papercraft.md) · [`drashyakuruwa/Google-I-O-2026-Journey`](./repos/drashyakuruwa__Google-I-O-2026-Journey.md) · [`finiking/model-lab`](./repos/finiking__model-lab.md) · [`mrdoob/three.js`](./repos/mrdoob__three.js.md)
+
+### 4. Deterministic Video Forensics, Motion Cloning & Toolchains
+- **Guide**: [Deterministic Video Reverse Engineering: Box Forensics, 3-Stem Audio, `VIDEO.md` & Frame QA](./guides/deterministic-video-reverse-engineering.md)
+- **Patterns**: [Video Reverse Engineering & `VIDEO.md` Layered Context](./patterns/video-reverse-engineering-and-videomd-layered-context.md) · [Hand-Drawn/Pixel Stylization & Animation Remake Loop](./patterns/hand-drawn-pixel-stylization-and-animation-remake-loop.md) · [Agentic Video, 3D & Skill Toolchain Matrix](./patterns/agentic-video-and-3d-toolchain-matrix.md)
+- **Audited Repos**: [`JuneYaooo/rea-video`](./repos/JuneYaooo__rea-video.md) · [`0xpratzyy/dissect`](./repos/0xpratzyy__dissect.md) · [`NiazMorshed2007/reanimate`](./repos/NiazMorshed2007__reanimate.md) · [`browser-use/video-use`](./repos/browser-use__video-use.md)
+
+### 5. Local-First Agent Memory, Knowledge Graphs & Prefix Caching
+- **Guide**: [Local-First Agent Memory & Prefix Caching: Verbatim Ledgers, Bidirectional Graphs & CJK/AGPL Guardrails](./guides/local-first-agent-memory-and-prefix-cache.md)
+- **Pattern**: [Local Agent Memory, Second Brain & Prefix Caching](./patterns/local-agent-memory-second-brain-and-prefix-caching.md)
+- **Audited Repos**: [`MemPalace/mempalace`](./repos/MemPalace__mempalace.md) · [`basicmachines-co/basic-memory`](./repos/basicmachines-co__basic-memory.md) · [`huytieu/COG-second-brain`](./repos/huytieu__COG-second-brain.md)
+
+---
+
+## Audited Repositories (18)
+
+| Repository | Pinned Commit | Engineering Summary | Source Audit |
+|---|---|---|---|
+| [`0xpratzyy/dissect`](https://github.com/0xpratzyy/dissect) | `66993ef` | Video reverse-engineering toolkit with frame-exact CV/audio measurement, contradiction-checked blueprints, and 100-point rebuild scoring. | [Audit](./repos/0xpratzyy__dissect.md) |
+| [`2akouwu/reverify`](https://github.com/2akouwu/reverify) | `f32ea84` | Zero-dep Python MCP/CLI claim verifier with CORE anti-gaming weights, Unicorn/Z3/angr tiers, SHA-256 ledger, and summary-free context rollover. | [Audit](./repos/2akouwu__reverify.md) |
+| [`JuneYaooo/rea-video`](https://github.com/JuneYaooo/rea-video) | `0d0d1e1` | Video-forensics planner fusing kinematics checks and Bayesian VLM scoring to classify 11 visual sources into tiered `VIDEO.md` packs. | [Audit](./repos/JuneYaooo__rea-video.md) |
+| [`MemPalace/mempalace`](https://github.com/MemPalace/mempalace) | `87ae502` | Local-first verbatim AI memory (`sqlite_exact`, 3-tool light MCP, temporal KG); audited for Antigravity JSONL & CJK tokenization gaps. | [Audit](./repos/MemPalace__mempalace.md) |
+| [`MengTo/Skills`](https://github.com/MengTo/Skills) | `8b526e8` | 223 Markdown frontend and motion skills enforcing anti-slop subtraction gates, quantitative design tokens, and sandboxed demo checks. | [Audit](./repos/MengTo__Skills.md) |
+| [`NiazMorshed2007/reanimate`](https://github.com/NiazMorshed2007/reanimate) | `3f7a55a` | Frame-accurate web and WebGL motion-cloning skill combining deterministic virtual clocks, 5 engine scene probes, easing fits, and pixel QA. | [Audit](./repos/NiazMorshed2007__reanimate.md) |
+| [`Nutlope/hallmark`](https://github.com/Nutlope/hallmark) | `04977e1` | Zero-dependency frontend anti-slop system pairing anti-convergence theme dealing and OKLCH scaffolds with pixel linting and cold subagent review. | [Audit](./repos/Nutlope__hallmark.md) |
+| [`basicmachines-co/basic-memory`](https://github.com/basicmachines-co/basic-memory) | `9a99b36` | AGPL-3.0 Markdown knowledge graph & 17-tool MCP server with CJK `script_ngrams` FTS5, `sqlite-vec` hybrid search, and `watchfiles` sync. | [Audit](./repos/basicmachines-co__basic-memory.md) |
+| [`browser-use/video-use`](https://github.com/browser-use/video-use) | `43cfc56` | Conversational video-editing agent skill using audio-first word indexing, on-demand frame verification, and lossless FFmpeg segment assembly. | [Audit](./repos/browser-use__video-use.md) |
+| [`drashyakuruwa/Google-I-O-2026-Journey`](https://github.com/drashyakuruwa/Google-I-O-2026-Journey) | `0a92c98` | Zero-asset React Three Fiber isometric 3D chronicle with a 13×13 grid, 10 parametric landmarks, timeline lighting, and Web Audio synth. | [Audit](./repos/drashyakuruwa__Google-I-O-2026-Journey.md) |
+| [`finiking/model-lab`](https://github.com/finiking/model-lab) | `71e379c` | Single-file WebGL A/B benchmark arena plus source audits of Chongqing 8D dioramas covering Metal ANGLE NaN guards and draw-call batching. | [Audit](./repos/finiking__model-lab.md) |
+| [`google-gemini/demolab`](https://github.com/google-gemini/demolab) | `6a5e364` | 13-file Apache-2.0 multi-host plugin tuning Gemini 4 research and anti-slop UI via 16KB Markdown budgets, without scripts or linters. | [Audit](./repos/google-gemini__demolab.md) |
+| [`google/elephant-goldfish-model`](https://github.com/google/elephant-goldfish-model) | `4693375` | Google's Elephant-Goldfish plugin separating stateful builder context from zero-history read-only reviewers across 7+ hosts via trace probes. | [Audit](./repos/google__elephant-goldfish-model.md) |
+| [`huytieu/COG-second-brain`](https://github.com/huytieu/COG-second-brain) | `144c7a3` | Pure-Markdown Obsidian+Git vault & 43-skill/10-agent multi-host pack (not an MCP server); strong V-model/CRM patterns, heavy bloat & doc drift. | [Audit](./repos/huytieu__COG-second-brain.md) |
+| [`karpathy/llm-council`](https://github.com/karpathy/llm-council) | `92e1fcc` | Karpathy's 3-stage LLM council (FastAPI + React + OpenRouter); audit flags missing Stage 2 shuffling/self-eval filter and Stage 3 name leaks. | [Audit](./repos/karpathy__llm-council.md) |
+| [`mrdoob/three.js`](https://github.com/mrdoob/three.js) | `940edbc` | JavaScript 3D engine offering ping-pong animation mixers, glTF spline interpolation, and WebGL2/WebGPU backends for deterministic code films. | [Audit](./repos/mrdoob__three.js.md) |
+| [`pbakaus/impeccable`](https://github.com/pbakaus/impeccable) | `2fc5e14` | 20-crate Rust engine delivering cross-22-harness design linting with 62 deterministic anti-slop rules, dual-agent critique, and live edit hooks. | [Audit](./repos/pbakaus__impeccable.md) |
+| [`xikhar/papercraft`](https://github.com/xikhar/papercraft) | `30e9aaf` | Agent skill building Three.js r187 pop-up papercraft worlds (matte BRDF, `FlapSpring` hinges, PCSS shadows) rendered via Playwright WebCodecs. | [Audit](./repos/xikhar__papercraft.md) |
+
+---
+
+## Audit Methodology & Quality Standards
+
+- **Source-First Verification**: Every `repos/*.md` audit inspects actual source files (runtime loops, prompts, hooks, schemas, build scripts), never marketing claims or README summaries alone.
+- **Exact Revision Pinning**: Findings bind to `owner/repo@<short-sha>` and cite `path#Lxx-Lyy` so readers can inspect or challenge any detail.
+- **License, Telemetry & Failure Transparency**: Audits call out non-permissive licenses (`AGPL-3.0`, `PolyForm Noncommercial`, Source-Available), silent outbound telemetry/auto-updaters, CJK tokenization blind spots, and cross-platform graphics pitfalls.
+
+---
+
+## Contributing & License
+
+- See [CONTRIBUTING.md](./CONTRIBUTING.md) for note templates, source-citation standards, and running `python3 scripts/check-kb.py` before opening a PR.
+- Released under the [MIT License](./LICENSE).
