@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![KB Lint](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml/badge.svg)](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml)
-![Coverage](https://img.shields.io/badge/KB-7%20Guides%20%C2%B7%2012%20Patterns%20%C2%B7%2026%20Repo%20Audits-teal)
+![Coverage](https://img.shields.io/badge/KB-8%20Guides%20%C2%B7%2013%20Patterns%20%C2%B7%2030%20Repo%20Audits-teal)
 
 A source-verified engineering knowledge base for AI coding agents and engineers—distilling commit-anchored open-source repository audits, failure-mode postmortems, and cross-project architectural patterns into an agent-ready playbook.
 
@@ -88,25 +88,34 @@ python3 scripts/check-kb.py
 - **Pattern**: [Deterministic Code-Film Contract & Lossless Streaming Pipeline](./patterns/deterministic-code-film-contract.md)
 - **Audited Repos**: [`remotion-dev/remotion`](./repos/remotion-dev__remotion.md) · [`heygen-com/hyperframes`](./repos/heygen-com__hyperframes.md) · [`sarpstar/cinecode`](./repos/sarpstar__cinecode.md) · [`motion-canvas/motion-canvas`](./repos/motion-canvas__motion-canvas.md)
 
+### 8. Multi-Agent Team Orchestration, Anti-Shortcut Gates & Cost Control
+- **Guide**: [Multi-Agent Team Orchestration & Cost Control: Role Casting, Anti-Shortcut Gates, Incremental Reads & Stateless CLIs](./guides/multi-agent-team-orchestration-and-cost-control.md)
+- **Pattern**: [Verified Agent Swarm Harness & Heterogeneous Model Casting](./patterns/verified-agent-swarm-harness-and-model-casting.md)
+- **Audited Repos**: [`google/adk-python`](./repos/google__adk-python.md) · [`addyosmani/agent-skills`](./repos/addyosmani__agent-skills.md) · [`Donchitos/Claude-Code-Game-Studios`](./repos/Donchitos__Claude-Code-Game-Studios.md) · [`google-gemini/gemini-api-cli`](./repos/google-gemini__gemini-api-cli.md)
+
 ---
 
-## Audited Repositories (26)
+## Audited Repositories (30)
 
 | Repository | Pinned Commit | Engineering Summary | Source Audit |
 |---|---|---|---|
 | [`0xpratzyy/dissect`](https://github.com/0xpratzyy/dissect) | `66993ef` | Video reverse-engineering toolkit with frame-exact CV/audio measurement, contradiction-checked blueprints, and 100-point rebuild scoring. | [Audit](./repos/0xpratzyy__dissect.md) |
 | [`2akouwu/reverify`](https://github.com/2akouwu/reverify) | `f32ea84` | Zero-dep Python MCP/CLI claim verifier with CORE anti-gaming weights, Unicorn/Z3/angr tiers, SHA-256 ledger, and summary-free context rollover. | [Audit](./repos/2akouwu__reverify.md) |
+| [`Donchitos/Claude-Code-Game-Studios`](https://github.com/Donchitos/Claude-Code-Game-Studios) | `abc0de7` | Game-studio Claude Code governance harness (`v1.3.0`) pairing 49 agents and 78 skills with pure Shell `40KB` read guards, section hash receipts, and deterministic JS replay. | [Audit](./repos/Donchitos__Claude-Code-Game-Studios.md) |
 | [`FFmpeg/FFmpeg`](https://github.com/FFmpeg/FFmpeg) | `64b26fd` | Core multimedia engine powering frame-boundary cuts, `qsin` crossfades, Lanczos scaling, `h264_nvenc` piping, EBU R128 loudness QA, and `tmix` motion blur. | [Audit](./repos/FFmpeg__FFmpeg.md) |
 | [`JuneYaooo/rea-video`](https://github.com/JuneYaooo/rea-video) | `0d0d1e1` | Video-forensics planner fusing kinematics checks and Bayesian VLM scoring to classify 11 visual sources into tiered `VIDEO.md` packs. | [Audit](./repos/JuneYaooo__rea-video.md) |
 | [`MemPalace/mempalace`](https://github.com/MemPalace/mempalace) | `87ae502` | Local-first verbatim AI memory (`sqlite_exact`, 3-tool light MCP, temporal KG); audited for Antigravity JSONL & CJK tokenization gaps. | [Audit](./repos/MemPalace__mempalace.md) |
 | [`MengTo/Skills`](https://github.com/MengTo/Skills) | `8b526e8` | 223 Markdown frontend and motion skills enforcing anti-slop subtraction gates, quantitative design tokens, and sandboxed demo checks. | [Audit](./repos/MengTo__Skills.md) |
 | [`NiazMorshed2007/reanimate`](https://github.com/NiazMorshed2007/reanimate) | `3f7a55a` | Frame-accurate web and WebGL motion-cloning skill combining deterministic virtual clocks, 5 engine scene probes, easing fits, and pixel QA. | [Audit](./repos/NiazMorshed2007__reanimate.md) |
 | [`Nutlope/hallmark`](https://github.com/Nutlope/hallmark) | `04977e1` | Zero-dependency frontend anti-slop system pairing anti-convergence theme dealing and OKLCH scaffolds with pixel linting and cold subagent review. | [Audit](./repos/Nutlope__hallmark.md) |
+| [`addyosmani/agent-skills`](https://github.com/addyosmani/agent-skills) | `e997ac5` | MIT SDLC skill suite (`v0.6.18`) encoding 26 skills, reasoning-stripped verification, non-zero Semgrep/axe empty-scan gates, and 95% trajectory ratchet evals across 10+ hosts. | [Audit](./repos/addyosmani__agent-skills.md) |
 | [`basicmachines-co/basic-memory`](https://github.com/basicmachines-co/basic-memory) | `9a99b36` | AGPL-3.0 Markdown knowledge graph & 17-tool MCP server with CJK `script_ngrams` FTS5, `sqlite-vec` hybrid search, and `watchfiles` sync. | [Audit](./repos/basicmachines-co__basic-memory.md) |
 | [`browser-use/video-use`](https://github.com/browser-use/video-use) | `43cfc56` | Conversational video-editing agent skill using audio-first word indexing, on-demand frame verification, and lossless FFmpeg segment assembly. | [Audit](./repos/browser-use__video-use.md) |
 | [`drashyakuruwa/Google-I-O-2026-Journey`](https://github.com/drashyakuruwa/Google-I-O-2026-Journey) | `0a92c98` | Zero-asset React Three Fiber isometric 3D chronicle with a 13×13 grid, 10 parametric landmarks, timeline lighting, and Web Audio synth. | [Audit](./repos/drashyakuruwa__Google-I-O-2026-Journey.md) |
 | [`finiking/model-lab`](https://github.com/finiking/model-lab) | `71e379c` | Single-file WebGL A/B benchmark arena plus source audits of Chongqing 8D dioramas covering Metal ANGLE NaN guards and draw-call batching. | [Audit](./repos/finiking__model-lab.md) |
 | [`google-gemini/demolab`](https://github.com/google-gemini/demolab) | `6a5e364` | 13-file Apache-2.0 multi-host plugin tuning Gemini 4 research and anti-slop UI via 16KB Markdown budgets, without scripts or linters. | [Audit](./repos/google-gemini__demolab.md) |
+| [`google-gemini/gemini-api-cli`](https://github.com/google-gemini/gemini-api-cli) | `4ead9fd` | Official Go CLI (`v0.5.1`) wrapping Gemini Interactions API into a stateless agent tool contract (`--dry-run`, `--schema`, path-only `ArtifactEnvelope`, 0/1/2/3 exits). | [Audit](./repos/google-gemini__gemini-api-cli.md) |
+| [`google/adk-python`](https://github.com/google/adk-python) | `03725e8` | Google ADK `2.15.1` asyncio graph orchestrator with tuple fan-out, conditional routing dicts, `JoinNode` barriers, `single_turn` history clearing (`include_contents='none'`), and cycle validation. | [Audit](./repos/google__adk-python.md) |
 | [`google/elephant-goldfish-model`](https://github.com/google/elephant-goldfish-model) | `4693375` | Google's Elephant-Goldfish plugin separating stateful builder context from zero-history read-only reviewers across 7+ hosts via trace probes. | [Audit](./repos/google__elephant-goldfish-model.md) |
 | [`googlecolab/google-colab-cli`](https://github.com/googlecolab/google-colab-cli) | `7370b25` | Official Apache-2.0 CLI exposing Colab GPUs/TPUs over Jupyter & SSH WebSocket tunnels with idempotent retry backoff and guaranteed `_teardown()`. | [Audit](./repos/googlecolab__google-colab-cli.md) |
 | [`heygen-com/hyperframes`](https://github.com/heygen-com/hyperframes) | `71228e0` | HTML-first video engine injecting `VIRTUAL_TIME_SHIM`, 13 deterministic adapters, interleaved `FrameReorderBuffer`, and zero-disk `image2pipe`. | [Audit](./repos/heygen-com__hyperframes.md) |

@@ -11,6 +11,7 @@ tags:
   - code-review
 sources:
   - "../repos/karpathy__llm-council.md"
+  - "../repos/google-gemini__gemini-api-cli.md"
 summary: "以 Antigravity 7 阶升级梯约束配额消耗，用「Gemini 4 Neon + Claude Opus 5.5 双池选角」配合 OS 沙盒化的 `openai/codex`（`exec --json` / `app-server`）与无状态 `gemini-api` 填补 `GPT-OSS-120b`（2026-11-30 全计划下线）后的三厂商互审缺口，并按源码级补丁将 `karpathy/llm-council` 改造为抗位置偏置、防注入且全盲的主席裁决流水线。"
 domain: "agent"
 verdict: "双池选角加沙盒 CLI，重构抗位置偏置的三厂商全盲评议"
@@ -35,7 +36,7 @@ visibility: "public"
     5. **Swarm（`/swarm`）**：仅用于可拆解为 **3–4 个互不写同一文件** 的模块并行建造（`@shell` 先行 + `one module per worker` + 每 2–4 人配 1 名 verifier；休眠 worker 零消耗但并发极耗配额）。
     6. **Boost（`/boost`）**：仅付费计划；多路推理（`Orchestrator -> DeepCoder/DeepInvestigator`）对抗定位死锁/竞态等单点硬骨头。
     7. **Teamwork（`/teamwork`，课程原称 `/teamwork-preview`）**：仅付费计划；先结构化访谈定边界，再以 `Sentinel`/`Critic`/`Challenger`/`Auditor` 跑跨小时/天级长程重构。
-  - 组织单厂商 `/swarm` 编制（`AGENTS.md` 三段式 brief、先只读后写权、ADK 2.x Workflow 生产图与迭代计数器）已有前置基准，详见 verified-agent-swarm-harness-and-model-casting，本文聚焦**跨厂商席位桥接、匿名评议去偏与沙盒化只读评审协议**。
+  - 组织单厂商 `/swarm` 编制（`AGENTS.md` 三段式 brief、先只读后写权、ADK 2.x Workflow 生产图与迭代计数器）已有前置基准，详见 [verified-agent-swarm-harness-and-model-casting](verified-agent-swarm-harness-and-model-casting.md)，本文聚焦**跨厂商席位桥接、匿名评议去偏与沙盒化只读评审协议**。
 
 ## 问题本质
 
@@ -127,9 +128,9 @@ def run_blind_council(query: str, members: list[Adapter], chairman: Adapter):
 - **踩坑 3：照抄 `karpathy/llm-council` 导致位置偏置、注入劫持与半盲泄露**：`split("FINAL RANKING:")` 取 `parts[1]` 可被用户输入或 Stage 1 响应伪造；Stage 2 不洗牌固定推高 `Response A` 且含自评；Stage 3 传真模型 ID 却丢 `label_to_model` 令主席无法对照互评；`/message/stream` 在 Stage 1 全败后仍触发 Stage 2 扣费；客户端 SSE 缺跨块缓冲及后端不持久化 `metadata` 导致刷新丢榜单。
 - **踩坑 4：盲信 `gemini-api` 一键安装脚本与误配 `codex` 环境密钥**：`gemini-api-cli` 的 `scripts/install.sh#L75-L90` 与 `install.ps1` **完全跳过 `checksums.txt` 校验**且发布产物无签名/SBOM（`GEMINI_CLI_AGENT_MODE` 亦未实现），生产环境改用 `go install ...@<pinned-tag>` 或人工验哈希；`codex` 在无头端忽略 `OPENAI_API_KEY`（需 `CODEX_API_KEY` 或 `auth.json`，且 `app-server` 禁用 `CODEX_API_KEY` 环境变量），且默认 `ignore_default_excludes=true` 会向子 Shell 透传环境变量密钥，Windows 默认未开沙箱时 `workspace-write` 会静默降级为只读（`config_toml.rs#L873-L886`）。
 - **踩坑 5：把多模型工作流规范塞进常驻 `AGENTS.md`/`CLAUDE.md` 引发前缀膨胀**：将 Prompt 8 整套 `ask-gemini`/`ask-gpt`/红线清单硬写入全局常驻指令，会让每一次 10 秒小改都吞入无关上下文并冲淡主指令权重；全局规则应保持极简（仅留 1 行路由触发词），把 `ask-gemini`/`ask-gpt` 与 Council 流程封装进按需触发的 Skill（参见 google-agent-stack-protocols-and-runtimes）。
-- **踩坑 6：把赞助评测与社媒自述跑分当成硬指标，以及 ADK 2.x 无限回环**：`@gregisenberg`（`status/2123943441017028866`）已明确披露其 5 天 Neon 实测为 Google 赞助与抢先体验内容，Theo 与 `@_mohansolo` 的 SWE-sweep（12.8%→39.0%）亦为未独立复现的社媒声明；落地 Prompt 10 的 ADK 2.x“2 轮质检闭环”时，因 `workflow/_workflow.py#L449-L551` 为无内置轮次上限的 `while True`，必须在 `FunctionNode` 手写轮次计数器守卫（详见 verified-agent-swarm-harness-and-model-casting）。
+- **踩坑 6：把赞助评测与社媒自述跑分当成硬指标，以及 ADK 2.x 无限回环**：`@gregisenberg`（`status/2123943441017028866`）已明确披露其 5 天 Neon 实测为 Google 赞助与抢先体验内容，Theo 与 `@_mohansolo` 的 SWE-sweep（12.8%→39.0%）亦为未独立复现的社媒声明；落地 Prompt 10 的 ADK 2.x“2 轮质检闭环”时，因 `workflow/_workflow.py#L449-L551` 为无内置轮次上限的 `while True`，必须在 `FunctionNode` 手写轮次计数器守卫（详见 [verified-agent-swarm-harness-and-model-casting](verified-agent-swarm-harness-and-model-casting.md)）。
 
 ## 源码锚点与参考
 
-- 源码实例：[`karpathy/llm-council@92e1fcc`](../repos/karpathy__llm-council.md) · `openai/codex@dfd76bb` · `google-gemini/gemini-api-cli@3dcbb6e` · `google/adk-python@03725e8`
-- 关联模式：verified-agent-swarm-harness-and-model-casting · google-agent-stack-protocols-and-runtimes
+- 源码实例：[`karpathy/llm-council@92e1fcc`](../repos/karpathy__llm-council.md) · `openai/codex@dfd76bb` · [`google-gemini/gemini-api-cli@3dcbb6e`](../repos/google-gemini__gemini-api-cli.md) · [`google/adk-python@03725e8`](../repos/google__adk-python.md)
+- 关联模式：[verified-agent-swarm-harness-and-model-casting](verified-agent-swarm-harness-and-model-casting.md) · google-agent-stack-protocols-and-runtimes

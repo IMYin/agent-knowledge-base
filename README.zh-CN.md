@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![KB Lint](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml/badge.svg)](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml)
-![Coverage](https://img.shields.io/badge/KB-7%20专题指南%20%C2%B7%2012%20工程模式%20%C2%B7%2026%20源码剖析-teal)
+![Coverage](https://img.shields.io/badge/KB-8%20专题指南%20%C2%B7%2013%20工程模式%20%C2%B7%2030%20源码剖析-teal)
 
 面向 AI 编码智能体与软件工程师的**源码级工程知识库**：将绑定精确 Git Commit 与源码行号（`path#Lxx-Lyy`）的开源仓库解剖、常见踩坑边界与跨项目工程模式沉淀为可直接挂载复用的工程记忆体系。
 
@@ -86,25 +86,34 @@ python3 scripts/check-kb.py
 - **工程模式**：[确定性代码成片帧契约与无损流式渲染管线](./patterns/deterministic-code-film-contract.md)
 - **源码剖析**：[`remotion-dev/remotion`](./repos/remotion-dev__remotion.md) · [`heygen-com/hyperframes`](./repos/heygen-com__hyperframes.md) · [`sarpstar/cinecode`](./repos/sarpstar__cinecode.md) · [`motion-canvas/motion-canvas`](./repos/motion-canvas__motion-canvas.md)
 
+### 8. 多 Agent 开发小队编排、反偷懒门禁与成本控制
+- **专题指南**：[多 Agent 开发小队编排与成本控制：角色分级、反偷懒门禁、增量读档与无状态外包](./guides/multi-agent-team-orchestration-and-cost-control.md)
+- **工程模式**：[可验证 Agent Swarm Harness 护栏与异构分权模式](./patterns/verified-agent-swarm-harness-and-model-casting.md)
+- **源码剖析**：[`google/adk-python`](./repos/google__adk-python.md) · [`addyosmani/agent-skills`](./repos/addyosmani__agent-skills.md) · [`Donchitos/Claude-Code-Game-Studios`](./repos/Donchitos__Claude-Code-Game-Studios.md) · [`google-gemini/gemini-api-cli`](./repos/google-gemini__gemini-api-cli.md)
+
 ---
 
-## 已收录源码级仓库剖析（26 仓）
+## 已收录源码级仓库剖析（30 仓）
 
 | 开源仓库 | 审计 Commit | 一句话核心结论 | 详情 |
 |---|---|---|---|
 | [`0xpratzyy/dissect`](https://github.com/0xpratzyy/dissect) | `66993ef` | 逐帧视觉声学测量配百分制重制验收，视频逆向闭环扎实 | [源码剖析](./repos/0xpratzyy__dissect.md) |
 | [`2akouwu/reverify`](https://github.com/2akouwu/reverify) | `f32ea84` | 确定性工具裁决断言，账本与无摘要轮换抗幻觉 | [源码剖析](./repos/2akouwu__reverify.md) |
+| [`Donchitos/Claude-Code-Game-Studios`](https://github.com/Donchitos/Claude-Code-Game-Studios) | `abc0de7` | 49 角色配纯 Shell `40KB` 读档守门员、章节哈希增量回执与确定性回放 | [源码剖析](./repos/Donchitos__Claude-Code-Game-Studios.md) |
 | [`FFmpeg/FFmpeg`](https://github.com/FFmpeg/FFmpeg) | `64b26fd` | 帧边界对齐、qsin 等功率交叉、Lanczos 与 NVENC/响度质检核心引擎 | [源码剖析](./repos/FFmpeg__FFmpeg.md) |
 | [`JuneYaooo/rea-video`](https://github.com/JuneYaooo/rea-video) | `0d0d1e1` | 确定性运动取证融合贝叶斯判源，沉淀分层 `VIDEO.md` | [源码剖析](./repos/JuneYaooo__rea-video.md) |
 | [`MemPalace/mempalace`](https://github.com/MemPalace/mempalace) | `87ae502` | 原话检索与 3 工具轻 MCP 出色，多宿主与中文检索需补丁 | [源码剖析](./repos/MemPalace__mempalace.md) |
 | [`MengTo/Skills`](https://github.com/MengTo/Skills) | `8b526e8` | 223 个前端与动效技能库：反 AI 套路门禁加自包含沙箱验证 | [源码剖析](./repos/MengTo__Skills.md) |
 | [`NiazMorshed2007/reanimate`](https://github.com/NiazMorshed2007/reanimate) | `3f7a55a` | 虚拟时钟配引擎场景探针，像素级克隆 WebGL 网页动效 | [源码剖析](./repos/NiazMorshed2007__reanimate.md) |
 | [`Nutlope/hallmark`](https://github.com/Nutlope/hallmark) | `04977e1` | 前端反套路双层门禁：主题发牌防趋同配像素级冷审 | [源码剖析](./repos/Nutlope__hallmark.md) |
+| [`addyosmani/agent-skills`](https://github.com/addyosmani/agent-skills) | `e997ac5` | 26 套研发技能、剥离推理独立审查、防假绿门禁与 95% 棘轮评测 | [源码剖析](./repos/addyosmani__agent-skills.md) |
 | [`basicmachines-co/basic-memory`](https://github.com/basicmachines-co/basic-memory) | `9a99b36` | 双向 Markdown 图谱扎实，默认英文向量与 AGPL-3.0 需防 | [源码剖析](./repos/basicmachines-co__basic-memory.md) |
 | [`browser-use/video-use`](https://github.com/browser-use/video-use) | `43cfc56` | 语音词级索引先定位再抽帧，FFmpeg 分段无损拼接剪辑 | [源码剖析](./repos/browser-use__video-use.md) |
 | [`drashyakuruwa/Google-I-O-2026-Journey`](https://github.com/drashyakuruwa/Google-I-O-2026-Journey) | `0a92c98` | 零资产 R3F 等轴测 3D 城，程序化建筑漫游技术母体 | [源码剖析](./repos/drashyakuruwa__Google-I-O-2026-Journey.md) |
 | [`finiking/model-lab`](https://github.com/finiking/model-lab) | `71e379c` | 单文件 3D 双盲评测台，拆解重庆沙盘零外链与渲染防坑 | [源码剖析](./repos/finiking__model-lab.md) |
 | [`google-gemini/demolab`](https://github.com/google-gemini/demolab) | `6a5e364` | 13 文件紧凑纯文档技能，以硬数值约束反模板但缺脚本校验 | [源码剖析](./repos/google-gemini__demolab.md) |
+| [`google-gemini/gemini-api-cli`](https://github.com/google-gemini/gemini-api-cli) | `4ead9fd` | Go 无状态 Agent 工具契约：`--dry-run` 预检、0/1/2/3 退出码与路径信封 | [源码剖析](./repos/google-gemini__gemini-api-cli.md) |
+| [`google/adk-python`](https://github.com/google/adk-python) | `03725e8` | Workflow 元组并行扇出、`JoinNode` 屏障、节点无历史默认与无条件环校验 | [源码剖析](./repos/google__adk-python.md) |
 | [`google/elephant-goldfish-model`](https://github.com/google/elephant-goldfish-model) | `4693375` | 长记忆开发配失忆金鱼只读盲审，跨 7 宿主落定上下文隔离 | [源码剖析](./repos/google__elephant-goldfish-model.md) |
 | [`googlecolab/google-colab-cli`](https://github.com/googlecolab/google-colab-cli) | `7370b25` | 官方无头 Colab CLI，WebSocket 隧道调度与 `finally: _teardown()` 自动停机 | [源码剖析](./repos/googlecolab__google-colab-cli.md) |
 | [`heygen-com/hyperframes`](https://github.com/heygen-com/hyperframes) | `71228e0` | 注入 `VIRTUAL_TIME_SHIM` 冻结时钟/随机源，多 Chrome 交错无盘 `image2pipe` 直编 | [源码剖析](./repos/heygen-com__hyperframes.md) |
