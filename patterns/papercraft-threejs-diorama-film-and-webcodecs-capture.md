@@ -29,7 +29,7 @@ visibility: "public"
   - 叙事是**"揭示前沿"**：白纸/线稿随时间轴逐格立起、上色，一镜到底沿轨道推进（铁轨、河流、日历格、命盘格）。
   - 需要**逐帧可复现**的审片循环（`restart(); step(T)` 抽任意帧比较），以及比 `page.screenshot` PNG 往返快一个数量级的浏览器内编码出片。
 - 什么时候不该用（过度设计信号）：
-  - 2D 扁平动效、字幕卡、数据图表 —— 走 Remotion / HyperFrames / `code-rendered-film` 即可（见 deterministic-code-film-contract）。
+  - 2D 扁平动效、字幕卡、数据图表 —— 走 Remotion / HyperFrames / `code-rendered-film` 即可（见 [deterministic-code-film-contract](deterministic-code-film-contract.md)）。
   - 写实建筑/剖面沙盘（金属、玻璃、霓虹）—— 纸 BRDF 会把一切压成哑光，改走 [cutaway-3d-diorama-metal-webgl-and-ab-harness](cutaway-3d-diorama-metal-webgl-and-ab-harness.md)。
   - 无 GPU 的容器渲染：PCSS + 40-tap DOF 走软件 WebGL 会极慢且 WebCodecs 硬编不可用。
 
@@ -118,4 +118,4 @@ H.setCameraController((t, dt, ctx) => {
 ## 源码锚点与参考
 
 - 源码实例：[`xikhar/papercraft@30e9aaf`](../repos/xikhar__papercraft.md) —— `skills/papercraft/assets/lib/paperkit-3d.js#L18-L1240`（纸面/BRDF/卡片/铰链/PCSS/PaperPost）、`assets/lib/paper-motion.js#L15-L244`（glideSchedule/polarCameraPos/checkContinuity/FlapSpring/windSway/固定步时钟）、`assets/templates/popup-3d/harness.js#L61-L966`（cue/mood/相机控制器/`__papercraft.step`）、`scripts/capture.py#L59-L674`（GPU Chrome/WebCodecs/校准/encode_mp4/PNG 回退）
-- 相关模式：deterministic-code-film-contract · [cutaway-3d-diorama-metal-webgl-and-ab-harness](cutaway-3d-diorama-metal-webgl-and-ab-harness.md) · procedural-world-and-camera-rig-pipeline · [agentic-video-and-3d-toolchain-matrix](agentic-video-and-3d-toolchain-matrix.md) · [colab-gpu-offload-and-headless-comfyui-video-pipeline](colab-gpu-offload-and-headless-comfyui-video-pipeline.md)
+- 相关模式：[deterministic-code-film-contract](deterministic-code-film-contract.md) · [cutaway-3d-diorama-metal-webgl-and-ab-harness](cutaway-3d-diorama-metal-webgl-and-ab-harness.md) · procedural-world-and-camera-rig-pipeline · [agentic-video-and-3d-toolchain-matrix](agentic-video-and-3d-toolchain-matrix.md) · [colab-gpu-offload-and-headless-comfyui-video-pipeline](colab-gpu-offload-and-headless-comfyui-video-pipeline.md)

@@ -16,6 +16,7 @@ tags:
 summary: "贯通手绘墨线/日式作画/CPU双缓冲像素四通道风格化、参考动画跨Worker逆向复刻与4,288动作实测去机械门禁、GSAP/Motion/R3F/Theatre.js离线寻帧契约及Claude插件209文件合规扇出的全链路闭环。"
 sources:
   - "../repos/NiazMorshed2007__reanimate.md"
+  - "../repos/heygen-com__hyperframes.md"
   - "../repos/Nutlope__hallmark.md"
 domain: "frontend"
 verdict: "手绘像素四通道风格化、逆向逐帧复刻与多引擎离线寻帧闭环"
@@ -28,7 +29,7 @@ visibility: "public"
 ## 触发场景（When to Use）
 
 - **什么时候应当采用本模式**：
-  - 使用代码生成面向营销/科普/游戏展示的手绘墨线、日式作画（Sakuga）或复古像素风动画短片，或需要在浏览器的 `GSAP`、`Motion`、`React Three Fiber`、`Theatre.js` 之间为不同场景选择正确运行时并完成离线确定性 MP4/图集导出（衔接 deterministic-code-film-contract）。
+  - 使用代码生成面向营销/科普/游戏展示的手绘墨线、日式作画（Sakuga）或复古像素风动画短片，或需要在浏览器的 `GSAP`、`Motion`、`React Three Fiber`、`Theatre.js` 之间为不同场景选择正确运行时并完成离线确定性 MP4/图集导出（衔接 [deterministic-code-film-contract](../patterns/deterministic-code-film-contract.md)）。
   - 需要对已有优质网页、WebGL/WebGPU 动效或参考视频做精确到毫秒和缓动曲线的 1:1 逆向克隆，或清除 LLM 默认代码动画中常见的“PPT 翻页、等速直线漂移、HUD 角标、紫蓝光晕与 AI 自我宣判通过”等机械感（衔接 [anti-ai-slop-design-and-numeric-prompts](../patterns/anti-ai-slop-design-and-numeric-prompts.md)）。
   - 需要把含可执行脚本/地理数据的多媒体 Agent Skill 编译分发到 Claude Code `/plugin` 等受限插件市场，同时守住多宿主文件上限与 Blender/HyperFrames 安全护栏（衔接 [agentic-video-and-3d-toolchain-matrix](../patterns/agentic-video-and-3d-toolchain-matrix.md)）。
 - **什么时候不该用（过度设计信号）**：
@@ -136,7 +137,7 @@ export async function stepRuntimeAt(tSec, { mode, tl, r3fAdvance, theatreSeq, ra
    - 通过 `_action_fcurves(anim_data, action)`（`addon.py#L1983-L2035`）优先经 `action_get_channelbag_for_slot` 适配 Blender 4.4+/5.0+ Slotted Actions（移除 `Action.fcurves`）并兼容旧版；
    - `look()` 回退闭包 `native()` 同步受 `args["max_size"]` `[200, 2000]` 钳制（`server.py#L1626-L1629`）；
    - `safe_mode.py` `visit_Call()` 对**任意**调用拦截 `use_scripts=` 关键字并封禁 `_FILE_LOAD_OPS` 的 `**kwargs` 动态解包（`#L47-L49,#L383-L394,#L794-L803`），单测在 `conftest.py` 强制 `DISABLE_TELEMETRY=1`。
-3. **HyperFrames 进程管道、云端包校验与 3D 显存 Lint 增量（`heygen-com/hyperframes@8a6e87f`）**：
+3. **HyperFrames 进程管道、云端包校验与 3D 显存 Lint 增量（[`heygen-com/hyperframes@8a6e87f`](../repos/heygen-com__hyperframes.md)）**：
    - **退出观测与 `EPIPE` 精确隔离**：`waitForExitStatus(browser)` 在连接断开后等待至多 `500ms` 获取真实进程退出码（`openPage.ts#L3-L48`），`WeakSet` 去重的 `absorbBrowserPipeErrors(browser)` 仅吞掉濒死浏览器 `proc.stdio` 的 `EPIPE`/`ECONNRESET`（`browserManager.ts#L1066-L1085`），同时移除 CLI 顶层笼统 `uncaughtException` `EPIPE` 吞错分支（`cli.ts#L569-L575`）；
    - **上传前包体积快速失败**：`planLargestWhileOver` + `projectAfterOffload` + `beforeUpload` 钩子 `assertProjectedArchiveFits`（每文件 `256B` ZIP 头 + `1024B` 尾，超限直测压缩大小提前报错，`offload.ts#L763-L1037`，`cloud/render.ts#L846-L883`）；
    - **3D 显存护栏与密封预览**：第 13 组规则 `three_d_layer_far_larger_than_stage`（跳过 `@keyframes` 与平面 `translate3d`）拦截面积超舞台 `MAX_STAGE_MULTIPLE = 4` 倍的真 3D 图层防整层光栅爆显存（`rules/layers.ts#L1-L111`）；Studio 强制 `MAX_MESSAGE_LIST = 1000` / `MAX_FRAME_CLIPS = 100_000` 边界、`pointerrawupdate` 群组拖拽对齐、`cgroupV2CpuLimit()` 并发对齐及同源 `blob:`/`data:` 运行时音频物化（单条 `<= 64 MiB` / 总计 `<= 128 MiB`）。
@@ -151,9 +152,9 @@ export async function stepRuntimeAt(tSec, { mode, tl, r3fAdvance, theatreSeq, ra
 
 ## 源码锚点与参考
 
-- 相邻模式：deterministic-code-film-contract · [anti-ai-slop-design-and-numeric-prompts](../patterns/anti-ai-slop-design-and-numeric-prompts.md) · [agentic-video-and-3d-toolchain-matrix](../patterns/agentic-video-and-3d-toolchain-matrix.md)
+- 相邻模式：[deterministic-code-film-contract](../patterns/deterministic-code-film-contract.md) · [anti-ai-slop-design-and-numeric-prompts](../patterns/anti-ai-slop-design-and-numeric-prompts.md) · [agentic-video-and-3d-toolchain-matrix](../patterns/agentic-video-and-3d-toolchain-matrix.md)
 - 源码实例（新增 8 仓 + 增量 2 仓 + 复用 6 仓）：
   - `patch-gg/pixelfx@5294518` · `Tejashmakwana/motionmaxxing@8c8ec0f` · [`NiazMorshed2007/reanimate@3f7a55a`](../repos/NiazMorshed2007__reanimate.md) · `remotion-dev/claude-code-plugin@f96c742`
   - `greensock/GSAP@5e6c35f` · `motiondivision/motion@6390e6d` · `theatre-js/theatre@6ea82b9` · `pmndrs/react-three-fiber@d74622e`
-  - `ahujasid/mcp-for-blender@7f31a46` · `heygen-com/hyperframes@8a6e87f`
+  - `ahujasid/mcp-for-blender@7f31a46` · [`heygen-com/hyperframes@8a6e87f`](../repos/heygen-com__hyperframes.md)
   - `JDhruv14/line-art-animation@c43d698` · `finktheartist/sakuga-vfx@c3dabb1` · `rough-stuff/rough@56a2762` · [`Nutlope/hallmark@04977e1`](../repos/Nutlope__hallmark.md) · `greensock/gsap-skills@aed9cfd` · `remotion-dev/skills@a3f4098`

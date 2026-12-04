@@ -202,4 +202,4 @@ Prompt 为自动化视觉审校定义了 4 个核心全局 Hook，两份代码�
 
 ---
 
-- **关联 Pattern**：[cutaway-3d-diorama-metal-webgl-and-ab-harness](../patterns/cutaway-3d-diorama-metal-webgl-and-ab-harness.md)、[zero-asset-procedural-architecture-and-plan-walkthrough](../patterns/zero-asset-procedural-architecture-and-plan-walkthrough.md)、deterministic-code-film-contract、[anti-ai-slop-design-and-numeric-prompts](../patterns/anti-ai-slop-design-and-numeric-prompts.md)
+- **关联 Pattern**：[cutaway-3d-diorama-metal-webgl-and-ab-harness](../patterns/cutaway-3d-diorama-metal-webgl-and-ab-harness.md)、[zero-asset-procedural-architecture-and-plan-walkthrough](../patterns/zero-asset-procedural-architecture-and-plan-walkthrough.md)、[deterministic-code-film-contract](../patterns/deterministic-code-film-contract.md)、[anti-ai-slop-design-and-numeric-prompts](../patterns/anti-ai-slop-design-and-numeric-prompts.md)

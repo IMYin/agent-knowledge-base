@@ -106,7 +106,7 @@ visibility: "public"
   - **伴生核心仓库（已在知识库归档）**：JuneYaooo/capsule-cinema（生成调度与时间线执行端）、JuneYaooo/rea-toon（多集短剧链）、videomd/videomd（`VIDEO.md` 开放规范与校验库）。
   - **值得特别标记的第三方代码库/竞品参照/非上游权重宿主**：
     1. `https://github.com/xuankhanh/MediaDownloader`（`rea_video/effects.py#L20`）：意外作为 `bandit-v2-multi.onnx` (~149 MB) 二进制 Release 宿主（非原论文作者仓库 `kwatcharasupat/bandit-v2`），虽有 SHA-256 锁定但存在供应链可用性及 CC BY-SA 4.0 许可耦合风险。
-    2. `https://github.com/heygen-com/hyperframes`（已在知识库收录为 heygen-com/hyperframes；见 `skills/rea-video/references/code-render.md#L9`, `remake-tools.md#L9`, `docs/en/workflow.md#L150`, `rea_video/plan.py#L34`）：项目官方首推的 HTML/CSS 代码渲染视频重建框架之一（与 Remotion 并列）。
+    2. `https://github.com/heygen-com/hyperframes`（已在知识库收录为 [heygen-com/hyperframes](./heygen-com__hyperframes.md)；见 `skills/rea-video/references/code-render.md#L9`, `remake-tools.md#L9`, `docs/en/workflow.md#L150`, `rea_video/plan.py#L34`）：项目官方首推的 HTML/CSS 代码渲染视频重建框架之一（与 Remotion 并列）。
     3. `https://github.com/derek-zhuolin/video-replicate-studio`（`rea_video/capabilities/models/{video,character,render-post}.yaml`）：在能力地图多个条目的实测定价/接入证据中被引用的外部视频复刻参考仓。
     4. `https://github.com/hypit-ai/hypit`（`README.md#L223`, `rea_video/capabilities/models/{video,analysis}.yaml`）：同类开源 Agent 视频复刻参照项目（提供 `HypiHub` 实测价格与参考模式案例）；另有创作灵感来源 `morluto/rea`（`README.md#L290`）以及 ONNX/能力地图中直接调用或索引的上游开源工具/模型仓（`TRvlvr/model_repo`、`k2-fsa/sherpa-onnx`、`opencv/opencv_zoo`、`DepthAnything/Video-Depth-Anything`、`IDEA-Research/DWPose`、`Wan-Video/Wan-Animate-2`、`ali-vilab/VACE`、`MeiGen-AI/InfiniteTalk`、`Tencent-Hunyuan/HunyuanVideo-Foley`、`hzwer/ECCV2022-RIFE`、`facebookresearch/{sam2,demucs}`、`PaddlePaddle/PaddleOCR` 等），以及商业赞助商桌面端 **ChatCut**（`chatcut.io`，`skills/rea-video/references/chatcut.md#L3`）。
 

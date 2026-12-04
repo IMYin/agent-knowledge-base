@@ -79,4 +79,4 @@ visibility: "public"
   1. **离线帧精确视频渲染模板**：禁用 `Clock` 与无参 `Timer.update()`，主循环改为 `for (let f = 0; f < totalFrames; f++) { const t = f / fps; mixer.setTime(t); composer.render(1 / fps); await readRenderTargetPixelsAsync(...); }`。
   2. **HDR 后处理标准链**：`RenderPass` →（HDR 效果如 `UnrealBloomPass`）→ `OutputPass` →（可选 LDR 抗锯齿如 `FXAAPass`），配合 `HalfFloatType` 渲染目标与 `AgXToneMapping` / `NeutralToneMapping`。
   3. **多动画平滑混合**：复用 `PropertyMixer` 的 `[incoming | accu0 | accu1 | orig | addAccu]` 分段缓冲思路处理声明式状态叠加与脏检测。
-- **关联 Pattern**：deterministic-code-film-contract · [agentic-video-and-3d-toolchain-matrix](../patterns/agentic-video-and-3d-toolchain-matrix.md)
+- **关联 Pattern**：[deterministic-code-film-contract](../patterns/deterministic-code-film-contract.md) · [agentic-video-and-3d-toolchain-matrix](../patterns/agentic-video-and-3d-toolchain-matrix.md)

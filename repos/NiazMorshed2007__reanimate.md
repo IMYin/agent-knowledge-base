@@ -74,4 +74,4 @@ visibility: "public"
 - **如何迁移到未来项目**：
   1. **网页级渲染与跨线程确定性抓帧器**：`inpage/clock.js` 与 `capture.ts` 中“虚拟时间 + `MessageChannel` 微任务让步 + CDP `Target.setAutoAttach` Worker 确定性种子注入”组合，可直接迁移到自研网页录屏渲染器或前端动效回归测试基础设施。
   2. **动效克隆与改版回归评估组件**：`easing.ts` 的自由声明时长 `cubic-bezier` 联合拟合与 `compare.ts` 的 `activity()` 自差分时间包络对比，可移植为任何 UI 动效复刻或重构前后的行为一致性卡点。
-- **关联 Pattern**：[hand-drawn-pixel-stylization-and-animation-remake-loop](../patterns/hand-drawn-pixel-stylization-and-animation-remake-loop.md) · deterministic-code-film-contract · [anti-ai-slop-design-and-numeric-prompts](../patterns/anti-ai-slop-design-and-numeric-prompts.md)
+- **关联 Pattern**：[hand-drawn-pixel-stylization-and-animation-remake-loop](../patterns/hand-drawn-pixel-stylization-and-animation-remake-loop.md) · [deterministic-code-film-contract](../patterns/deterministic-code-film-contract.md) · [anti-ai-slop-design-and-numeric-prompts](../patterns/anti-ai-slop-design-and-numeric-prompts.md)

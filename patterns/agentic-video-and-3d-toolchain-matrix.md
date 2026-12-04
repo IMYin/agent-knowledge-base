@@ -13,11 +13,15 @@ tags:
   - agent-skills
 summary: "面向视频生成、手绘/作画动效、智能剪辑、盲超分、Web 3D/Blender 双模自动化与跨宿主 Skill 编译分发的全栈选型矩阵、架构边界及实测避坑指南。"
 sources:
+  - "../repos/remotion-dev__remotion.md"
+  - "../repos/heygen-com__hyperframes.md"
+  - "../repos/motion-canvas__motion-canvas.md"
   - "../repos/browser-use__video-use.md"
   - "../repos/xinntao__Real-ESRGAN.md"
   - "../repos/mrdoob__three.js.md"
   - "../repos/pbakaus__impeccable.md"
   - "../repos/Nutlope__hallmark.md"
+  - "../repos/sarpstar__cinecode.md"
 domain: "multimodal"
 verdict: "视频生成、三维自动化与跨宿主技能选型边界与避坑矩阵"
 summary_en: "Decision matrix and pitfall guide across AI video, 2D/3D animation, blind upscaling, dual-mode Blender automation, and cross-host skill builds."
@@ -45,9 +49,9 @@ visibility: "public"
 
 | 能力层 | 核心仓库（`owner/repo@sha`） | 核心架构原语 | 最适场景 | 关键权衡 / 许可 / 运行边界 |
 |---|---|---|---|---|
-| **代码渲染视频引擎** | `remotion-dev/remotion@53975c8` | React 帧树 + `delayRender()` + Rust 视频抽帧代理 + POSIX 共享内存池 | 多轨工程化 SaaS 视频批量生产、Studio 可视化双向调参 | 个人与 `<= 3` 人公司免费，超限需商业许可；禁 CSS `transition` 与 R3F `useFrame` |
-| **代码渲染视频引擎** | `heygen-com/hyperframes@7c217d9` | `VIRTUAL_TIME_SHIM` + 13 适配器 + `BeginFrame`/`CanvasDrawElement` + `FrameReorderBuffer` | Coding Agent 直写原生 HTML/CSS/GSAP/Three.js 免框架重写直出视频 | 无需 React 或付费授权；`BeginFrame` 仅 Linux `chrome-headless-shell`，大单文件复杂度高 |
-| **代码渲染视频引擎** | `motion-canvas/motion-canvas@7b91435` | `function*` 协程 + `time`/`fixedTime` 双轨 + 惰性信号 + Canvas2D `rawvideo` 流 | 算法演示、架构演进、技术科普序列动画 | 强依赖 Vite 浏览器环境；回跳 Seek 从场景 `firstFrame` 重放，长片须拆短场景 |
+| **代码渲染视频引擎** | [`remotion-dev/remotion@53975c8`](../repos/remotion-dev__remotion.md) | React 帧树 + `delayRender()` + Rust 视频抽帧代理 + POSIX 共享内存池 | 多轨工程化 SaaS 视频批量生产、Studio 可视化双向调参 | 个人与 `<= 3` 人公司免费，超限需商业许可；禁 CSS `transition` 与 R3F `useFrame` |
+| **代码渲染视频引擎** | [`heygen-com/hyperframes@7c217d9`](../repos/heygen-com__hyperframes.md) | `VIRTUAL_TIME_SHIM` + 13 适配器 + `BeginFrame`/`CanvasDrawElement` + `FrameReorderBuffer` | Coding Agent 直写原生 HTML/CSS/GSAP/Three.js 免框架重写直出视频 | 无需 React 或付费授权；`BeginFrame` 仅 Linux `chrome-headless-shell`，大单文件复杂度高 |
+| **代码渲染视频引擎** | [`motion-canvas/motion-canvas@7b91435`](../repos/motion-canvas__motion-canvas.md) | `function*` 协程 + `time`/`fixedTime` 双轨 + 惰性信号 + Canvas2D `rawvideo` 流 | 算法演示、架构演进、技术科普序列动画 | 强依赖 Vite 浏览器环境；回跳 Seek 从场景 `firstFrame` 重放，长片须拆短场景 |
 | **2D 手绘与作画特效** | `JDhruv14/line-art-animation@c43d698` | `gait.ts` 生物力学步态逆解 + 2 骨 IK + 开放双线 `limb()` + 昼夜反色 | 零依赖 SVG 手绘角色行走/骑行/交互与极简叙事短片 | 强绑定二维侧视平面与约 `95` 单位固定身高；`spring()` 显式欧拉要求 `dt <= 0.05` |
 | **2D 手绘与作画特效** | `finktheartist/sakuga-vfx@c3dabb1` | 全页前景+背层双 Canvas + 子步 `Spring` + 4 拍反色打击帧 + Potrace 字形 | 动漫打击感 UI 控件、游戏化反馈与片尾爆发特效 | 特效色板与局部 `backLayer` 硬编码/偏高 `z-index`；43 帧液态开关内联图集 ~507 KB |
 | **2D 手绘与作画特效** | `rough-stuff/rough@56a2762` | `Generator -> OpSet[] -> Canvas/SVG` IR + 双笔弓形抖动 + 6 种扫描线填充 | 科普黑板图解、图表草图、Excalidraw 风格动画 | 纯静态帧几何库（动画按固定周期调 `seed` 做可控沸腾）；`DotFiller` 未走种子 PRNG |
@@ -81,7 +85,7 @@ visibility: "public"
 
 | 仓库（`owner/repo@sha`） | 实际形态 | 最值得抄的可执行部件 | 声明核验 / 硬边界 |
 |---|---|---|---|
-| `sarpstar/cinecode@c8a3e75` | 重型 Claude Code Skill（~45k 行，hooks `guard.py` 管门禁与上下文预算）；Quick 单 Canvas2D HTML / Film 六道门（Three.js r186 或 WebGL2 GLSL） | 零依赖 `capture.mjs`（CDP 多 Chrome、`--verify`、内容哈希续渲、BT.709、float WAV）+ `make.py` → `-14 LUFS` 两遍母带 + QC 小样表 | 刻意非一键（每门人工批准、听选音乐 / 嗓音）；旁白走付费 Gemini / ElevenLabs TTS；58 风格中 51 个来自 lemo-opuscar |
+| [`sarpstar/cinecode@c8a3e75`](../repos/sarpstar__cinecode.md) | 重型 Claude Code Skill（~45k 行，hooks `guard.py` 管门禁与上下文预算）；Quick 单 Canvas2D HTML / Film 六道门（Three.js r186 或 WebGL2 GLSL） | 零依赖 `capture.mjs`（CDP 多 Chrome、`--verify`、内容哈希续渲、BT.709、float WAV）+ `make.py` → `-14 LUFS` 两遍母带 + QC 小样表 | 刻意非一键（每门人工批准、听选音乐 / 嗓音）；旁白走付费 Gemini / ElevenLabs TTS；58 风格中 51 个来自 lemo-opuscar |
 | `kiselas/every-frame-is-code@603357f` | 小型规则 Skill `motion-kit`（17 md + ~2.2k 行 JS） | `render.mjs`：`__draw(t)` + Playwright 并行分块 x264 + `concat -c copy` + OfflineAudio 混音；`beatmap.mjs` 节拍网格 | Canvas / WebGL / Three.js / GLSL 四栈成立；无 `--verify` / 续渲；顺序物理与并行冲突、字体失败静默 |
 | `Vincentwei1021/video-shotcraft@1152363` | Remotion 镜头卡库（Apache-2.0，~23k★） | 124 张 recipe card（10 类，各指向调好的 demo TSX）+ `PageCam.tsx` CSS 3D 2.5D 运镜（2× 截图 + CSS `zoom` 保字锐）+ Freesound CC0 白名单 / sha256 锁 SFX | “150 模板”实为 124 卡 + 150 风格变体；**LLM 读卡 frontmatter 沿能量曲线选镜**（`references/pipeline.md#L115-L145`、`sequences/promo-energy-arc.md`），无选择代码；卡点仅文档；AI 视频仅 `ClipCard` 包外部 mp4 |
 | `sub-level/marketing-videos@696073f` | 小 Remotion 样板 + 5 Skill | `SCENE` 表算 `TOTAL_FRAMES`、Context 单树出横竖 / 明暗版、2× 超采样 Lanczos、DeviceStage 7 条 three.js 渲染坑 | AI 视频（Higgsfield / Epidemic Sound）仅 MCP 配置 + “静帧先审批再 i2v”文档 |
@@ -102,5 +106,5 @@ visibility: "public"
 
 ## 源码锚点与参考
 
-- 源码实例：`remotion-dev/remotion@53975c8` · `remotion-dev/skills@a3f4098` · `heygen-com/hyperframes@7c217d9` · `motion-canvas/motion-canvas@7b91435` · `JDhruv14/line-art-animation@c43d698` · `finktheartist/sakuga-vfx@c3dabb1` · `rough-stuff/rough@56a2762` · [`browser-use/video-use@43cfc56`](../repos/browser-use__video-use.md) · `Forward-Future/scarlet@fcb077e` · [`xinntao/Real-ESRGAN@a4abfb2`](../repos/xinntao__Real-ESRGAN.md) · [`mrdoob/three.js@940edbc`](../repos/mrdoob__three.js.md) · `ahujasid/mcp-for-blender@a5a8acf` · `EL4CTEO/blender-skills@1a1cc6c` · [`pbakaus/impeccable@2fc5e14`](../repos/pbakaus__impeccable.md) · [`Nutlope/hallmark@04977e1`](../repos/Nutlope__hallmark.md) · `greensock/gsap-skills@aed9cfd`
+- 源码实例：[`remotion-dev/remotion@53975c8`](../repos/remotion-dev__remotion.md) · `remotion-dev/skills@a3f4098` · [`heygen-com/hyperframes@7c217d9`](../repos/heygen-com__hyperframes.md) · [`motion-canvas/motion-canvas@7b91435`](../repos/motion-canvas__motion-canvas.md) · `JDhruv14/line-art-animation@c43d698` · `finktheartist/sakuga-vfx@c3dabb1` · `rough-stuff/rough@56a2762` · [`browser-use/video-use@43cfc56`](../repos/browser-use__video-use.md) · `Forward-Future/scarlet@fcb077e` · [`xinntao/Real-ESRGAN@a4abfb2`](../repos/xinntao__Real-ESRGAN.md) · [`mrdoob/three.js@940edbc`](../repos/mrdoob__three.js.md) · `ahujasid/mcp-for-blender@a5a8acf` · `EL4CTEO/blender-skills@1a1cc6c` · [`pbakaus/impeccable@2fc5e14`](../repos/pbakaus__impeccable.md) · [`Nutlope/hallmark@04977e1`](../repos/Nutlope__hallmark.md) · `greensock/gsap-skills@aed9cfd`
 - 2026-11-28 增补：[papercraft-threejs-diorama-film-and-webcodecs-capture](papercraft-threejs-diorama-film-and-webcodecs-capture.md) · [`xikhar/papercraft@30e9aaf`](../repos/xikhar__papercraft.md)（Agent Skill 形态的 three.js 纸艺短片工具链：Skill 固化质感 + Agent 现写场景）

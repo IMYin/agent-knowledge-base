@@ -306,4 +306,4 @@ export class SpatialZeroAssetAudio {
 ## 源码锚点与参考
 
 - 源码实例：[`drashyakuruwa/Google-I-O-2026-Journey@0a92c98`](../repos/drashyakuruwa__Google-I-O-2026-Journey.md) · `drashyakuruwa/AMDVAAD-RUNNER@a898f37` · `drashyakuruwa/Remix-of-Banana-World@15dce9a` · [`mrdoob/three.js@940edbc`](../repos/mrdoob__three.js.md) · `huangserva/3DCellForge@df56957`
-- 相关模式：procedural-world-and-camera-rig-pipeline · deterministic-code-film-contract · game-ready-3d-character-and-prop-pipeline
+- 相关模式：procedural-world-and-camera-rig-pipeline · [deterministic-code-film-contract](deterministic-code-film-contract.md) · game-ready-3d-character-and-prop-pipeline
