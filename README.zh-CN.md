@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![KB Lint](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml/badge.svg)](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml)
-![Coverage](https://img.shields.io/badge/KB-6%20专题指南%20%C2%B7%2011%20工程模式%20%C2%B7%2022%20源码剖析-teal)
+![Coverage](https://img.shields.io/badge/KB-7%20专题指南%20%C2%B7%2012%20工程模式%20%C2%B7%2026%20源码剖析-teal)
 
 面向 AI 编码智能体与软件工程师的**源码级工程知识库**：将绑定精确 Git Commit 与源码行号（`path#Lxx-Lyy`）的开源仓库解剖、常见踩坑边界与跨项目工程模式沉淀为可直接挂载复用的工程记忆体系。
 
@@ -81,9 +81,14 @@ python3 scripts/check-kb.py
 - **工程模式**：[低成本 AI 视频粗剪编排与云端 L4 4K 60fps 母带化管线](./patterns/low-cost-ai-video-assembly-and-cloud-4k60-mastering.md) · [无头 Colab GPU 算力卸载、ComfyUI/MiniMax H3 分幕接力与 Blender 4K60 避坑管线](./patterns/colab-gpu-offload-and-headless-comfyui-video-pipeline.md)
 - **源码剖析**：[`FFmpeg/FFmpeg`](./repos/FFmpeg__FFmpeg.md) · [`xinntao/Real-ESRGAN`](./repos/xinntao__Real-ESRGAN.md) · [`hzwer/Practical-RIFE`](./repos/hzwer__Practical-RIFE.md) · [`googlecolab/google-colab-cli`](./repos/googlecolab__google-colab-cli.md)
 
+### 7. 确定性代码电影渲染、虚拟时钟与零落盘直推
+- **专题指南**：[确定性代码电影渲染管线：帧纯函数、虚拟时钟、冷跳验真与零落盘直推](./guides/deterministic-code-film-rendering.md)
+- **工程模式**：[确定性代码成片帧契约与无损流式渲染管线](./patterns/deterministic-code-film-contract.md)
+- **源码剖析**：[`remotion-dev/remotion`](./repos/remotion-dev__remotion.md) · [`heygen-com/hyperframes`](./repos/heygen-com__hyperframes.md) · [`sarpstar/cinecode`](./repos/sarpstar__cinecode.md) · [`motion-canvas/motion-canvas`](./repos/motion-canvas__motion-canvas.md)
+
 ---
 
-## 已收录源码级仓库剖析（22 仓）
+## 已收录源码级仓库剖析（26 仓）
 
 | 开源仓库 | 审计 Commit | 一句话核心结论 | 详情 |
 |---|---|---|---|
@@ -102,11 +107,15 @@ python3 scripts/check-kb.py
 | [`google-gemini/demolab`](https://github.com/google-gemini/demolab) | `6a5e364` | 13 文件紧凑纯文档技能，以硬数值约束反模板但缺脚本校验 | [源码剖析](./repos/google-gemini__demolab.md) |
 | [`google/elephant-goldfish-model`](https://github.com/google/elephant-goldfish-model) | `4693375` | 长记忆开发配失忆金鱼只读盲审，跨 7 宿主落定上下文隔离 | [源码剖析](./repos/google__elephant-goldfish-model.md) |
 | [`googlecolab/google-colab-cli`](https://github.com/googlecolab/google-colab-cli) | `7370b25` | 官方无头 Colab CLI，WebSocket 隧道调度与 `finally: _teardown()` 自动停机 | [源码剖析](./repos/googlecolab__google-colab-cli.md) |
+| [`heygen-com/hyperframes`](https://github.com/heygen-com/hyperframes) | `71228e0` | 注入 `VIRTUAL_TIME_SHIM` 冻结时钟/随机源，多 Chrome 交错无盘 `image2pipe` 直编 | [源码剖析](./repos/heygen-com__hyperframes.md) |
 | [`huytieu/COG-second-brain`](https://github.com/huytieu/COG-second-brain) | `144c7a3` | 纯 Markdown 多宿主技能包（无 MCP）；闭环佳但存在膨胀与漂移 | [源码剖析](./repos/huytieu__COG-second-brain.md) |
 | [`hzwer/Practical-RIFE`](https://github.com/hzwer/Practical-RIFE) | `bbfd2ea` | 任意时间步 IFNet 光流插帧，支持两帧滑窗 2:3 节拍与 SSIM 切镜防鬼影 | [源码剖析](./repos/hzwer__Practical-RIFE.md) |
 | [`karpathy/llm-council`](https://github.com/karpathy/llm-council) | `92e1fcc` | 三阶段匿名评议藏多处坑：未洗牌、未剔自评且主席能见原名 | [源码剖析](./repos/karpathy__llm-council.md) |
+| [`motion-canvas/motion-canvas`](https://github.com/motion-canvas/motion-canvas) | `7b91435` | TS 生成器协程双时间轨零漂移，画布 `RGBA` 裸流背压直推 FFmpeg | [源码剖析](./repos/motion-canvas__motion-canvas.md) |
 | [`mrdoob/three.js`](https://github.com/mrdoob/three.js) | `940edbc` | WebGL2/WebGPU 双后端，混合器与 `Timer` 稳跑确定性成片 | [源码剖析](./repos/mrdoob__three.js.md) |
 | [`pbakaus/impeccable`](https://github.com/pbakaus/impeccable) | `2fc5e14` | Rust 多包引擎跨 22 端反 AI 味校验，配双 Agent 互审 | [源码剖析](./repos/pbakaus__impeccable.md) |
+| [`remotion-dev/remotion`](https://github.com/remotion-dev/remotion) | `53975c8` | React 组件树即纯函数视频轴，`mulberry32` + `delayRender` + Rust 复合器 | [源码剖析](./repos/remotion-dev__remotion.md) |
+| [`sarpstar/cinecode`](https://github.com/sarpstar/cinecode) | `c8a3e75` | 零依赖 CDP 抓帧与 `k→0→k` 冷跳 SHA `--verify` 验真，配 BT.709 与 `-14 LUFS` 门 | [源码剖析](./repos/sarpstar__cinecode.md) |
 | [`xikhar/papercraft`](https://github.com/xikhar/papercraft) | `30e9aaf` | 立体书纸艺 Three.js 套件，固定时钟 WebCodecs 编码直出视频 | [源码剖析](./repos/xikhar__papercraft.md) |
 | [`xinntao/Real-ESRGAN`](https://github.com/xinntao/Real-ESRGAN) | `a4abfb2` | 盲超分框架：DNI 去噪插值、Py3.12 零改垫片与显存内 4K 直缩降 85.94% 带宽 | [源码剖析](./repos/xinntao__Real-ESRGAN.md) |
 

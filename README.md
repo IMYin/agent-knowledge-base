@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![KB Lint](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml/badge.svg)](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml)
-![Coverage](https://img.shields.io/badge/KB-6%20Guides%20%C2%B7%2011%20Patterns%20%C2%B7%2022%20Repo%20Audits-teal)
+![Coverage](https://img.shields.io/badge/KB-7%20Guides%20%C2%B7%2012%20Patterns%20%C2%B7%2026%20Repo%20Audits-teal)
 
 A source-verified engineering knowledge base for AI coding agents and engineers—distilling commit-anchored open-source repository audits, failure-mode postmortems, and cross-project architectural patterns into an agent-ready playbook.
 
@@ -83,9 +83,14 @@ python3 scripts/check-kb.py
 - **Patterns**: [Low-Cost AI Video Assembly & Cloud 4K60 Mastering](./patterns/low-cost-ai-video-assembly-and-cloud-4k60-mastering.md) · [Headless Colab GPU Offload & ComfyUI Video Relay](./patterns/colab-gpu-offload-and-headless-comfyui-video-pipeline.md)
 - **Audited Repos**: [`FFmpeg/FFmpeg`](./repos/FFmpeg__FFmpeg.md) · [`xinntao/Real-ESRGAN`](./repos/xinntao__Real-ESRGAN.md) · [`hzwer/Practical-RIFE`](./repos/hzwer__Practical-RIFE.md) · [`googlecolab/google-colab-cli`](./repos/googlecolab__google-colab-cli.md)
 
+### 7. Deterministic Code-to-Cinema Rendering & Zero-Disk Piping
+- **Guide**: [Deterministic Code-to-Cinema Rendering: Pure Frame Functions, Virtual Clocks, Seek Verification & Zero-Disk Piping](./guides/deterministic-code-film-rendering.md)
+- **Pattern**: [Deterministic Code-Film Contract & Lossless Streaming Pipeline](./patterns/deterministic-code-film-contract.md)
+- **Audited Repos**: [`remotion-dev/remotion`](./repos/remotion-dev__remotion.md) · [`heygen-com/hyperframes`](./repos/heygen-com__hyperframes.md) · [`sarpstar/cinecode`](./repos/sarpstar__cinecode.md) · [`motion-canvas/motion-canvas`](./repos/motion-canvas__motion-canvas.md)
+
 ---
 
-## Audited Repositories (22)
+## Audited Repositories (26)
 
 | Repository | Pinned Commit | Engineering Summary | Source Audit |
 |---|---|---|---|
@@ -104,11 +109,15 @@ python3 scripts/check-kb.py
 | [`google-gemini/demolab`](https://github.com/google-gemini/demolab) | `6a5e364` | 13-file Apache-2.0 multi-host plugin tuning Gemini 4 research and anti-slop UI via 16KB Markdown budgets, without scripts or linters. | [Audit](./repos/google-gemini__demolab.md) |
 | [`google/elephant-goldfish-model`](https://github.com/google/elephant-goldfish-model) | `4693375` | Google's Elephant-Goldfish plugin separating stateful builder context from zero-history read-only reviewers across 7+ hosts via trace probes. | [Audit](./repos/google__elephant-goldfish-model.md) |
 | [`googlecolab/google-colab-cli`](https://github.com/googlecolab/google-colab-cli) | `7370b25` | Official Apache-2.0 CLI exposing Colab GPUs/TPUs over Jupyter & SSH WebSocket tunnels with idempotent retry backoff and guaranteed `_teardown()`. | [Audit](./repos/googlecolab__google-colab-cli.md) |
+| [`heygen-com/hyperframes`](https://github.com/heygen-com/hyperframes) | `71228e0` | HTML-first video engine injecting `VIRTUAL_TIME_SHIM`, 13 deterministic adapters, interleaved `FrameReorderBuffer`, and zero-disk `image2pipe`. | [Audit](./repos/heygen-com__hyperframes.md) |
 | [`huytieu/COG-second-brain`](https://github.com/huytieu/COG-second-brain) | `144c7a3` | Pure-Markdown Obsidian+Git vault & 43-skill/10-agent multi-host pack (not an MCP server); strong V-model/CRM patterns, heavy bloat & doc drift. | [Audit](./repos/huytieu__COG-second-brain.md) |
 | [`hzwer/Practical-RIFE`](https://github.com/hzwer/Practical-RIFE) | `bbfd2ea` | Arbitrary-timestep IFNet optical-flow interpolator supporting 2-frame `2:3` 60fps cadence, SSIM cut protection, and `256px` mirror padding. | [Audit](./repos/hzwer__Practical-RIFE.md) |
 | [`karpathy/llm-council`](https://github.com/karpathy/llm-council) | `92e1fcc` | Karpathy's 3-stage LLM council (FastAPI + React + OpenRouter); audit flags missing Stage 2 shuffling/self-eval filter and Stage 3 name leaks. | [Audit](./repos/karpathy__llm-council.md) |
+| [`motion-canvas/motion-canvas`](https://github.com/motion-canvas/motion-canvas) | `7b91435` | Procedural 2D Canvas animation engine pairing TS generator coroutines (`time`/`fixedTime` dual tracks) with direct RGBA `rawvideo` FFmpeg piping. | [Audit](./repos/motion-canvas__motion-canvas.md) |
 | [`mrdoob/three.js`](https://github.com/mrdoob/three.js) | `940edbc` | JavaScript 3D engine offering ping-pong animation mixers, glTF spline interpolation, and WebGL2/WebGPU backends for deterministic code films. | [Audit](./repos/mrdoob__three.js.md) |
 | [`pbakaus/impeccable`](https://github.com/pbakaus/impeccable) | `2fc5e14` | 20-crate Rust engine delivering cross-22-harness design linting with 62 deterministic anti-slop rules, dual-agent critique, and live edit hooks. | [Audit](./repos/pbakaus__impeccable.md) |
+| [`remotion-dev/remotion`](https://github.com/remotion-dev/remotion) | `53975c8` | Deterministic React video engine mapping frames to pure trees via `useCurrentFrame`, `mulberry32`, `delayRender` barriers, and Rust/FFmpeg. | [Audit](./repos/remotion-dev__remotion.md) |
+| [`sarpstar/cinecode`](https://github.com/sarpstar/cinecode) | `c8a3e75` | Zero-dependency CDP capture harness with `k->0->k` SHA `--verify` determinism gate, staggered headless rendering, BT.709 & `-14 LUFS` mastering. | [Audit](./repos/sarpstar__cinecode.md) |
 | [`xikhar/papercraft`](https://github.com/xikhar/papercraft) | `30e9aaf` | Agent skill building Three.js r187 pop-up papercraft worlds (matte BRDF, `FlapSpring` hinges, PCSS shadows) rendered via Playwright WebCodecs. | [Audit](./repos/xikhar__papercraft.md) |
 | [`xinntao/Real-ESRGAN`](https://github.com/xinntao/Real-ESRGAN) | `a4abfb2` | Blind super-resolution framework with `SRVGGNetCompact`, DNI denoising interpolation, Py3.12 runtime shims, and in-VRAM 4K downscaling. | [Audit](./repos/xinntao__Real-ESRGAN.md) |
 
