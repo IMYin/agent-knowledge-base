@@ -14,6 +14,7 @@ tags:
 summary: "以容器/帧率/运动学取证+JEV拼格与防转码多数投票门控、UVR MDX-Net + BandIt v2 ONNX + 3D-Speaker 先三轨分离再测 F0/韵律、VIDEO.md L0–L4 渐进上下文（~ 观测推断隔离与 morluto/rea 证据账本谱系）及原语能力表+DTW 重装，实现参考视频低 Token 精准溯源与分路由低成本复刻，同时严守多协议许可与 POST-AAC/冻帧补位红线。"
 sources:
   - "../repos/JuneYaooo__rea-video.md"
+  - "../repos/kwatcharasupat__bandit-v2.md"
 domain: "multimodal"
 verdict: "以三轨分音、信号取证与四层拆片包实现参考视频精准复刻"
 summary_en: "Unites signal forensics, 3-track audio separation, and L0-L4 VIDEO.md progressive packs with DTW retiming for low-token selective video remakes."
@@ -82,8 +83,8 @@ flowchart LR
 针对以往直接在混音轨测 F0 出现 `421.1 Hz` 假峰及混音 SFX 检出率仅 `~0.2` 的顽疾，**凡声学测量必须先跑离线 3-Stem 分离再测量**：
 
 1. **立体声人声/配乐主干（`rea_video/stems.py#L21-L78`）**：运行 `UVR-MDX-NET-Inst_HQ_3.onnx`（44.1 kHz 立体声，~67 MB，CPU `~0.6×` 实时）预测伴奏，以 `mix - instrumental` 得到高保真 `vocals.wav`（TTS+Suno 实测 SDR `19.7 dB`）。
-2. **BandIt v2 ONNX CPU 三轨剥离音效（`kwatcharasupat/bandit-v2@d5563d9` + `rea_video/effects.py#L19-L108`）**：
-   - 原仓 `configs/models/bandit-mus64.yaml` 采用 48 kHz 单声道 STFT（`n_fft=2048, hop=512, hann, reflect, normalized`）→ 64 带 MIDI 重叠 `MusicalBandsplitSpecification` + `NormFC` → `2×8` 交错时频 `ResidualRNN`（`BiGRU`, `emb_dim=128, rnn_dim=256`，非类默认 `12/LSTM`）→ `OverlappingMaskEstimationModule` + `L1SNR`（`~nan_filter` 防静音 NaN），但原生代码耦合 CUDA 且**无 ONNX 导出脚本**。
+2. **BandIt v2 ONNX CPU 三轨剥离音效（[`kwatcharasupat/bandit-v2@d5563d9`](../repos/kwatcharasupat__bandit-v2.md) + `rea_video/effects.py#L19-L108`）**：
+   - 原仓 [`configs/models/bandit-mus64.yaml`](../repos/kwatcharasupat__bandit-v2.md) 采用 48 kHz 单声道 STFT（`n_fft=2048, hop=512, hann, reflect, normalized`）→ 64 带 MIDI 重叠 `MusicalBandsplitSpecification` + `NormFC` → `2×8` 交错时频 `ResidualRNN`（`BiGRU`, `emb_dim=128, rnn_dim=256`，非类默认 `12/LSTM`）→ `OverlappingMaskEstimationModule` + `L1SNR`（`~nan_filter` 防静音 NaN），但原生代码耦合 CUDA 且**无 ONNX 导出脚本**。
    - 工程落地采用 30 行纯 NumPy 复现 `48 kHz` STFT/iSTFT + `8s/4s` Hann 重叠滑窗驱动社区导出 `bandit-v2-multi.onnx`（~149 MB，SHA-256 校验，CPU `onnxruntime` `~1.5×` 实时），将 `effects.wav` 检出率从 `1/12` 拉至 `8/12`，并在最终 `music.wav` 中扣除高置信 SFX 时段防串音（因 BandIt v2 为单声道输入，人声与音乐仍由立体声 MDX-Net 主供）。
 3. **干声后置测量与两阶段说话人聚类（`audio.py`, `speech.py`, `speakers.py`）**：
    - 仅在 `vocals.wav` 上测 `sustained_note_ratio > 0.3`、`chorus_repeat_share > 0.1`、纯 NumPy HPSS / Krumhansl 调性 / 3–8 Hz 音节包络；本地 Silero VAD + `sherpa-onnx` SenseVoice-int8（~160 MB）转写。
@@ -159,5 +160,5 @@ card, _ = videomd.read_file("out/ref_video/VIDEO.md")  # 注意: Windows CRLF �
 
 - 源码实例：
   - [`JuneYaooo/rea-video@0d0d1e1`](../repos/JuneYaooo__rea-video.md) · `videomd/videomd@0837221` · `JuneYaooo/capsule-cinema@864d862` · `JuneYaooo/rea-toon@c9574d0`
-  - `hypit-ai/hypit@e4abc8b` · `morluto/rea@7025845` · `kwatcharasupat/bandit-v2@d5563d9`
+  - `hypit-ai/hypit@e4abc8b` · `morluto/rea@7025845` · [`kwatcharasupat/bandit-v2@d5563d9`](../repos/kwatcharasupat__bandit-v2.md)
 - 协同与强制互补模式：automated-motion-and-loudness-qa（POST-AAC `192 kHz` `ebur128` & `vf_freezedetect` EOF 闭合） · [hand-drawn-pixel-stylization-and-animation-remake-loop](hand-drawn-pixel-stylization-and-animation-remake-loop.md)（`reanimate` 活网页 CDP 逆向 & `motionmaxxing` `G5`/`look.py` 门禁） · code-rendered-ide-twin-and-expressive-explainer-voice（`code_render` IDE 数字孪生与 F0 分层韵律配音）

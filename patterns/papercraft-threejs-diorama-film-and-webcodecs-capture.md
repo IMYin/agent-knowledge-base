@@ -107,7 +107,7 @@ H.setCameraController((t, dt, ctx) => {
 
 ## 实战验证与高频踩坑补遗（2026-11-28 · Apple M4 38s 1080p30 实测）
 
-> Apple M4 实测基线（38s / 321 部件 / 892 次绘制）：macOS Chrome 无头 `--use-angle=metal` 下 `1140` 帧 WebCodecs 硬编耗时 `25.11 s`（**`45 fps`**），首帧色块校准 `limited-range bt709` 误差仅 **`0.3`**；`ebur128` 复测 **`-16.0 LUFS` / `-3.1 dBFS`**。
+> 已在 `/path/to/artifacts`（38s / 321 部件 / 892 次印刷）全链路跑通并固化为个人技能 `~/.agents/skills/<skill-name>`：无头 `Google Chrome Beta` 无头 `--use-angle=metal` 下 `1140` 帧 WebCodecs 硬编耗时 `25.11 s`（**`45 fps`**），首帧色块校准 `limited-range bt709` 误差仅 **`0.3`**；`ebur128` 复测 **`-16.0 LUFS` / `-3.1 dBFS`**。
 
 1. **离线 vendoring 必须双文件齐全**：`three@0.187.0/build/three.module.js` 运行期会 `./three.core.js` 相对导入，本地离线封装必须同时拷入 `three.module.js` 与 `three.core.js` 并去掉 `<body>` 上任何 HTML 浮层（否则退回 PNG 慢路径）。
 2. **`H.popup` 双重坐标偏移 & `boxFold` 缺底/背墙**：把 `node` 传给 `H.popup(null, null, { node, x, z, yaw })` 时 `node` 必须留在局部原点；且 `boxFold` 无背墙和底面，斜角观察的桥塔/吊篮/360° 建筑必须改用封闭四角 `prismFold`（配水平底板卡）。

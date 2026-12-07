@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![KB Lint](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml/badge.svg)](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml)
-![Coverage](https://img.shields.io/badge/KB-8%20专题指南%20%C2%B7%2013%20工程模式%20%C2%B7%2030%20源码剖析-teal)
+![Coverage](https://img.shields.io/badge/KB-10%20专题指南%20%C2%B7%2015%20工程模式%20%C2%B7%2036%20源码剖析-teal)
 
 面向 AI 编码智能体与软件工程师的**源码级工程知识库**：将绑定精确 Git Commit 与源码行号（`path#Lxx-Lyy`）的开源仓库解剖、常见踩坑边界与跨项目工程模式沉淀为可直接挂载复用的工程记忆体系。
 
@@ -91,22 +91,36 @@ python3 scripts/check-kb.py
 - **工程模式**：[可验证 Agent Swarm Harness 护栏与异构分权模式](./patterns/verified-agent-swarm-harness-and-model-casting.md)
 - **源码剖析**：[`google/adk-python`](./repos/google__adk-python.md) · [`addyosmani/agent-skills`](./repos/addyosmani__agent-skills.md) · [`Donchitos/Claude-Code-Game-Studios`](./repos/Donchitos__Claude-Code-Game-Studios.md) · [`google-gemini/gemini-api-cli`](./repos/google-gemini__gemini-api-cli.md)
 
+### 9. 零预算 3D 游戏角色与道具工程化管线、绑骨物理与无头机检
+- **专题指南**：[零预算 3D 游戏角色与道具工程化管线：硬表面代码装配、空手 A-Pose 减面、零渗透权重与无头机检](./guides/zero-budget-3d-game-asset-pipeline.md)
+- **工程模式**：[游戏可用 3D 角色与道具工程化全链路管线](./patterns/game-ready-3d-character-and-prop-pipeline.md)
+- **源码剖析**：[`ProfRino/Blender-MCP-Assembly-Skill`](./repos/ProfRino__Blender-MCP-Assembly-Skill.md) · [`wrong-nebula/forma`](./repos/wrong-nebula__forma.md) · [`Tencent-Hunyuan/Hunyuan3D-2`](./repos/Tencent-Hunyuan__Hunyuan3D-2.md) · [`artellblender/springbones`](./repos/artellblender__springbones.md) · [`EL4CTEO/blender-skills`](./repos/EL4CTEO__blender-skills.md)
+
+### 10. 音频驱动逆向抛物线弹珠合成与 240Hz 走廊净空
+- **专题指南**：[音频驱动逆向抛物线弹珠合成：干轨瞬态锁拍、闭式反推、法线定板与 240Hz 走廊净空](./guides/inverse-physics-audio-synced-marble-drop.md)
+- **工程模式**：[音频驱动逆向抛物线弹珠下落视频合成模式](./patterns/audio-synced-inverse-physics-marble-drop-video.md)
+- **源码剖析**：[`kwatcharasupat/bandit-v2`](./repos/kwatcharasupat__bandit-v2.md) · [`mrdoob/three.js`](./repos/mrdoob__three.js.md) · [`FFmpeg/FFmpeg`](./repos/FFmpeg__FFmpeg.md)
+
 ---
 
-## 已收录源码级仓库剖析（30 仓）
+## 已收录源码级仓库剖析（36 仓）
 
 | 开源仓库 | 审计 Commit | 一句话核心结论 | 详情 |
 |---|---|---|---|
 | [`0xpratzyy/dissect`](https://github.com/0xpratzyy/dissect) | `66993ef` | 逐帧视觉声学测量配百分制重制验收，视频逆向闭环扎实 | [源码剖析](./repos/0xpratzyy__dissect.md) |
 | [`2akouwu/reverify`](https://github.com/2akouwu/reverify) | `f32ea84` | 确定性工具裁决断言，账本与无摘要轮换抗幻觉 | [源码剖析](./repos/2akouwu__reverify.md) |
 | [`Donchitos/Claude-Code-Game-Studios`](https://github.com/Donchitos/Claude-Code-Game-Studios) | `abc0de7` | 49 角色配纯 Shell `40KB` 读档守门员、章节哈希增量回执与确定性回放 | [源码剖析](./repos/Donchitos__Claude-Code-Game-Studios.md) |
+| [`EL4CTEO/blender-skills`](https://github.com/EL4CTEO/blender-skills) | `e21818b` | 28 个 Blender 5.2+ 模块化技能：`@@JSON@@` 单行契约、`5.x` 迁移表与 `BVHTree` 接触表门禁 | [源码剖析](./repos/EL4CTEO__blender-skills.md) |
 | [`FFmpeg/FFmpeg`](https://github.com/FFmpeg/FFmpeg) | `64b26fd` | 帧边界对齐、qsin 等功率交叉、Lanczos 与 NVENC/响度质检核心引擎 | [源码剖析](./repos/FFmpeg__FFmpeg.md) |
 | [`JuneYaooo/rea-video`](https://github.com/JuneYaooo/rea-video) | `0d0d1e1` | 确定性运动取证融合贝叶斯判源，沉淀分层 `VIDEO.md` | [源码剖析](./repos/JuneYaooo__rea-video.md) |
 | [`MemPalace/mempalace`](https://github.com/MemPalace/mempalace) | `87ae502` | 原话检索与 3 工具轻 MCP 出色，多宿主与中文检索需补丁 | [源码剖析](./repos/MemPalace__mempalace.md) |
 | [`MengTo/Skills`](https://github.com/MengTo/Skills) | `8b526e8` | 223 个前端与动效技能库：反 AI 套路门禁加自包含沙箱验证 | [源码剖析](./repos/MengTo__Skills.md) |
 | [`NiazMorshed2007/reanimate`](https://github.com/NiazMorshed2007/reanimate) | `3f7a55a` | 虚拟时钟配引擎场景探针，像素级克隆 WebGL 网页动效 | [源码剖析](./repos/NiazMorshed2007__reanimate.md) |
 | [`Nutlope/hallmark`](https://github.com/Nutlope/hallmark) | `04977e1` | 前端反套路双层门禁：主题发牌防趋同配像素级冷审 | [源码剖析](./repos/Nutlope__hallmark.md) |
+| [`ProfRino/Blender-MCP-Assembly-Skill`](https://github.com/ProfRino/Blender-MCP-Assembly-Skill) | `afad3b1` | 222 行 Blender 装配技能：连接图规划、`cube(size=2)`、正交基斜杆与 `>=5mm` 咬合 | [源码剖析](./repos/ProfRino__Blender-MCP-Assembly-Skill.md) |
+| [`Tencent-Hunyuan/Hunyuan3D-2`](https://github.com/Tencent-Hunyuan/Hunyuan3D-2) | `f8db630` | 两阶段 3D 生成：锐边 `ShapeVAE` + `FlashVDM` 与 CUDA 烘焙，附 `EU/UK/KR` 及 `1M MAU` 红线 | [源码剖析](./repos/Tencent-Hunyuan__Hunyuan3D-2.md) |
 | [`addyosmani/agent-skills`](https://github.com/addyosmani/agent-skills) | `e997ac5` | 26 套研发技能、剥离推理独立审查、防假绿门禁与 95% 棘轮评测 | [源码剖析](./repos/addyosmani__agent-skills.md) |
+| [`artellblender/springbones`](https://github.com/artellblender/springbones) | `77ee0fb` | 单文件半隐式欧拉弹簧骨骼物理，用 `DAMPED_TRACK` 驱动披风并由 `NLA Bake` 导出 | [源码剖析](./repos/artellblender__springbones.md) |
 | [`basicmachines-co/basic-memory`](https://github.com/basicmachines-co/basic-memory) | `9a99b36` | 双向 Markdown 图谱扎实，默认英文向量与 AGPL-3.0 需防 | [源码剖析](./repos/basicmachines-co__basic-memory.md) |
 | [`browser-use/video-use`](https://github.com/browser-use/video-use) | `43cfc56` | 语音词级索引先定位再抽帧，FFmpeg 分段无损拼接剪辑 | [源码剖析](./repos/browser-use__video-use.md) |
 | [`drashyakuruwa/Google-I-O-2026-Journey`](https://github.com/drashyakuruwa/Google-I-O-2026-Journey) | `0a92c98` | 零资产 R3F 等轴测 3D 城，程序化建筑漫游技术母体 | [源码剖析](./repos/drashyakuruwa__Google-I-O-2026-Journey.md) |
@@ -120,11 +134,13 @@ python3 scripts/check-kb.py
 | [`huytieu/COG-second-brain`](https://github.com/huytieu/COG-second-brain) | `144c7a3` | 纯 Markdown 多宿主技能包（无 MCP）；闭环佳但存在膨胀与漂移 | [源码剖析](./repos/huytieu__COG-second-brain.md) |
 | [`hzwer/Practical-RIFE`](https://github.com/hzwer/Practical-RIFE) | `bbfd2ea` | 任意时间步 IFNet 光流插帧，支持两帧滑窗 2:3 节拍与 SSIM 切镜防鬼影 | [源码剖析](./repos/hzwer__Practical-RIFE.md) |
 | [`karpathy/llm-council`](https://github.com/karpathy/llm-council) | `92e1fcc` | 三阶段匿名评议藏多处坑：未洗牌、未剔自评且主席能见原名 | [源码剖析](./repos/karpathy__llm-council.md) |
+| [`kwatcharasupat/bandit-v2`](https://github.com/kwatcharasupat/bandit-v2) | `d5563d9` | 64 频段电影级三轨（人声/音乐/音效）音频分离，注意权重 CC BY-SA 4.0 传染红线 | [源码剖析](./repos/kwatcharasupat__bandit-v2.md) |
 | [`motion-canvas/motion-canvas`](https://github.com/motion-canvas/motion-canvas) | `7b91435` | TS 生成器协程双时间轨零漂移，画布 `RGBA` 裸流背压直推 FFmpeg | [源码剖析](./repos/motion-canvas__motion-canvas.md) |
 | [`mrdoob/three.js`](https://github.com/mrdoob/three.js) | `940edbc` | WebGL2/WebGPU 双后端，混合器与 `Timer` 稳跑确定性成片 | [源码剖析](./repos/mrdoob__three.js.md) |
 | [`pbakaus/impeccable`](https://github.com/pbakaus/impeccable) | `2fc5e14` | Rust 多包引擎跨 22 端反 AI 味校验，配双 Agent 互审 | [源码剖析](./repos/pbakaus__impeccable.md) |
 | [`remotion-dev/remotion`](https://github.com/remotion-dev/remotion) | `53975c8` | React 组件树即纯函数视频轴，`mulberry32` + `delayRender` + Rust 复合器 | [源码剖析](./repos/remotion-dev__remotion.md) |
 | [`sarpstar/cinecode`](https://github.com/sarpstar/cinecode) | `c8a3e75` | 零依赖 CDP 抓帧与 `k→0→k` 冷跳 SHA `--verify` 验真，配 BT.709 与 `-14 LUFS` 门 | [源码剖析](./repos/sarpstar__cinecode.md) |
+| [`wrong-nebula/forma`](https://github.com/wrong-nebula/forma) | `d968380` | `1.7 MB` 纯 Rust（`GPL-3.0`）硬表面内核：`4 ms` 水密出模、语义选择器与破面回滚 | [源码剖析](./repos/wrong-nebula__forma.md) |
 | [`xikhar/papercraft`](https://github.com/xikhar/papercraft) | `30e9aaf` | 立体书纸艺 Three.js 套件，固定时钟 WebCodecs 编码直出视频 | [源码剖析](./repos/xikhar__papercraft.md) |
 | [`xinntao/Real-ESRGAN`](https://github.com/xinntao/Real-ESRGAN) | `a4abfb2` | 盲超分框架：DNI 去噪插值、Py3.12 零改垫片与显存内 4K 直缩降 85.94% 带宽 | [源码剖析](./repos/xinntao__Real-ESRGAN.md) |
 

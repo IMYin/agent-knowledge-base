@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![KB Lint](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml/badge.svg)](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml)
-![Coverage](https://img.shields.io/badge/KB-8%20Guides%20%C2%B7%2013%20Patterns%20%C2%B7%2030%20Repo%20Audits-teal)
+![Coverage](https://img.shields.io/badge/KB-10%20Guides%20%C2%B7%2015%20Patterns%20%C2%B7%2036%20Repo%20Audits-teal)
 
 A source-verified engineering knowledge base for AI coding agents and engineers—distilling commit-anchored open-source repository audits, failure-mode postmortems, and cross-project architectural patterns into an agent-ready playbook.
 
@@ -93,22 +93,36 @@ python3 scripts/check-kb.py
 - **Pattern**: [Verified Agent Swarm Harness & Heterogeneous Model Casting](./patterns/verified-agent-swarm-harness-and-model-casting.md)
 - **Audited Repos**: [`google/adk-python`](./repos/google__adk-python.md) · [`addyosmani/agent-skills`](./repos/addyosmani__agent-skills.md) · [`Donchitos/Claude-Code-Game-Studios`](./repos/Donchitos__Claude-Code-Game-Studios.md) · [`google-gemini/gemini-api-cli`](./repos/google-gemini__gemini-api-cli.md)
 
+### 9. Zero-Budget Game 3D Asset Pipeline, Rigging & Headless QA
+- **Guide**: [Zero-Budget Game 3D Assets: Code Hard-Surface Assembly, Empty-Hands A-Pose LODs, Zero-Bleed Rigging & BVH QA](./guides/zero-budget-3d-game-asset-pipeline.md)
+- **Pattern**: [Game-Ready 3D Character & Prop Pipeline](./patterns/game-ready-3d-character-and-prop-pipeline.md)
+- **Audited Repos**: [`ProfRino/Blender-MCP-Assembly-Skill`](./repos/ProfRino__Blender-MCP-Assembly-Skill.md) · [`wrong-nebula/forma`](./repos/wrong-nebula__forma.md) · [`Tencent-Hunyuan/Hunyuan3D-2`](./repos/Tencent-Hunyuan__Hunyuan3D-2.md) · [`artellblender/springbones`](./repos/artellblender__springbones.md) · [`EL4CTEO/blender-skills`](./repos/EL4CTEO__blender-skills.md)
+
+### 10. Audio-Synced Inverse-Physics Marble Drop & 240Hz Corridor Clearance
+- **Guide**: [Audio-Synced Inverse-Physics Marble Drop: Stem Onsets, Closed-Form Ballistics, Velocity-Difference Normals & 240Hz Clearance](./guides/inverse-physics-audio-synced-marble-drop.md)
+- **Pattern**: [Audio-Synced Inverse-Physics Marble Drop Video](./patterns/audio-synced-inverse-physics-marble-drop-video.md)
+- **Audited Repos**: [`kwatcharasupat/bandit-v2`](./repos/kwatcharasupat__bandit-v2.md) · [`mrdoob/three.js`](./repos/mrdoob__three.js.md) · [`FFmpeg/FFmpeg`](./repos/FFmpeg__FFmpeg.md)
+
 ---
 
-## Audited Repositories (30)
+## Audited Repositories (36)
 
 | Repository | Pinned Commit | Engineering Summary | Source Audit |
 |---|---|---|---|
 | [`0xpratzyy/dissect`](https://github.com/0xpratzyy/dissect) | `66993ef` | Video reverse-engineering toolkit with frame-exact CV/audio measurement, contradiction-checked blueprints, and 100-point rebuild scoring. | [Audit](./repos/0xpratzyy__dissect.md) |
 | [`2akouwu/reverify`](https://github.com/2akouwu/reverify) | `f32ea84` | Zero-dep Python MCP/CLI claim verifier with CORE anti-gaming weights, Unicorn/Z3/angr tiers, SHA-256 ledger, and summary-free context rollover. | [Audit](./repos/2akouwu__reverify.md) |
 | [`Donchitos/Claude-Code-Game-Studios`](https://github.com/Donchitos/Claude-Code-Game-Studios) | `abc0de7` | Game-studio Claude Code governance harness (`v1.3.0`) pairing 49 agents and 78 skills with pure Shell `40KB` read guards, section hash receipts, and deterministic JS replay. | [Audit](./repos/Donchitos__Claude-Code-Game-Studios.md) |
+| [`EL4CTEO/blender-skills`](https://github.com/EL4CTEO/blender-skills) | `e21818b` | 28 modular Blender 5.2+ agent skills wrapping headless 3D production in single-JSON `@@JSON@@` contracts, 5.x API migration tables, and `BVHTree` + Workbench turnaround QA. | [Audit](./repos/EL4CTEO__blender-skills.md) |
 | [`FFmpeg/FFmpeg`](https://github.com/FFmpeg/FFmpeg) | `64b26fd` | Core multimedia engine powering frame-boundary cuts, `qsin` crossfades, Lanczos scaling, `h264_nvenc` piping, EBU R128 loudness QA, and `tmix` motion blur. | [Audit](./repos/FFmpeg__FFmpeg.md) |
 | [`JuneYaooo/rea-video`](https://github.com/JuneYaooo/rea-video) | `0d0d1e1` | Video-forensics planner fusing kinematics checks and Bayesian VLM scoring to classify 11 visual sources into tiered `VIDEO.md` packs. | [Audit](./repos/JuneYaooo__rea-video.md) |
 | [`MemPalace/mempalace`](https://github.com/MemPalace/mempalace) | `87ae502` | Local-first verbatim AI memory (`sqlite_exact`, 3-tool light MCP, temporal KG); audited for Antigravity JSONL & CJK tokenization gaps. | [Audit](./repos/MemPalace__mempalace.md) |
 | [`MengTo/Skills`](https://github.com/MengTo/Skills) | `8b526e8` | 223 Markdown frontend and motion skills enforcing anti-slop subtraction gates, quantitative design tokens, and sandboxed demo checks. | [Audit](./repos/MengTo__Skills.md) |
 | [`NiazMorshed2007/reanimate`](https://github.com/NiazMorshed2007/reanimate) | `3f7a55a` | Frame-accurate web and WebGL motion-cloning skill combining deterministic virtual clocks, 5 engine scene probes, easing fits, and pixel QA. | [Audit](./repos/NiazMorshed2007__reanimate.md) |
 | [`Nutlope/hallmark`](https://github.com/Nutlope/hallmark) | `04977e1` | Zero-dependency frontend anti-slop system pairing anti-convergence theme dealing and OKLCH scaffolds with pixel linting and cold subagent review. | [Audit](./repos/Nutlope__hallmark.md) |
+| [`ProfRino/Blender-MCP-Assembly-Skill`](https://github.com/ProfRino/Blender-MCP-Assembly-Skill) | `afad3b1` | 222-line Blender MCP modeling skill pairing `parts.json` connection maps with `cube(size=2)`, ortho-basis `make_beam()`, in-loop scale baking, and `>= 5 mm` overlap checks. | [Audit](./repos/ProfRino__Blender-MCP-Assembly-Skill.md) |
+| [`Tencent-Hunyuan/Hunyuan3D-2`](https://github.com/Tencent-Hunyuan/Hunyuan3D-2) | `f8db630` | Two-stage 3D generator pairing sharp-edge `ShapeVAE` + `FlashVDM` (`6 GB` VRAM) and CUDA PBR baking; documents `EU/UK/KR` territorial bans and `1M MAU` license limits. | [Audit](./repos/Tencent-Hunyuan__Hunyuan3D-2.md) |
 | [`addyosmani/agent-skills`](https://github.com/addyosmani/agent-skills) | `e997ac5` | MIT SDLC skill suite (`v0.6.18`) encoding 26 skills, reasoning-stripped verification, non-zero Semgrep/axe empty-scan gates, and 95% trajectory ratchet evals across 10+ hosts. | [Audit](./repos/addyosmani__agent-skills.md) |
+| [`artellblender/springbones`](https://github.com/artellblender/springbones) | `77ee0fb` | Single-file Blender spring-bone physics add-on using bone-parented anchor empties, semi-implicit Euler particles, `DAMPED_TRACK` / `COPY_LOCATION`, and `NLA Bake` export prep. | [Audit](./repos/artellblender__springbones.md) |
 | [`basicmachines-co/basic-memory`](https://github.com/basicmachines-co/basic-memory) | `9a99b36` | AGPL-3.0 Markdown knowledge graph & 17-tool MCP server with CJK `script_ngrams` FTS5, `sqlite-vec` hybrid search, and `watchfiles` sync. | [Audit](./repos/basicmachines-co__basic-memory.md) |
 | [`browser-use/video-use`](https://github.com/browser-use/video-use) | `43cfc56` | Conversational video-editing agent skill using audio-first word indexing, on-demand frame verification, and lossless FFmpeg segment assembly. | [Audit](./repos/browser-use__video-use.md) |
 | [`drashyakuruwa/Google-I-O-2026-Journey`](https://github.com/drashyakuruwa/Google-I-O-2026-Journey) | `0a92c98` | Zero-asset React Three Fiber isometric 3D chronicle with a 13×13 grid, 10 parametric landmarks, timeline lighting, and Web Audio synth. | [Audit](./repos/drashyakuruwa__Google-I-O-2026-Journey.md) |
@@ -122,11 +136,13 @@ python3 scripts/check-kb.py
 | [`huytieu/COG-second-brain`](https://github.com/huytieu/COG-second-brain) | `144c7a3` | Pure-Markdown Obsidian+Git vault & 43-skill/10-agent multi-host pack (not an MCP server); strong V-model/CRM patterns, heavy bloat & doc drift. | [Audit](./repos/huytieu__COG-second-brain.md) |
 | [`hzwer/Practical-RIFE`](https://github.com/hzwer/Practical-RIFE) | `bbfd2ea` | Arbitrary-timestep IFNet optical-flow interpolator supporting 2-frame `2:3` 60fps cadence, SSIM cut protection, and `256px` mirror padding. | [Audit](./repos/hzwer__Practical-RIFE.md) |
 | [`karpathy/llm-council`](https://github.com/karpathy/llm-council) | `92e1fcc` | Karpathy's 3-stage LLM council (FastAPI + React + OpenRouter); audit flags missing Stage 2 shuffling/self-eval filter and Stage 3 name leaks. | [Audit](./repos/karpathy__llm-council.md) |
+| [`kwatcharasupat/bandit-v2`](https://github.com/kwatcharasupat/bandit-v2) | `d5563d9` | 64-band cinematic 3-stem (speech/music/sfx) audio separator with SeqBand RNNs; Apache-2.0 code paired with CC BY-SA 4.0 weights. | [Audit](./repos/kwatcharasupat__bandit-v2.md) |
 | [`motion-canvas/motion-canvas`](https://github.com/motion-canvas/motion-canvas) | `7b91435` | Procedural 2D Canvas animation engine pairing TS generator coroutines (`time`/`fixedTime` dual tracks) with direct RGBA `rawvideo` FFmpeg piping. | [Audit](./repos/motion-canvas__motion-canvas.md) |
 | [`mrdoob/three.js`](https://github.com/mrdoob/three.js) | `940edbc` | JavaScript 3D engine offering ping-pong animation mixers, glTF spline interpolation, and WebGL2/WebGPU backends for deterministic code films. | [Audit](./repos/mrdoob__three.js.md) |
 | [`pbakaus/impeccable`](https://github.com/pbakaus/impeccable) | `2fc5e14` | 20-crate Rust engine delivering cross-22-harness design linting with 62 deterministic anti-slop rules, dual-agent critique, and live edit hooks. | [Audit](./repos/pbakaus__impeccable.md) |
 | [`remotion-dev/remotion`](https://github.com/remotion-dev/remotion) | `53975c8` | Deterministic React video engine mapping frames to pure trees via `useCurrentFrame`, `mulberry32`, `delayRender` barriers, and Rust/FFmpeg. | [Audit](./repos/remotion-dev__remotion.md) |
 | [`sarpstar/cinecode`](https://github.com/sarpstar/cinecode) | `c8a3e75` | Zero-dependency CDP capture harness with `k->0->k` SHA `--verify` determinism gate, staggered headless rendering, BT.709 & `-14 LUFS` mastering. | [Audit](./repos/sarpstar__cinecode.md) |
+| [`wrong-nebula/forma`](https://github.com/wrong-nebula/forma) | `d968380` | `1.7 MB` pure-Rust (`GPL-3.0-or-later`) headless polyhedral 3D engine delivering `4 ms` watertight `.glb` / 4-view blueprints, semantic selectors, and transactional manifold rollback. | [Audit](./repos/wrong-nebula__forma.md) |
 | [`xikhar/papercraft`](https://github.com/xikhar/papercraft) | `30e9aaf` | Agent skill building Three.js r187 pop-up papercraft worlds (matte BRDF, `FlapSpring` hinges, PCSS shadows) rendered via Playwright WebCodecs. | [Audit](./repos/xikhar__papercraft.md) |
 | [`xinntao/Real-ESRGAN`](https://github.com/xinntao/Real-ESRGAN) | `a4abfb2` | Blind super-resolution framework with `SRVGGNetCompact`, DNI denoising interpolation, Py3.12 runtime shims, and in-VRAM 4K downscaling. | [Audit](./repos/xinntao__Real-ESRGAN.md) |
 

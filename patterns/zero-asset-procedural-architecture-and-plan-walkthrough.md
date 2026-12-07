@@ -30,7 +30,7 @@ visibility: "public"
   - 交互展陈需要围绕同一套三维几何在多种叙事视效之间瞬时切换（如真实日光 `Golden Hour` + 白模拆解对比、历史银盐胶片文献态、`1:100` 物理建筑沙盘移轴微缩态），并与历史扫描平面图形成实时雷达定位及点击传送联动。
   - 纯 `<canvas>` WebGL / 2D Canvas 应用需要兼顾空间声场在场感与搜索引擎/大模型可索引性（AEO/SEO）。
 - **什么时候不该用（过度设计信号）**：
-  - 主角是自由曲面雕塑、写实生物角色或硬表面异形道具（应走 game-ready-3d-character-and-prop-pipeline 的多视图 AI 裸模 + Blender 减面烘焙）。
+  - 主角是自由曲面雕塑、写实生物角色或硬表面异形道具（应走 [game-ready-3d-character-and-prop-pipeline](game-ready-3d-character-and-prop-pipeline.md) 的多视图 AI 裸模 + Blender 减面烘焙）。
   - 目标是数万栋城市体块与无人机/车流宏大叙事（应走 procedural-world-and-camera-rig-pipeline 的 OSM 单四边形视差 + AI 地标混合管线）。
   - 仅需开放词汇、免 3D 代码的 2.5D 等距贴纸拼贴或概念草图玩具（可降维采用文末对照的 2D 等距精灵模式）。
 
@@ -306,4 +306,4 @@ export class SpatialZeroAssetAudio {
 ## 源码锚点与参考
 
 - 源码实例：[`drashyakuruwa/Google-I-O-2026-Journey@0a92c98`](../repos/drashyakuruwa__Google-I-O-2026-Journey.md) · `drashyakuruwa/AMDVAAD-RUNNER@a898f37` · `drashyakuruwa/Remix-of-Banana-World@15dce9a` · [`mrdoob/three.js@940edbc`](../repos/mrdoob__three.js.md) · `huangserva/3DCellForge@df56957`
-- 相关模式：procedural-world-and-camera-rig-pipeline · [deterministic-code-film-contract](deterministic-code-film-contract.md) · game-ready-3d-character-and-prop-pipeline
+- 相关模式：procedural-world-and-camera-rig-pipeline · [deterministic-code-film-contract](deterministic-code-film-contract.md) · [game-ready-3d-character-and-prop-pipeline](game-ready-3d-character-and-prop-pipeline.md)
