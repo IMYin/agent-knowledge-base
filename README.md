@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![KB Lint](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml/badge.svg)](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml)
-![Coverage](https://img.shields.io/badge/KB-10%20Guides%20%C2%B7%2015%20Patterns%20%C2%B7%2036%20Repo%20Audits-teal)
+![Coverage](https://img.shields.io/badge/KB-11%20Guides%20%C2%B7%2016%20Patterns%20%C2%B7%2038%20Repo%20Audits-teal)
 
 A source-verified engineering knowledge base for AI coding agents and engineers—distilling commit-anchored open-source repository audits, failure-mode postmortems, and cross-project architectural patterns into an agent-ready playbook.
 
@@ -103,9 +103,14 @@ python3 scripts/check-kb.py
 - **Pattern**: [Audio-Synced Inverse-Physics Marble Drop Video](./patterns/audio-synced-inverse-physics-marble-drop-video.md)
 - **Audited Repos**: [`kwatcharasupat/bandit-v2`](./repos/kwatcharasupat__bandit-v2.md) · [`mrdoob/three.js`](./repos/mrdoob__three.js.md) · [`FFmpeg/FFmpeg`](./repos/FFmpeg__FFmpeg.md)
 
+### 11. Closed-Form Game Feel, Kinematics & Mobile Combat HUD
+- **Guide**: [Closed-Form Game Feel & Kinematics: Entity Hitstop, Post-Clamp `trauma^2` Shake, Squash-Stretch & Exponential Cameras](./guides/closed-form-game-feel-and-kinematics.md)
+- **Pattern**: [Game Feel, Kinematics & Mobile 5-Surround HUD](./patterns/game-feel-kinematics-and-mobile-combat-hud.md)
+- **Audited Repos**: [`gamedev-skills/awesome-gamedev-agent-skills`](./repos/gamedev-skills__awesome-gamedev-agent-skills.md) · [`godotengine/godot`](./repos/godotengine__godot.md)
+
 ---
 
-## Audited Repositories (36)
+## Audited Repositories (38)
 
 | Repository | Pinned Commit | Engineering Summary | Source Audit |
 |---|---|---|---|
@@ -127,6 +132,8 @@ python3 scripts/check-kb.py
 | [`browser-use/video-use`](https://github.com/browser-use/video-use) | `43cfc56` | Conversational video-editing agent skill using audio-first word indexing, on-demand frame verification, and lossless FFmpeg segment assembly. | [Audit](./repos/browser-use__video-use.md) |
 | [`drashyakuruwa/Google-I-O-2026-Journey`](https://github.com/drashyakuruwa/Google-I-O-2026-Journey) | `0a92c98` | Zero-asset React Three Fiber isometric 3D chronicle with a 13×13 grid, 10 parametric landmarks, timeline lighting, and Web Audio synth. | [Audit](./repos/drashyakuruwa__Google-I-O-2026-Journey.md) |
 | [`finiking/model-lab`](https://github.com/finiking/model-lab) | `71e379c` | Single-file WebGL A/B benchmark arena plus source audits of Chongqing 8D dioramas covering Metal ANGLE NaN guards and draw-call batching. | [Audit](./repos/finiking__model-lab.md) |
+| [`gamedev-skills/awesome-gamedev-agent-skills`](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | `c6ca6c4` | Cross-engine game-dev agent skill suite with exclusive 1-of-12 engine routing, `Not for` negative triggers (96.2% rejection), closed-form hitstop/camera recipes, and headless CI gates. | [Audit](./repos/gamedev-skills__awesome-gamedev-agent-skills.md) |
+| [`godotengine/godot`](https://github.com/godotengine/godot) | `7c97c29` | Open-source 2D/3D engine audited for Godot 4.7+ `RenderingDevice` compute shaders, `CCD_MODE_CAST_RAY` thin-wall physics, `MovieWriter` fixed-fps capture, and headless exit-code pitfalls. | [Audit](./repos/godotengine__godot.md) |
 | [`google-gemini/demolab`](https://github.com/google-gemini/demolab) | `6a5e364` | 13-file Apache-2.0 multi-host plugin tuning Gemini 4 research and anti-slop UI via 16KB Markdown budgets, without scripts or linters. | [Audit](./repos/google-gemini__demolab.md) |
 | [`google-gemini/gemini-api-cli`](https://github.com/google-gemini/gemini-api-cli) | `4ead9fd` | Official Go CLI (`v0.5.1`) wrapping Gemini Interactions API into a stateless agent tool contract (`--dry-run`, `--schema`, path-only `ArtifactEnvelope`, 0/1/2/3 exits). | [Audit](./repos/google-gemini__gemini-api-cli.md) |
 | [`google/adk-python`](https://github.com/google/adk-python) | `03725e8` | Google ADK `2.15.1` asyncio graph orchestrator with tuple fan-out, conditional routing dicts, `JoinNode` barriers, `single_turn` history clearing (`include_contents='none'`), and cycle validation. | [Audit](./repos/google__adk-python.md) |

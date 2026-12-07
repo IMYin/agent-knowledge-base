@@ -29,7 +29,7 @@ visibility: "public"
   - **低资产成本批量自动化生产**：不依赖重型 `.glb` 美术建模或逐镜 AI 视频抽卡，由「音频分轨瞬态 + LLM 语义分镜 JSON + 代码渲染」稳定直出高潮 Hook 短片（`35–45s`）或整曲长片。
 - **什么时候不该用（过度设计信号）**：
   - 口播科普、IDE 代码演示或真人分镜短剧：优先走 code-rendered-ide-twin-and-expressive-explainer-voice 或 ai-short-drama-storyboard-and-veo-continuity。
-  - 需要玩家实时按键干预物理碰撞的互动小游戏：改走实时物理引擎与输入缓冲架构（见 game-feel-kinematics-and-mobile-combat-hud），而非预解算的闭式轨道。
+  - 需要玩家实时按键干预物理碰撞的互动小游戏：改走实时物理引擎与输入缓冲架构（见 [game-feel-kinematics-and-mobile-combat-hud](game-feel-kinematics-and-mobile-combat-hud.md)），而非预解算的闭式轨道。
   - 试图将“272 秒零变焦纯平移”原封不动铺量投放小红书或抖音：极易遭遇完播衰退与平台同质化违规/限流，必须叠加高潮切片、动态 FOV 变焦与定制材质皮肤。
 
 ## 问题本质

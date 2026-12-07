@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![KB Lint](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml/badge.svg)](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml)
-![Coverage](https://img.shields.io/badge/KB-10%20专题指南%20%C2%B7%2015%20工程模式%20%C2%B7%2036%20源码剖析-teal)
+![Coverage](https://img.shields.io/badge/KB-11%20专题指南%20%C2%B7%2016%20工程模式%20%C2%B7%2038%20源码剖析-teal)
 
 面向 AI 编码智能体与软件工程师的**源码级工程知识库**：将绑定精确 Git Commit 与源码行号（`path#Lxx-Lyy`）的开源仓库解剖、常见踩坑边界与跨项目工程模式沉淀为可直接挂载复用的工程记忆体系。
 
@@ -101,9 +101,14 @@ python3 scripts/check-kb.py
 - **工程模式**：[音频驱动逆向抛物线弹珠下落视频合成模式](./patterns/audio-synced-inverse-physics-marble-drop-video.md)
 - **源码剖析**：[`kwatcharasupat/bandit-v2`](./repos/kwatcharasupat__bandit-v2.md) · [`mrdoob/three.js`](./repos/mrdoob__three.js.md) · [`FFmpeg/FFmpeg`](./repos/FFmpeg__FFmpeg.md)
 
+### 11. 闭式游戏打击感、帧率无关相机与移动动作五包围 HUD
+- **专题指南**：[闭式游戏打击感与运动学工程指南：实体顿帧、越界后震屏、等体积挤压与帧率无关相机](./guides/closed-form-game-feel-and-kinematics.md)
+- **工程模式**：[游戏打击感动力学、移动动作五包围操控与跨引擎 Agent 技能路由模式](./patterns/game-feel-kinematics-and-mobile-combat-hud.md)
+- **源码剖析**：[`gamedev-skills/awesome-gamedev-agent-skills`](./repos/gamedev-skills__awesome-gamedev-agent-skills.md) · [`godotengine/godot`](./repos/godotengine__godot.md)
+
 ---
 
-## 已收录源码级仓库剖析（36 仓）
+## 已收录源码级仓库剖析（38 仓）
 
 | 开源仓库 | 审计 Commit | 一句话核心结论 | 详情 |
 |---|---|---|---|
@@ -125,6 +130,8 @@ python3 scripts/check-kb.py
 | [`browser-use/video-use`](https://github.com/browser-use/video-use) | `43cfc56` | 语音词级索引先定位再抽帧，FFmpeg 分段无损拼接剪辑 | [源码剖析](./repos/browser-use__video-use.md) |
 | [`drashyakuruwa/Google-I-O-2026-Journey`](https://github.com/drashyakuruwa/Google-I-O-2026-Journey) | `0a92c98` | 零资产 R3F 等轴测 3D 城，程序化建筑漫游技术母体 | [源码剖析](./repos/drashyakuruwa__Google-I-O-2026-Journey.md) |
 | [`finiking/model-lab`](https://github.com/finiking/model-lab) | `71e379c` | 单文件 3D 双盲评测台，拆解重庆沙盘零外链与渲染防坑 | [源码剖析](./repos/finiking__model-lab.md) |
+| [`gamedev-skills/awesome-gamedev-agent-skills`](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | `c6ca6c4` | 跨引擎游戏 Agent 技能包：排他路由、`Not for` 96.2% 拒判、实体顿帧与无头 CI 门禁 | [源码剖析](./repos/gamedev-skills__awesome-gamedev-agent-skills.md) |
+| [`godotengine/godot`](https://github.com/godotengine/godot) | `7c97c29` | Godot 4.7+ 源码审计：`RenderingDevice` 计算着色器、`CCD_MODE_CAST_RAY` 防穿墙与无头退出码 | [源码剖析](./repos/godotengine__godot.md) |
 | [`google-gemini/demolab`](https://github.com/google-gemini/demolab) | `6a5e364` | 13 文件紧凑纯文档技能，以硬数值约束反模板但缺脚本校验 | [源码剖析](./repos/google-gemini__demolab.md) |
 | [`google-gemini/gemini-api-cli`](https://github.com/google-gemini/gemini-api-cli) | `4ead9fd` | Go 无状态 Agent 工具契约：`--dry-run` 预检、0/1/2/3 退出码与路径信封 | [源码剖析](./repos/google-gemini__gemini-api-cli.md) |
 | [`google/adk-python`](https://github.com/google/adk-python) | `03725e8` | Workflow 元组并行扇出、`JoinNode` 屏障、节点无历史默认与无条件环校验 | [源码剖析](./repos/google__adk-python.md) |
