@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![KB Lint](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml/badge.svg)](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml)
-![Coverage](https://img.shields.io/badge/KB-11%20Guides%20%C2%B7%2016%20Patterns%20%C2%B7%2038%20Repo%20Audits-teal)
+![Coverage](https://img.shields.io/badge/KB-12%20Guides%20%C2%B7%2016%20Patterns%20%C2%B7%2041%20Repo%20Audits-teal)
 
 A source-verified engineering knowledge base for AI coding agents and engineers—distilling commit-anchored open-source repository audits, failure-mode postmortems, and cross-project architectural patterns into an agent-ready playbook.
 
@@ -108,9 +108,14 @@ python3 scripts/check-kb.py
 - **Pattern**: [Game Feel, Kinematics & Mobile 5-Surround HUD](./patterns/game-feel-kinematics-and-mobile-combat-hud.md)
 - **Audited Repos**: [`gamedev-skills/awesome-gamedev-agent-skills`](./repos/gamedev-skills__awesome-gamedev-agent-skills.md) · [`godotengine/godot`](./repos/godotengine__godot.md)
 
+### 12. Hand-Drawn & Pixel Anti-Slop Motion Parameters
+- **Guide**: [Hand-Drawn & Pixel Anti-Slop Motion: 10-Frame Empirical Kinematics, 12fps/120Hz Split, 8fps Boiling Ink & 4×4 Bayer Dithering](./guides/hand-drawn-and-pixel-motion-anti-slop.md)
+- **Pattern**: [Hand-Drawn/Pixel Stylization & Animation Remake Loop](./patterns/hand-drawn-pixel-stylization-and-animation-remake-loop.md)
+- **Audited Repos**: [`patch-gg/pixelfx`](./repos/patch-gg__pixelfx.md) · [`Tejashmakwana/motionmaxxing`](./repos/Tejashmakwana__motionmaxxing.md) · [`rough-stuff/rough`](./repos/rough-stuff__rough.md)
+
 ---
 
-## Audited Repositories (38)
+## Audited Repositories (41)
 
 | Repository | Pinned Commit | Engineering Summary | Source Audit |
 |---|---|---|---|
@@ -125,6 +130,7 @@ python3 scripts/check-kb.py
 | [`NiazMorshed2007/reanimate`](https://github.com/NiazMorshed2007/reanimate) | `3f7a55a` | Frame-accurate web and WebGL motion-cloning skill combining deterministic virtual clocks, 5 engine scene probes, easing fits, and pixel QA. | [Audit](./repos/NiazMorshed2007__reanimate.md) |
 | [`Nutlope/hallmark`](https://github.com/Nutlope/hallmark) | `04977e1` | Zero-dependency frontend anti-slop system pairing anti-convergence theme dealing and OKLCH scaffolds with pixel linting and cold subagent review. | [Audit](./repos/Nutlope__hallmark.md) |
 | [`ProfRino/Blender-MCP-Assembly-Skill`](https://github.com/ProfRino/Blender-MCP-Assembly-Skill) | `afad3b1` | 222-line Blender MCP modeling skill pairing `parts.json` connection maps with `cube(size=2)`, ortho-basis `make_beam()`, in-loop scale baking, and `>= 5 mm` overlap checks. | [Audit](./repos/ProfRino__Blender-MCP-Assembly-Skill.md) |
+| [`Tejashmakwana/motionmaxxing`](https://github.com/Tejashmakwana/motionmaxxing) | `8c8ec0f` | Empirical commercial motion anti-slop system (`4,288` human actions): bans `scale: 0`, locks `10f` median `softLand`, caps overshoot at `<= 8.8%`, and ships 4 automated verification scripts. | [Audit](./repos/Tejashmakwana__motionmaxxing.md) |
 | [`Tencent-Hunyuan/Hunyuan3D-2`](https://github.com/Tencent-Hunyuan/Hunyuan3D-2) | `f8db630` | Two-stage 3D generator pairing sharp-edge `ShapeVAE` + `FlashVDM` (`6 GB` VRAM) and CUDA PBR baking; documents `EU/UK/KR` territorial bans and `1M MAU` license limits. | [Audit](./repos/Tencent-Hunyuan__Hunyuan3D-2.md) |
 | [`addyosmani/agent-skills`](https://github.com/addyosmani/agent-skills) | `e997ac5` | MIT SDLC skill suite (`v0.6.18`) encoding 26 skills, reasoning-stripped verification, non-zero Semgrep/axe empty-scan gates, and 95% trajectory ratchet evals across 10+ hosts. | [Audit](./repos/addyosmani__agent-skills.md) |
 | [`artellblender/springbones`](https://github.com/artellblender/springbones) | `77ee0fb` | Single-file Blender spring-bone physics add-on using bone-parented anchor empties, semi-implicit Euler particles, `DAMPED_TRACK` / `COPY_LOCATION`, and `NLA Bake` export prep. | [Audit](./repos/artellblender__springbones.md) |
@@ -146,8 +152,10 @@ python3 scripts/check-kb.py
 | [`kwatcharasupat/bandit-v2`](https://github.com/kwatcharasupat/bandit-v2) | `d5563d9` | 64-band cinematic 3-stem (speech/music/sfx) audio separator with SeqBand RNNs; Apache-2.0 code paired with CC BY-SA 4.0 weights. | [Audit](./repos/kwatcharasupat__bandit-v2.md) |
 | [`motion-canvas/motion-canvas`](https://github.com/motion-canvas/motion-canvas) | `7b91435` | Procedural 2D Canvas animation engine pairing TS generator coroutines (`time`/`fixedTime` dual tracks) with direct RGBA `rawvideo` FFmpeg piping. | [Audit](./repos/motion-canvas__motion-canvas.md) |
 | [`mrdoob/three.js`](https://github.com/mrdoob/three.js) | `940edbc` | JavaScript 3D engine offering ping-pong animation mixers, glTF spline interpolation, and WebGL2/WebGPU backends for deterministic code films. | [Audit](./repos/mrdoob__three.js.md) |
+| [`patch-gg/pixelfx`](https://github.com/patch-gg/pixelfx) | `5294518` | Dual-`Uint32Array` CPU pixel VFX rasterizer pairing `4×4` Bayer hard dithering, `12fps` stepped IK rigs, `120Hz` physics substeps, and automated pixel QA gates. | [Audit](./repos/patch-gg__pixelfx.md) |
 | [`pbakaus/impeccable`](https://github.com/pbakaus/impeccable) | `2fc5e14` | 20-crate Rust engine delivering cross-22-harness design linting with 62 deterministic anti-slop rules, dual-agent critique, and live edit hooks. | [Audit](./repos/pbakaus__impeccable.md) |
 | [`remotion-dev/remotion`](https://github.com/remotion-dev/remotion) | `53975c8` | Deterministic React video engine mapping frames to pure trees via `useCurrentFrame`, `mulberry32`, `delayRender` barriers, and Rust/FFmpeg. | [Audit](./repos/remotion-dev__remotion.md) |
+| [`rough-stuff/rough`](https://github.com/rough-stuff/rough) | `56a2762` | Backend-agnostic sketchy vector IR (`RoughGenerator -> OpSet[]`) for double-stroke hand-drawn primitives and deterministic `8fps` boiling ink lines. | [Audit](./repos/rough-stuff__rough.md) |
 | [`sarpstar/cinecode`](https://github.com/sarpstar/cinecode) | `c8a3e75` | Zero-dependency CDP capture harness with `k->0->k` SHA `--verify` determinism gate, staggered headless rendering, BT.709 & `-14 LUFS` mastering. | [Audit](./repos/sarpstar__cinecode.md) |
 | [`wrong-nebula/forma`](https://github.com/wrong-nebula/forma) | `d968380` | `1.7 MB` pure-Rust (`GPL-3.0-or-later`) headless polyhedral 3D engine delivering `4 ms` watertight `.glb` / 4-view blueprints, semantic selectors, and transactional manifold rollback. | [Audit](./repos/wrong-nebula__forma.md) |
 | [`xikhar/papercraft`](https://github.com/xikhar/papercraft) | `30e9aaf` | Agent skill building Three.js r187 pop-up papercraft worlds (matte BRDF, `FlapSpring` hinges, PCSS shadows) rendered via Playwright WebCodecs. | [Audit](./repos/xikhar__papercraft.md) |

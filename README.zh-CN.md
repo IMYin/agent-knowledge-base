@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![KB Lint](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml/badge.svg)](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml)
-![Coverage](https://img.shields.io/badge/KB-11%20专题指南%20%C2%B7%2016%20工程模式%20%C2%B7%2038%20源码剖析-teal)
+![Coverage](https://img.shields.io/badge/KB-12%20专题指南%20%C2%B7%2016%20工程模式%20%C2%B7%2041%20源码剖析-teal)
 
 面向 AI 编码智能体与软件工程师的**源码级工程知识库**：将绑定精确 Git Commit 与源码行号（`path#Lxx-Lyy`）的开源仓库解剖、常见踩坑边界与跨项目工程模式沉淀为可直接挂载复用的工程记忆体系。
 
@@ -106,9 +106,14 @@ python3 scripts/check-kb.py
 - **工程模式**：[游戏打击感动力学、移动动作五包围操控与跨引擎 Agent 技能路由模式](./patterns/game-feel-kinematics-and-mobile-combat-hud.md)
 - **源码剖析**：[`gamedev-skills/awesome-gamedev-agent-skills`](./repos/gamedev-skills__awesome-gamedev-agent-skills.md) · [`godotengine/godot`](./repos/godotengine__godot.md)
 
+### 12. 手绘与像素级纯代码动效去机械化参数
+- **专题指南**：[手绘与像素级纯代码动效去机械化指南：10 帧实证动力学、12fps/120Hz 频域分离、8fps 沸腾墨线与 4×4 Bayer 硬抖动](./guides/hand-drawn-and-pixel-motion-anti-slop.md)
+- **工程模式**：[手绘像素风格化与逐帧复刻闭环](./patterns/hand-drawn-pixel-stylization-and-animation-remake-loop.md)
+- **源码剖析**：[`patch-gg/pixelfx`](./repos/patch-gg__pixelfx.md) · [`Tejashmakwana/motionmaxxing`](./repos/Tejashmakwana__motionmaxxing.md) · [`rough-stuff/rough`](./repos/rough-stuff__rough.md)
+
 ---
 
-## 已收录源码级仓库剖析（38 仓）
+## 已收录源码级仓库剖析（41 仓）
 
 | 开源仓库 | 审计 Commit | 一句话核心结论 | 详情 |
 |---|---|---|---|
@@ -123,6 +128,7 @@ python3 scripts/check-kb.py
 | [`NiazMorshed2007/reanimate`](https://github.com/NiazMorshed2007/reanimate) | `3f7a55a` | 虚拟时钟配引擎场景探针，像素级克隆 WebGL 网页动效 | [源码剖析](./repos/NiazMorshed2007__reanimate.md) |
 | [`Nutlope/hallmark`](https://github.com/Nutlope/hallmark) | `04977e1` | 前端反套路双层门禁：主题发牌防趋同配像素级冷审 | [源码剖析](./repos/Nutlope__hallmark.md) |
 | [`ProfRino/Blender-MCP-Assembly-Skill`](https://github.com/ProfRino/Blender-MCP-Assembly-Skill) | `afad3b1` | 222 行 Blender 装配技能：连接图规划、`cube(size=2)`、正交基斜杆与 `>=5mm` 咬合 | [源码剖析](./repos/ProfRino__Blender-MCP-Assembly-Skill.md) |
+| [`Tejashmakwana/motionmaxxing`](https://github.com/Tejashmakwana/motionmaxxing) | `8c8ec0f` | 4,288 商业人类动作实证去机械系统：禁 `scale:0`、锁 `10f` 中位、`<=8.8%` 过冲与四重机检门禁 | [源码剖析](./repos/Tejashmakwana__motionmaxxing.md) |
 | [`Tencent-Hunyuan/Hunyuan3D-2`](https://github.com/Tencent-Hunyuan/Hunyuan3D-2) | `f8db630` | 两阶段 3D 生成：锐边 `ShapeVAE` + `FlashVDM` 与 CUDA 烘焙，附 `EU/UK/KR` 及 `1M MAU` 红线 | [源码剖析](./repos/Tencent-Hunyuan__Hunyuan3D-2.md) |
 | [`addyosmani/agent-skills`](https://github.com/addyosmani/agent-skills) | `e997ac5` | 26 套研发技能、剥离推理独立审查、防假绿门禁与 95% 棘轮评测 | [源码剖析](./repos/addyosmani__agent-skills.md) |
 | [`artellblender/springbones`](https://github.com/artellblender/springbones) | `77ee0fb` | 单文件半隐式欧拉弹簧骨骼物理，用 `DAMPED_TRACK` 驱动披风并由 `NLA Bake` 导出 | [源码剖析](./repos/artellblender__springbones.md) |
@@ -144,8 +150,10 @@ python3 scripts/check-kb.py
 | [`kwatcharasupat/bandit-v2`](https://github.com/kwatcharasupat/bandit-v2) | `d5563d9` | 64 频段电影级三轨（人声/音乐/音效）音频分离，注意权重 CC BY-SA 4.0 传染红线 | [源码剖析](./repos/kwatcharasupat__bandit-v2.md) |
 | [`motion-canvas/motion-canvas`](https://github.com/motion-canvas/motion-canvas) | `7b91435` | TS 生成器协程双时间轨零漂移，画布 `RGBA` 裸流背压直推 FFmpeg | [源码剖析](./repos/motion-canvas__motion-canvas.md) |
 | [`mrdoob/three.js`](https://github.com/mrdoob/three.js) | `940edbc` | WebGL2/WebGPU 双后端，混合器与 `Timer` 稳跑确定性成片 | [源码剖析](./repos/mrdoob__three.js.md) |
+| [`patch-gg/pixelfx`](https://github.com/patch-gg/pixelfx) | `5294518` | 双 `Uint32Array` 软光栅像素特效：`4×4` Bayer 硬抖动、`12fps` 抽帧骨架与 `120Hz` 物理子步 | [源码剖析](./repos/patch-gg__pixelfx.md) |
 | [`pbakaus/impeccable`](https://github.com/pbakaus/impeccable) | `2fc5e14` | Rust 多包引擎跨 22 端反 AI 味校验，配双 Agent 互审 | [源码剖析](./repos/pbakaus__impeccable.md) |
 | [`remotion-dev/remotion`](https://github.com/remotion-dev/remotion) | `53975c8` | React 组件树即纯函数视频轴，`mulberry32` + `delayRender` + Rust 复合器 | [源码剖析](./repos/remotion-dev__remotion.md) |
+| [`rough-stuff/rough`](https://github.com/rough-stuff/rough) | `56a2762` | 后端无关手绘草图 IR（`RoughGenerator -> OpSet[]`）：双笔微扰与 `8fps` 确定性沸腾线 | [源码剖析](./repos/rough-stuff__rough.md) |
 | [`sarpstar/cinecode`](https://github.com/sarpstar/cinecode) | `c8a3e75` | 零依赖 CDP 抓帧与 `k→0→k` 冷跳 SHA `--verify` 验真，配 BT.709 与 `-14 LUFS` 门 | [源码剖析](./repos/sarpstar__cinecode.md) |
 | [`wrong-nebula/forma`](https://github.com/wrong-nebula/forma) | `d968380` | `1.7 MB` 纯 Rust（`GPL-3.0`）硬表面内核：`4 ms` 水密出模、语义选择器与破面回滚 | [源码剖析](./repos/wrong-nebula__forma.md) |
 | [`xikhar/papercraft`](https://github.com/xikhar/papercraft) | `30e9aaf` | 立体书纸艺 Three.js 套件，固定时钟 WebCodecs 编码直出视频 | [源码剖析](./repos/xikhar__papercraft.md) |

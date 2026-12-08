@@ -15,8 +15,11 @@ tags:
   - claude-code-plugin
 summary: "贯通手绘墨线/日式作画/CPU双缓冲像素四通道风格化、参考动画跨Worker逆向复刻与4,288动作实测去机械门禁、GSAP/Motion/R3F/Theatre.js离线寻帧契约及Claude插件209文件合规扇出的全链路闭环。"
 sources:
+  - "../repos/patch-gg__pixelfx.md"
+  - "../repos/Tejashmakwana__motionmaxxing.md"
   - "../repos/NiazMorshed2007__reanimate.md"
   - "../repos/heygen-com__hyperframes.md"
+  - "../repos/rough-stuff__rough.md"
   - "../repos/Nutlope__hallmark.md"
 domain: "frontend"
 verdict: "手绘像素四通道风格化、逆向逐帧复刻与多引擎离线寻帧闭环"
@@ -48,12 +51,12 @@ visibility: "public"
 
 | 视觉通道 | 代表仓库（`owner/repo@sha`） | 核心渲染与运动原语 | 确定性 / 导出关键边界 |
 |---|---|---|---|
-| **复古像素 VFX 与 3D IK 演武** | `patch-gg/pixelfx@5294518` | `color`（小端 `ABGR`）+ 加性 `light` 双 `Uint32Array`；`4×4` Bayer 硬抖动；`12fps` 抽帧双骨 `ik()` + `out.src` 贴身搬运 | 全程整像素坐标 + `>= 120 Hz` 子步 + Murmur `hash`/`Rng`；`edgeFade(frame, 8)` 消切片黑框，`check.mjs` 自动化守门 |
+| **复古像素 VFX 与 3D IK 演武** | [`patch-gg/pixelfx@5294518`](../repos/patch-gg__pixelfx.md) | `color`（小端 `ABGR`）+ 加性 `light` 双 `Uint32Array`；`4×4` Bayer 硬抖动；`12fps` 抽帧双骨 `ik()` + `out.src` 贴身搬运 | 全程整像素坐标 + `>= 120 Hz` 子步 + Murmur `hash`/`Rng`；`edgeFade(frame, 8)` 消切片黑框，`check.mjs` 自动化守门 |
 | **钢笔手绘角色循环** | `JDhruv14/line-art-animation@c43d698` | `gait.ts` 零滑步生物力学逆解 + 2 骨 IK + 开放双线 `limb()` + 昼夜反色 | 锁定二维侧视与约 `95` 单位身高；`?debug` + `window.__step(s)` 步进，`spring()` 显式欧拉要求 `dt <= 0.05` |
 | **日式作画（Sakuga）冲击特效** | `finktheartist/sakuga-vfx@c3dabb1` | 全页前景 + 局部背层双 Canvas、子步阻塞 `Spring`、4 拍反色打击帧 + Potrace 拟声词 | 通过 `SakugaFX.paused` + `advance(1/60)` 接管时钟；留意局部 `backLayer` 默认高 `z-index` |
-| **铅笔/墨水矢量草图抖动** | `rough-stuff/rough@56a2762` | `RoughGenerator -> OpSet[] -> Canvas/SVG` 后端无关 IR、长度阻尼双笔弓形、6 种扫描线填充 | 沸腾线按 `seed = baseSeed + Math.floor(t * boilFps)`（`6–8 fps`）；避开未种子化 `Math.random()` 的 `DotFiller` |
+| **铅笔/墨水矢量草图抖动** | [`rough-stuff/rough@56a2762`](../repos/rough-stuff__rough.md) | `RoughGenerator -> OpSet[] -> Canvas/SVG` 后端无关 IR、长度阻尼双笔弓形、6 种扫描线填充 | 沸腾线按 `seed = baseSeed + Math.floor(t * boilFps)`（`6–8 fps`）；避开未种子化 `Math.random()` 的 `DotFiller` |
 
-在像素级风格化与角色打击感实现中，直接复用 `patch-gg/pixelfx@5294518` 的五条核心机制：
+在像素级风格化与角色打击感实现中，直接复用 [`patch-gg/pixelfx@5294518`](../repos/patch-gg__pixelfx.md) 的五条核心机制：
 1. **双缓冲软光栅与硬抖动分离**：`createFrame(w, h, ox, oy)` 分配独立的 `color` 与 `light` 两块 `Uint32Array(w * h)` 并通过 `WeakMap` 复用 `Painter`（`src/core/fx.js#L12-L27`）；`Painter.place(x, y, flip, angle)` 在局部原点建立整数仿射映射并经 `each()`/`shade()` 逐像素着色（`src/core/painter.js#L30-L44,#L108-L135`）。普通图元走 `put()` 按 `4×4` `BAYER` 有序抖动阈值直接丢弃半透明像素（`painter.js#L10,#L46-L53`），仅烟雾/尘埃/蒸汽调用 `blendPx()`/`disc()`（`#L69-L89`）。
 2. **透明底图集辉光反解与两端保真调色板**：导出的透明精灵表在 `composite()` 中通过 `na = min(1, max(pa, max(lr, lg, lb) / 255))` 反解加性发光 Alpha（`fx.js#L116-L126`，注意仅适配暗背景或拆层合成），并以 Hermite `edgeFade(frame, 8)` 将距边 `8px` 辉光衰减至零防贴片截断框（`tools/lib/fxlib.mjs#L130-L143`）；调用方传入任意长度 `palette` 时由 `fit(r, n)` 保真两端重采样到期待步长，再由 `at(r, t)` 离散索引 27 套色相偏移色阶 `PAL`（`src/core/color.js#L37-L83`）。
 3. **120 Hz 物理子步与无缝循环噪声**：`createFx()` 对动态粒子/刚体 `update(dt)` 强制细分至 `Math.max(1, Math.ceil(dt * 120 - 1e-9))`（`>= 120 Hz`，`fx.js#L63-L69`），配合 Murmur 雪崩整数 `hash`/`mulberry32` 状态机 `Rng` 及周期平铺噪声 `tileNoise`/`tileFbm`/`loopNoise(phase)`（`src/core/math.js#L54-L152`），保证 30fps 导出图集与 144fps 游戏运行弹道一致。
@@ -73,7 +76,7 @@ visibility: "public"
 3. **5 大 3D 引擎透视与通道语义分类**：`gl-hooks.js#L84-L590` 截获 WebGL1/2/`OffscreenCanvas` 的 `(program, ord)` 增量 Uniform 变化、重写 `Response.prototype.blob`/`createImageBitmap` 保住异步贴图原 URL、并直连 Three.js（`__THREE_DEVTOOLS__`/`ObjectLoader`）、PixiJS、PlayCanvas、Babylon.js、OGL 场景树及 WebGPU（`<= 1024B` `writeBuffer`）/Canvas 2D（每 15 帧详单）；`gl.ts#L19-L235` 自动将序列归类为 `clock`（线性 `R² > 0.995`）、`transition`、`there-and-back`、`oscillation`（`>=3` 拐点且活跃度 `>60%`）或 `steps`。
 4. **自由声明时长拟合与去品牌自差分验收**：针对 `easeOutExpo`/`Quint` 长尾导致视觉静止早于声明时长，`easing.ts#L101-L128` 在 `[1.0x, 2.0x]`（步长 `0.05`）联合搜索 `durationMs` 最小化 `cubic-bezier` RMSE（过冲 `>2%` 转阻尼春振反推 `ζ`/`stiffness`，`implementation.md#L18`）；`compare.ts#L82-L170` 用自差分活动度曲线 `activity(imgs)`（相邻帧自身变动像素占比 `mismatch(imgs[i-1], imgs[i])`）剥离文案/品牌色验证运动窗口，并配合双遍可分离盒式均值模糊 `--blur R` 度量非同源随机粒子分布密度。
 
-#### 2.2 商业动效去机械实证规律与双脚本不可辩解门禁（`Tejashmakwana/motionmaxxing@8c8ec0f` + [`Nutlope/hallmark@04977e1`](../repos/Nutlope__hallmark.md)）
+#### 2.2 商业动效去机械实证规律与双脚本不可辩解门禁（[`Tejashmakwana/motionmaxxing@8c8ec0f`](../repos/Tejashmakwana__motionmaxxing.md) + [`Nutlope/hallmark@04977e1`](../repos/Nutlope__hallmark.md)）
 基于 50 个商业人类样片（**4,288 个实测动作**）提炼硬规律与机器门禁，杜绝“AI 自证干净”：
 - **实测运动学铁律**（`references/motion.md#L15-L259`、`references/type.md#L45-L48`、`runtime/motion.js#L19-L91,#L273-L495`）：
   1. **中位极短、缓动以稳为主**：全样本中位时长仅 **`10 帧`（`0.33s @30fps`）**，CTA 辅助动效缩至 **`6 帧`**；12 条聚类缓动 `M.ease.*`（`89%` `RMSE <= 0.12`）中主力是平滑减速的 `softLand`（`expoOut(3.41)`, 12f）与 `glide`（`powerOut(1.7)`, 10f），`snapSettle` 总体仅占 `8%`（在 CTA 才升至 `23%`）。
@@ -154,7 +157,7 @@ export async function stepRuntimeAt(tSec, { mode, tl, r3fAdvance, theatreSeq, ra
 
 - 相邻模式：[deterministic-code-film-contract](../patterns/deterministic-code-film-contract.md) · [anti-ai-slop-design-and-numeric-prompts](../patterns/anti-ai-slop-design-and-numeric-prompts.md) · [agentic-video-and-3d-toolchain-matrix](../patterns/agentic-video-and-3d-toolchain-matrix.md)
 - 源码实例（新增 8 仓 + 增量 2 仓 + 复用 6 仓）：
-  - `patch-gg/pixelfx@5294518` · `Tejashmakwana/motionmaxxing@8c8ec0f` · [`NiazMorshed2007/reanimate@3f7a55a`](../repos/NiazMorshed2007__reanimate.md) · `remotion-dev/claude-code-plugin@f96c742`
+  - [`patch-gg/pixelfx@5294518`](../repos/patch-gg__pixelfx.md) · [`Tejashmakwana/motionmaxxing@8c8ec0f`](../repos/Tejashmakwana__motionmaxxing.md) · [`NiazMorshed2007/reanimate@3f7a55a`](../repos/NiazMorshed2007__reanimate.md) · `remotion-dev/claude-code-plugin@f96c742`
   - `greensock/GSAP@5e6c35f` · `motiondivision/motion@6390e6d` · `theatre-js/theatre@6ea82b9` · `pmndrs/react-three-fiber@d74622e`
   - `ahujasid/mcp-for-blender@7f31a46` · [`heygen-com/hyperframes@8a6e87f`](../repos/heygen-com__hyperframes.md)
-  - `JDhruv14/line-art-animation@c43d698` · `finktheartist/sakuga-vfx@c3dabb1` · `rough-stuff/rough@56a2762` · [`Nutlope/hallmark@04977e1`](../repos/Nutlope__hallmark.md) · `greensock/gsap-skills@aed9cfd` · `remotion-dev/skills@a3f4098`
+  - `JDhruv14/line-art-animation@c43d698` · `finktheartist/sakuga-vfx@c3dabb1` · [`rough-stuff/rough@56a2762`](../repos/rough-stuff__rough.md) · [`Nutlope/hallmark@04977e1`](../repos/Nutlope__hallmark.md) · `greensock/gsap-skills@aed9cfd` · `remotion-dev/skills@a3f4098`
