@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![KB Lint](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml/badge.svg)](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml)
-![Coverage](https://img.shields.io/badge/KB-12%20专题指南%20%C2%B7%2016%20工程模式%20%C2%B7%2041%20源码剖析-teal)
+![Coverage](https://img.shields.io/badge/KB-13%20专题指南%20%C2%B7%2016%20工程模式%20%C2%B7%2042%20源码剖析-teal)
 
 面向 AI 编码智能体与软件工程师的**源码级工程知识库**：将绑定精确 Git Commit 与源码行号（`path#Lxx-Lyy`）的开源仓库解剖、常见踩坑边界与跨项目工程模式沉淀为可直接挂载复用的工程记忆体系。
 
@@ -111,9 +111,14 @@ python3 scripts/check-kb.py
 - **工程模式**：[手绘像素风格化与逐帧复刻闭环](./patterns/hand-drawn-pixel-stylization-and-animation-remake-loop.md)
 - **源码剖析**：[`patch-gg/pixelfx`](./repos/patch-gg__pixelfx.md) · [`Tejashmakwana/motionmaxxing`](./repos/Tejashmakwana__motionmaxxing.md) · [`rough-stuff/rough`](./repos/rough-stuff__rough.md)
 
+### 13. 零渗透 3D 角色绑骨、EMIT 防黑金烘焙与弹簧骨物理
+- **专题指南**：[零渗透 3D 角色绑骨、EMIT 防黑金烘焙与弹簧骨物理工程指南](./guides/zero-bleed-3d-rigging-and-pbr-baking.md)
+- **工程模式**：[游戏可用 3D 角色与道具工程化全链路管线](./patterns/game-ready-3d-character-and-prop-pipeline.md)
+- **源码剖析**：[`EL4CTEO/blender-skills`](./repos/EL4CTEO__blender-skills.md) · [`artellblender/springbones`](./repos/artellblender__springbones.md) · [`danielboxer/UVgami`](./repos/danielboxer__UVgami.md)
+
 ---
 
-## 已收录源码级仓库剖析（41 仓）
+## 已收录源码级仓库剖析（42 仓）
 
 | 开源仓库 | 审计 Commit | 一句话核心结论 | 详情 |
 |---|---|---|---|
@@ -134,6 +139,7 @@ python3 scripts/check-kb.py
 | [`artellblender/springbones`](https://github.com/artellblender/springbones) | `77ee0fb` | 单文件半隐式欧拉弹簧骨骼物理，用 `DAMPED_TRACK` 驱动披风并由 `NLA Bake` 导出 | [源码剖析](./repos/artellblender__springbones.md) |
 | [`basicmachines-co/basic-memory`](https://github.com/basicmachines-co/basic-memory) | `9a99b36` | 双向 Markdown 图谱扎实，默认英文向量与 AGPL-3.0 需防 | [源码剖析](./repos/basicmachines-co__basic-memory.md) |
 | [`browser-use/video-use`](https://github.com/browser-use/video-use) | `43cfc56` | 语音词级索引先定位再抽帧，FFmpeg 分段无损拼接剪辑 | [源码剖析](./repos/browser-use__video-use.md) |
+| [`danielboxer/UVgami`](https://github.com/danielboxer/UVgami) | `6f27f00` | 零 `bpy` 隔离展 UV Worker（`OPTCUTS`/`PARTUV`/`XATLAS`）与 `blender -b` `TimerPump` 批处理方案 | [源码剖析](./repos/danielboxer__UVgami.md) |
 | [`drashyakuruwa/Google-I-O-2026-Journey`](https://github.com/drashyakuruwa/Google-I-O-2026-Journey) | `0a92c98` | 零资产 R3F 等轴测 3D 城，程序化建筑漫游技术母体 | [源码剖析](./repos/drashyakuruwa__Google-I-O-2026-Journey.md) |
 | [`finiking/model-lab`](https://github.com/finiking/model-lab) | `71e379c` | 单文件 3D 双盲评测台，拆解重庆沙盘零外链与渲染防坑 | [源码剖析](./repos/finiking__model-lab.md) |
 | [`gamedev-skills/awesome-gamedev-agent-skills`](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | `c6ca6c4` | 跨引擎游戏 Agent 技能包：排他路由、`Not for` 96.2% 拒判、实体顿帧与无头 CI 门禁 | [源码剖析](./repos/gamedev-skills__awesome-gamedev-agent-skills.md) |

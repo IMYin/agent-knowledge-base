@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![KB Lint](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml/badge.svg)](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml)
-![Coverage](https://img.shields.io/badge/KB-12%20Guides%20%C2%B7%2016%20Patterns%20%C2%B7%2041%20Repo%20Audits-teal)
+![Coverage](https://img.shields.io/badge/KB-13%20Guides%20%C2%B7%2016%20Patterns%20%C2%B7%2042%20Repo%20Audits-teal)
 
 A source-verified engineering knowledge base for AI coding agents and engineers—distilling commit-anchored open-source repository audits, failure-mode postmortems, and cross-project architectural patterns into an agent-ready playbook.
 
@@ -113,9 +113,14 @@ python3 scripts/check-kb.py
 - **Pattern**: [Hand-Drawn/Pixel Stylization & Animation Remake Loop](./patterns/hand-drawn-pixel-stylization-and-animation-remake-loop.md)
 - **Audited Repos**: [`patch-gg/pixelfx`](./repos/patch-gg__pixelfx.md) · [`Tejashmakwana/motionmaxxing`](./repos/Tejashmakwana__motionmaxxing.md) · [`rough-stuff/rough`](./repos/rough-stuff__rough.md)
 
+### 13. Zero-Bleed 3D Character Rigging, EMIT Baking & Springbone Physics
+- **Guide**: [Zero-Bleed 3D Rigging, EMIT Metallic Baking, 3k Crowd LOD & Springbone Physics](./guides/zero-bleed-3d-rigging-and-pbr-baking.md)
+- **Pattern**: [Game-Ready 3D Character & Prop Pipeline](./patterns/game-ready-3d-character-and-prop-pipeline.md)
+- **Audited Repos**: [`EL4CTEO/blender-skills`](./repos/EL4CTEO__blender-skills.md) · [`artellblender/springbones`](./repos/artellblender__springbones.md) · [`danielboxer/UVgami`](./repos/danielboxer__UVgami.md)
+
 ---
 
-## Audited Repositories (41)
+## Audited Repositories (42)
 
 | Repository | Pinned Commit | Engineering Summary | Source Audit |
 |---|---|---|---|
@@ -136,6 +141,7 @@ python3 scripts/check-kb.py
 | [`artellblender/springbones`](https://github.com/artellblender/springbones) | `77ee0fb` | Single-file Blender spring-bone physics add-on using bone-parented anchor empties, semi-implicit Euler particles, `DAMPED_TRACK` / `COPY_LOCATION`, and `NLA Bake` export prep. | [Audit](./repos/artellblender__springbones.md) |
 | [`basicmachines-co/basic-memory`](https://github.com/basicmachines-co/basic-memory) | `9a99b36` | AGPL-3.0 Markdown knowledge graph & 17-tool MCP server with CJK `script_ngrams` FTS5, `sqlite-vec` hybrid search, and `watchfiles` sync. | [Audit](./repos/basicmachines-co__basic-memory.md) |
 | [`browser-use/video-use`](https://github.com/browser-use/video-use) | `43cfc56` | Conversational video-editing agent skill using audio-first word indexing, on-demand frame verification, and lossless FFmpeg segment assembly. | [Audit](./repos/browser-use__video-use.md) |
+| [`danielboxer/UVgami`](https://github.com/danielboxer/UVgami) | `6f27f00` | Headless-isolated Blender UV unwrapper (`OPTCUTS`/`PARTUV`/`XATLAS`) with `no_bpy` workers and `TimerPump` workaround for `blender -b`. | [Audit](./repos/danielboxer__UVgami.md) |
 | [`drashyakuruwa/Google-I-O-2026-Journey`](https://github.com/drashyakuruwa/Google-I-O-2026-Journey) | `0a92c98` | Zero-asset React Three Fiber isometric 3D chronicle with a 13×13 grid, 10 parametric landmarks, timeline lighting, and Web Audio synth. | [Audit](./repos/drashyakuruwa__Google-I-O-2026-Journey.md) |
 | [`finiking/model-lab`](https://github.com/finiking/model-lab) | `71e379c` | Single-file WebGL A/B benchmark arena plus source audits of Chongqing 8D dioramas covering Metal ANGLE NaN guards and draw-call batching. | [Audit](./repos/finiking__model-lab.md) |
 | [`gamedev-skills/awesome-gamedev-agent-skills`](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | `c6ca6c4` | Cross-engine game-dev agent skill suite with exclusive 1-of-12 engine routing, `Not for` negative triggers (96.2% rejection), closed-form hitstop/camera recipes, and headless CI gates. | [Audit](./repos/gamedev-skills__awesome-gamedev-agent-skills.md) |

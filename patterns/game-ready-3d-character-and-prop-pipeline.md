@@ -16,6 +16,7 @@ sources:
   - "../repos/ProfRino__Blender-MCP-Assembly-Skill.md"
   - "../repos/Tencent-Hunyuan__Hunyuan3D-2.md"
   - "../repos/artellblender__springbones.md"
+  - "../repos/danielboxer__UVgami.md"
   - "../repos/EL4CTEO__blender-skills.md"
   - "../repos/wrong-nebula__forma.md"
 summary: "打通“可尺量硬表面纯代码测绘装配 vs 有机角色多视图裸模生成”分流路由、Blender 四路 Agent/MCP 协同、无头清洗/UVgami 展平/单图集 PBR 合批、分件零渗透刷皮与披风弹簧骨物理、四项动作数值 QA 及 Unity/Roblox FBX 与 Unreal PSK/PSA 往返导出的端到端游戏 3D 资产工程规范。"
@@ -100,7 +101,7 @@ visibility: "public"
    - Tripo 等生成器常导出 `+X` 朝向、近百万至 `197 万` 面且沿 UV 接缝存在大量未焊接重复顶点的模型（不焊接一抬臂即裂缝）。标准清洗流：对齐引擎前向与地面 `Z=0` 并应用变换 → **`merge_by_distance` 焊接重复点** → 重算外法线并清除**零长度法线面（Zero-length normals）**（防止引擎里出现白色圆片或黑色三角破面）→ 减面并从高模向低模烘焙基础色贴图。
    - **烘焙防黑金铁律**：基础色烘焙必须使用 **`EMIT`** 模式（严禁使用 `DIFFUSE`，否则高金属度材质会烘成全黑）；高模到低模若保留同一套 UV 可直接复用原粗糙度/金属度贴图。
    - **面数与 LOD 预算**：Unity/PC 主角 **`40,000–80,000` 面**（如 Hollow Warden 从 `395,358` 压到 **`80,000`** 单网格）；Roblox 单网格硬上限 **`<= 20,000`**；非主角群演必须同步生成 **`3,000` 面 LOD 副本**（实测同屏 `238` 个 `40k` 模型帧率跌至 **`9 fps`**）。
-2. **无头自动展 UV 与 `danielboxer/UVgami@6f27f00` `-b` 陷阱**：
+2. **无头自动展 UV 与 [`danielboxer/UVgami@6f27f00`](../repos/danielboxer__UVgami.md) `-b` 陷阱**：
    - **架构事实纠偏**：`UVgami` **并未集成 Ministry of Flat**，而是封装 **`OPTCUTS`**（变分最优切缝 + `stdin` 实时快照/提前 `stop` + 20 余种非流形/重边退出码）、**`PARTUV`**（`GEOMETRIC` / `TREE` / 基于 `uv` 隔离 venv 的 `PartField` AI 分块）与 **`XATLAS`**（纯 CPU 极速展平打包），并将所有重几何计算隔离在零 `bpy` 依赖的 `src/no_bpy/` Worker 中（自定义 `Unpickler` 映射扩展命名空间、磁盘日志流替代 OS Pipe 防死锁、小端 `.bin` 驱动 `uvgami-tools` 硬表面预分割，以及 Decimate 减面代理 + 复平面仿射焊接 $w = p \cdot z + q \cdot \bar{z} + r$ 无损还原高模与四边面）。
    - **致命 `blender -b` 无头陷阱**：`UVGAMI_OT_start.execute()` 将核心作业挂在 `bpy.app.timers` 上后立刻返回 `{"FINISHED"}`，而 **Blender 在 `-b` 后台模式永远不会触发 `bpy.app.timers`（`# blender never ticks bpy.app.timers with -b`）**，且开启 `autosave` 在未保存文件时会弹模态对话框阻塞。无头自动化**必须**复用 `dev/tests/blender/timer_pump.py` 的 `TimerPump` 手动泵推定时器并关 `autosave`，或直接脱离 Blender 调用 `dev/uvgami_cli/cli.py` 完成 `OBJ -> OBJ` 批处理（另注意 macOS 端触发 `PartuvEngine.stop()` 读取 `/proc` 会报 `FileNotFoundError`）。
 3. **非破坏图层与单图集 Draw Call 合并**：
@@ -211,5 +212,5 @@ def enforce_zero_arm_bleed(mesh_obj, coat_face_indices, arm_bone_names, max_weig
   - 操控与装配：`seehiong/blender-mcp-bridge@e1cdb2c` · [`ProfRino/Blender-MCP-Assembly-Skill@afad3b1`](../repos/ProfRino__Blender-MCP-Assembly-Skill.md) · `ahujasid/mcp-for-blender@a5a8acf` · [`EL4CTEO/blender-skills@1a1cc6c`](../repos/EL4CTEO__blender-skills.md)
   - 模型与表面：[`Tencent-Hunyuan/Hunyuan3D-2@f8db630`](../repos/Tencent-Hunyuan__Hunyuan3D-2.md) · `VAST-AI-Research/TripoSG@fc5c409` · `nortikin/sverchok@2c65d4a` · `alessandro-zomparelli/tissue@896cc8e`
   - 绑定与动作：[`artellblender/springbones@77ee0fb`](../repos/artellblender__springbones.md) · `Arminando/ActionPoser@b26a7e8` · `aresdevo/animaide@d247d71`
-  - UV 与 PBR 合批：`danielboxer/UVgami@6f27f00` · `ucupumar/ucupaint@9807cd7` · `Grim-es/material-combiner-addon@eed9ca2`
+  - UV 与 PBR 合批：[`danielboxer/UVgami@6f27f00`](../repos/danielboxer__UVgami.md) · `ucupumar/ucupaint@9807cd7` · `Grim-es/material-combiner-addon@eed9ca2`
   - 打光运镜与引擎导出：`leomoon-studios/leomoon-lightstudio@fe279ac` · `EatTheFuture/camera_shakify@a59d9f9` · `DarklightGames/io_scene_psk_psa@27558f4`
