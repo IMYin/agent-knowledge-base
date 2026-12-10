@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![KB Lint](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml/badge.svg)](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml)
-![Coverage](https://img.shields.io/badge/KB-13%20Guides%20%C2%B7%2016%20Patterns%20%C2%B7%2042%20Repo%20Audits-teal)
+![Coverage](https://img.shields.io/badge/KB-14%20Guides%20%C2%B7%2017%20Patterns%20%C2%B7%2043%20Repo%20Audits-teal)
 
 A source-verified engineering knowledge base for AI coding agents and engineers—distilling commit-anchored open-source repository audits, failure-mode postmortems, and cross-project architectural patterns into an agent-ready playbook.
 
@@ -118,9 +118,14 @@ python3 scripts/check-kb.py
 - **Pattern**: [Game-Ready 3D Character & Prop Pipeline](./patterns/game-ready-3d-character-and-prop-pipeline.md)
 - **Audited Repos**: [`EL4CTEO/blender-skills`](./repos/EL4CTEO__blender-skills.md) · [`artellblender/springbones`](./repos/artellblender__springbones.md) · [`danielboxer/UVgami`](./repos/danielboxer__UVgami.md)
 
+### 14. Procedural 3D City Rendering & Gimbal-Free Arc-Length Camera Rig
+- **Guide**: [Procedural 3D City & Gimbal-Free Camera Rig: 2-Triangle Interior Parallax, Baked Streetlight HalfFloat, GL5 Splines & `Is Camera Ray`](./guides/procedural-3d-city-and-gimbal-free-camera.md)
+- **Pattern**: [Procedural World, Camera Rig & Cycles Hot-Swap Pipeline](./patterns/procedural-world-and-camera-rig-pipeline.md)
+- **Audited Repos**: [`huangserva/manhattan-free-roam`](./repos/huangserva__manhattan-free-roam.md) · [`mrdoob/three.js`](./repos/mrdoob__three.js.md)
+
 ---
 
-## Audited Repositories (42)
+## Audited Repositories (43)
 
 | Repository | Pinned Commit | Engineering Summary | Source Audit |
 |---|---|---|---|
@@ -152,6 +157,7 @@ python3 scripts/check-kb.py
 | [`google/elephant-goldfish-model`](https://github.com/google/elephant-goldfish-model) | `4693375` | Google's Elephant-Goldfish plugin separating stateful builder context from zero-history read-only reviewers across 7+ hosts via trace probes. | [Audit](./repos/google__elephant-goldfish-model.md) |
 | [`googlecolab/google-colab-cli`](https://github.com/googlecolab/google-colab-cli) | `7370b25` | Official Apache-2.0 CLI exposing Colab GPUs/TPUs over Jupyter & SSH WebSocket tunnels with idempotent retry backoff and guaranteed `_teardown()`. | [Audit](./repos/googlecolab__google-colab-cli.md) |
 | [`heygen-com/hyperframes`](https://github.com/heygen-com/hyperframes) | `71228e0` | HTML-first video engine injecting `VIRTUAL_TIME_SHIM`, 13 deterministic adapters, interleaved `FrameReorderBuffer`, and zero-disk `image2pipe`. | [Audit](./repos/heygen-com__hyperframes.md) |
+| [`huangserva/manhattan-free-roam`](https://github.com/huangserva/manhattan-free-roam) | `bb92af6` | OSM + Three.js 20,077-building Manhattan explorer pairing 2-triangle parallax facades, `2048²` baked streetlight maps, gimbal-free GL5 splines, and 580-drone Cycles pipelines. | [Audit](./repos/huangserva__manhattan-free-roam.md) |
 | [`huytieu/COG-second-brain`](https://github.com/huytieu/COG-second-brain) | `144c7a3` | Pure-Markdown Obsidian+Git vault & 43-skill/10-agent multi-host pack (not an MCP server); strong V-model/CRM patterns, heavy bloat & doc drift. | [Audit](./repos/huytieu__COG-second-brain.md) |
 | [`hzwer/Practical-RIFE`](https://github.com/hzwer/Practical-RIFE) | `bbfd2ea` | Arbitrary-timestep IFNet optical-flow interpolator supporting 2-frame `2:3` 60fps cadence, SSIM cut protection, and `256px` mirror padding. | [Audit](./repos/hzwer__Practical-RIFE.md) |
 | [`karpathy/llm-council`](https://github.com/karpathy/llm-council) | `92e1fcc` | Karpathy's 3-stage LLM council (FastAPI + React + OpenRouter); audit flags missing Stage 2 shuffling/self-eval filter and Stage 3 name leaks. | [Audit](./repos/karpathy__llm-council.md) |

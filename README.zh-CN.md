@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![KB Lint](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml/badge.svg)](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml)
-![Coverage](https://img.shields.io/badge/KB-13%20专题指南%20%C2%B7%2016%20工程模式%20%C2%B7%2042%20源码剖析-teal)
+![Coverage](https://img.shields.io/badge/KB-14%20专题指南%20%C2%B7%2017%20工程模式%20%C2%B7%2043%20源码剖析-teal)
 
 面向 AI 编码智能体与软件工程师的**源码级工程知识库**：将绑定精确 Git Commit 与源码行号（`path#Lxx-Lyy`）的开源仓库解剖、常见踩坑边界与跨项目工程模式沉淀为可直接挂载复用的工程记忆体系。
 
@@ -116,9 +116,14 @@ python3 scripts/check-kb.py
 - **工程模式**：[游戏可用 3D 角色与道具工程化全链路管线](./patterns/game-ready-3d-character-and-prop-pipeline.md)
 - **源码剖析**：[`EL4CTEO/blender-skills`](./repos/EL4CTEO__blender-skills.md) · [`artellblender/springbones`](./repos/artellblender__springbones.md) · [`danielboxer/UVgami`](./repos/danielboxer__UVgami.md)
 
+### 14. 程序化 3D 城市 60fps 渲染与无死锁弧长运镜
+- **专题指南**：[程序化 3D 城市 60fps 渲染与无死锁弧长运镜工程指南](./guides/procedural-3d-city-and-gimbal-free-camera.md)
+- **工程模式**：[程序化三维世界构建、浏览器导播台与光追热插拔成片管线](./patterns/procedural-world-and-camera-rig-pipeline.md)
+- **源码剖析**：[`huangserva/manhattan-free-roam`](./repos/huangserva__manhattan-free-roam.md) · [`mrdoob/three.js`](./repos/mrdoob__three.js.md)
+
 ---
 
-## 已收录源码级仓库剖析（42 仓）
+## 已收录源码级仓库剖析（43 仓）
 
 | 开源仓库 | 审计 Commit | 一句话核心结论 | 详情 |
 |---|---|---|---|
@@ -150,6 +155,7 @@ python3 scripts/check-kb.py
 | [`google/elephant-goldfish-model`](https://github.com/google/elephant-goldfish-model) | `4693375` | 长记忆开发配失忆金鱼只读盲审，跨 7 宿主落定上下文隔离 | [源码剖析](./repos/google__elephant-goldfish-model.md) |
 | [`googlecolab/google-colab-cli`](https://github.com/googlecolab/google-colab-cli) | `7370b25` | 官方无头 Colab CLI，WebSocket 隧道调度与 `finally: _teardown()` 自动停机 | [源码剖析](./repos/googlecolab__google-colab-cli.md) |
 | [`heygen-com/hyperframes`](https://github.com/heygen-com/hyperframes) | `71228e0` | 注入 `VIRTUAL_TIME_SHIM` 冻结时钟/随机源，多 Chrome 交错无盘 `image2pipe` 直编 | [源码剖析](./repos/heygen-com__hyperframes.md) |
+| [`huangserva/manhattan-free-roam`](https://github.com/huangserva/manhattan-free-roam) | `bb92af6` | 2 万栋 OSM 曼哈顿 60 帧引擎：单面 2△ 视差、2048² 夜景烘焙、GL5 无锁样条与 580 无人机光追管线 | [源码剖析](./repos/huangserva__manhattan-free-roam.md) |
 | [`huytieu/COG-second-brain`](https://github.com/huytieu/COG-second-brain) | `144c7a3` | 纯 Markdown 多宿主技能包（无 MCP）；闭环佳但存在膨胀与漂移 | [源码剖析](./repos/huytieu__COG-second-brain.md) |
 | [`hzwer/Practical-RIFE`](https://github.com/hzwer/Practical-RIFE) | `bbfd2ea` | 任意时间步 IFNet 光流插帧，支持两帧滑窗 2:3 节拍与 SSIM 切镜防鬼影 | [源码剖析](./repos/hzwer__Practical-RIFE.md) |
 | [`karpathy/llm-council`](https://github.com/karpathy/llm-council) | `92e1fcc` | 三阶段匿名评议藏多处坑：未洗牌、未剔自评且主席能见原名 | [源码剖析](./repos/karpathy__llm-council.md) |
