@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![KB Lint](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml/badge.svg)](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml)
-![Coverage](https://img.shields.io/badge/KB-14%20Guides%20%C2%B7%2017%20Patterns%20%C2%B7%2043%20Repo%20Audits-teal)
+![Coverage](https://img.shields.io/badge/KB-15%20Guides%20%C2%B7%2018%20Patterns%20%C2%B7%2044%20Repo%20Audits-teal)
 
 A source-verified engineering knowledge base for AI coding agents and engineers—distilling commit-anchored open-source repository audits, failure-mode postmortems, and cross-project architectural patterns into an agent-ready playbook.
 
@@ -123,9 +123,14 @@ python3 scripts/check-kb.py
 - **Pattern**: [Procedural World, Camera Rig & Cycles Hot-Swap Pipeline](./patterns/procedural-world-and-camera-rig-pipeline.md)
 - **Audited Repos**: [`huangserva/manhattan-free-roam`](./repos/huangserva__manhattan-free-roam.md) · [`mrdoob/three.js`](./repos/mrdoob__three.js.md)
 
+### 15. Background Computer-Use & Four-Layer Local Automation Routing
+- **Guide**: [Background Computer-Use Without Focus Stealing & Four-Layer Local Automation Routing](./guides/background-computer-use-and-four-layer-routing.md)
+- **Pattern**: [Background Computer-Use (`cua-driver`) & Four-Layer Local Automation Routing](./patterns/background-computer-use-cua-driver-and-agent-desktop-routing.md)
+- **Audited Repos**: [`trycua/cua`](./repos/trycua__cua.md)
+
 ---
 
-## Audited Repositories (43)
+## Audited Repositories (44)
 
 | Repository | Pinned Commit | Engineering Summary | Source Audit |
 |---|---|---|---|
@@ -169,6 +174,7 @@ python3 scripts/check-kb.py
 | [`remotion-dev/remotion`](https://github.com/remotion-dev/remotion) | `53975c8` | Deterministic React video engine mapping frames to pure trees via `useCurrentFrame`, `mulberry32`, `delayRender` barriers, and Rust/FFmpeg. | [Audit](./repos/remotion-dev__remotion.md) |
 | [`rough-stuff/rough`](https://github.com/rough-stuff/rough) | `56a2762` | Backend-agnostic sketchy vector IR (`RoughGenerator -> OpSet[]`) for double-stroke hand-drawn primitives and deterministic `8fps` boiling ink lines. | [Audit](./repos/rough-stuff__rough.md) |
 | [`sarpstar/cinecode`](https://github.com/sarpstar/cinecode) | `c8a3e75` | Zero-dependency CDP capture harness with `k->0->k` SHA `--verify` determinism gate, staggered headless rendering, BT.709 & `-14 LUFS` mastering. | [Audit](./repos/sarpstar__cinecode.md) |
+| [`trycua/cua`](https://github.com/trycua/cua) | `3ba6c9d` | MIT Rust background computer-use driver (`libs/cua-driver`) with AX RPC + SkyLight SPI input, `250`-node `since:"latest"` diffs, 64-step `run_steps`, zero-IO QuickJS sandbox, and UniFFI SDKs. | [Audit](./repos/trycua__cua.md) |
 | [`wrong-nebula/forma`](https://github.com/wrong-nebula/forma) | `d968380` | `1.7 MB` pure-Rust (`GPL-3.0-or-later`) headless polyhedral 3D engine delivering `4 ms` watertight `.glb` / 4-view blueprints, semantic selectors, and transactional manifold rollback. | [Audit](./repos/wrong-nebula__forma.md) |
 | [`xikhar/papercraft`](https://github.com/xikhar/papercraft) | `30e9aaf` | Agent skill building Three.js r187 pop-up papercraft worlds (matte BRDF, `FlapSpring` hinges, PCSS shadows) rendered via Playwright WebCodecs. | [Audit](./repos/xikhar__papercraft.md) |
 | [`xinntao/Real-ESRGAN`](https://github.com/xinntao/Real-ESRGAN) | `a4abfb2` | Blind super-resolution framework with `SRVGGNetCompact`, DNI denoising interpolation, Py3.12 runtime shims, and in-VRAM 4K downscaling. | [Audit](./repos/xinntao__Real-ESRGAN.md) |

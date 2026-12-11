@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![KB Lint](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml/badge.svg)](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml)
-![Coverage](https://img.shields.io/badge/KB-14%20专题指南%20%C2%B7%2017%20工程模式%20%C2%B7%2043%20源码剖析-teal)
+![Coverage](https://img.shields.io/badge/KB-15%20专题指南%20%C2%B7%2018%20工程模式%20%C2%B7%2044%20源码剖析-teal)
 
 面向 AI 编码智能体与软件工程师的**源码级工程知识库**：将绑定精确 Git Commit 与源码行号（`path#Lxx-Lyy`）的开源仓库解剖、常见踩坑边界与跨项目工程模式沉淀为可直接挂载复用的工程记忆体系。
 
@@ -121,9 +121,14 @@ python3 scripts/check-kb.py
 - **工程模式**：[程序化三维世界构建、浏览器导播台与光追热插拔成片管线](./patterns/procedural-world-and-camera-rig-pipeline.md)
 - **源码剖析**：[`huangserva/manhattan-free-roam`](./repos/huangserva__manhattan-free-roam.md) · [`mrdoob/three.js`](./repos/mrdoob__three.js.md)
 
+### 15. 非抢焦后台桌面操控与四层本地自动化路由
+- **专题指南**：[非抢焦后台桌面操控与四层本地自动化路由工程指南](./guides/background-computer-use-and-four-layer-routing.md)
+- **工程模式**：[后台原生桌面操控（Cua Driver）与四层本地自动化路由模式](./patterns/background-computer-use-cua-driver-and-agent-desktop-routing.md)
+- **源码剖析**：[`trycua/cua`](./repos/trycua__cua.md)
+
 ---
 
-## 已收录源码级仓库剖析（43 仓）
+## 已收录源码级仓库剖析（44 仓）
 
 | 开源仓库 | 审计 Commit | 一句话核心结论 | 详情 |
 |---|---|---|---|
@@ -167,6 +172,7 @@ python3 scripts/check-kb.py
 | [`remotion-dev/remotion`](https://github.com/remotion-dev/remotion) | `53975c8` | React 组件树即纯函数视频轴，`mulberry32` + `delayRender` + Rust 复合器 | [源码剖析](./repos/remotion-dev__remotion.md) |
 | [`rough-stuff/rough`](https://github.com/rough-stuff/rough) | `56a2762` | 后端无关手绘草图 IR（`RoughGenerator -> OpSet[]`）：双笔微扰与 `8fps` 确定性沸腾线 | [源码剖析](./repos/rough-stuff__rough.md) |
 | [`sarpstar/cinecode`](https://github.com/sarpstar/cinecode) | `c8a3e75` | 零依赖 CDP 抓帧与 `k→0→k` 冷跳 SHA `--verify` 验真，配 BT.709 与 `-14 LUFS` 门 | [源码剖析](./repos/sarpstar__cinecode.md) |
+| [`trycua/cua`](https://github.com/trycua/cua) | `3ba6c9d` | MIT Rust 后台桌面驱动（`libs/cua-driver`）：AX RPC + SkyLight 非抢焦、`250` 节点行级 Diff、64 步批与零 IO QuickJS 沙箱 | [源码剖析](./repos/trycua__cua.md) |
 | [`wrong-nebula/forma`](https://github.com/wrong-nebula/forma) | `d968380` | `1.7 MB` 纯 Rust（`GPL-3.0`）硬表面内核：`4 ms` 水密出模、语义选择器与破面回滚 | [源码剖析](./repos/wrong-nebula__forma.md) |
 | [`xikhar/papercraft`](https://github.com/xikhar/papercraft) | `30e9aaf` | 立体书纸艺 Three.js 套件，固定时钟 WebCodecs 编码直出视频 | [源码剖析](./repos/xikhar__papercraft.md) |
 | [`xinntao/Real-ESRGAN`](https://github.com/xinntao/Real-ESRGAN) | `a4abfb2` | 盲超分框架：DNI 去噪插值、Py3.12 零改垫片与显存内 4K 直缩降 85.94% 带宽 | [源码剖析](./repos/xinntao__Real-ESRGAN.md) |
