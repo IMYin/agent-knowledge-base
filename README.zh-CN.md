@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![KB Lint](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml/badge.svg)](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml)
-![Coverage](https://img.shields.io/badge/KB-15%20专题指南%20%C2%B7%2018%20工程模式%20%C2%B7%2044%20源码剖析-teal)
+![Coverage](https://img.shields.io/badge/KB-16%20专题指南%20%C2%B7%2019%20工程模式%20%C2%B7%2046%20源码剖析-teal)
 
 面向 AI 编码智能体与软件工程师的**源码级工程知识库**：将绑定精确 Git Commit 与源码行号（`path#Lxx-Lyy`）的开源仓库解剖、常见踩坑边界与跨项目工程模式沉淀为可直接挂载复用的工程记忆体系。
 
@@ -126,9 +126,14 @@ python3 scripts/check-kb.py
 - **工程模式**：[后台原生桌面操控（Cua Driver）与四层本地自动化路由模式](./patterns/background-computer-use-cua-driver-and-agent-desktop-routing.md)
 - **源码剖析**：[`trycua/cua`](./repos/trycua__cua.md)
 
+### 16. 零资产程序化世界、GPU 零回读浅水模拟与 180° 快门导出
+- **专题指南**：[零外部资产程序化世界、GPU 零回读浅水模拟与 180° 快门零鬼影导出工程指南](./guides/godot-procedural-world-and-gpu-simulation.md)
+- **工程模式**：[Godot 4.7+ 零资产程序化世界、GPU 零回读浅水模拟与切镜安全 2× 运动模糊导出](./patterns/godot-procedural-world-and-gpu-simulation.md)
+- **源码剖析**：[`godotengine/godot`](./repos/godotengine__godot.md) · [`kanaworksai-hue/beach-sandbox`](./repos/kanaworksai-hue__beach-sandbox.md) · [`kanaworksai-hue/tobidasu`](./repos/kanaworksai-hue__tobidasu.md) · [`FFmpeg/FFmpeg`](./repos/FFmpeg__FFmpeg.md)
+
 ---
 
-## 已收录源码级仓库剖析（44 仓）
+## 已收录源码级仓库剖析（46 仓）
 
 | 开源仓库 | 审计 Commit | 一句话核心结论 | 详情 |
 |---|---|---|---|
@@ -163,6 +168,8 @@ python3 scripts/check-kb.py
 | [`huangserva/manhattan-free-roam`](https://github.com/huangserva/manhattan-free-roam) | `bb92af6` | 2 万栋 OSM 曼哈顿 60 帧引擎：单面 2△ 视差、2048² 夜景烘焙、GL5 无锁样条与 580 无人机光追管线 | [源码剖析](./repos/huangserva__manhattan-free-roam.md) |
 | [`huytieu/COG-second-brain`](https://github.com/huytieu/COG-second-brain) | `144c7a3` | 纯 Markdown 多宿主技能包（无 MCP）；闭环佳但存在膨胀与漂移 | [源码剖析](./repos/huytieu__COG-second-brain.md) |
 | [`hzwer/Practical-RIFE`](https://github.com/hzwer/Practical-RIFE) | `bbfd2ea` | 任意时间步 IFNet 光流插帧，支持两帧滑窗 2:3 节拍与 SSIM 切镜防鬼影 | [源码剖析](./repos/hzwer__Practical-RIFE.md) |
+| [`kanaworksai-hue/beach-sandbox`](https://github.com/kanaworksai-hue/beach-sandbox) | `c2c4607` | Godot 4.7+ `rgba32f` 偶数乒乓浅水与侵蚀计算核、`Texture2DRD` 零回读与 SPIR-V `pick()` 避坑 | [源码剖析](./repos/kanaworksai-hue__beach-sandbox.md) |
+| [`kanaworksai-hue/tobidasu`](https://github.com/kanaworksai-hue/tobidasu) | `b3edd8f` | 单 `ArrayMesh` 双态 2D/3D 折立微缩景插件，含 `UV_INSET=0.02px` 与半像素硬钳位防溢色 | [源码剖析](./repos/kanaworksai-hue__tobidasu.md) |
 | [`karpathy/llm-council`](https://github.com/karpathy/llm-council) | `92e1fcc` | 三阶段匿名评议藏多处坑：未洗牌、未剔自评且主席能见原名 | [源码剖析](./repos/karpathy__llm-council.md) |
 | [`kwatcharasupat/bandit-v2`](https://github.com/kwatcharasupat/bandit-v2) | `d5563d9` | 64 频段电影级三轨（人声/音乐/音效）音频分离，注意权重 CC BY-SA 4.0 传染红线 | [源码剖析](./repos/kwatcharasupat__bandit-v2.md) |
 | [`motion-canvas/motion-canvas`](https://github.com/motion-canvas/motion-canvas) | `7b91435` | TS 生成器协程双时间轨零漂移，画布 `RGBA` 裸流背压直推 FFmpeg | [源码剖析](./repos/motion-canvas__motion-canvas.md) |

@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![KB Lint](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml/badge.svg)](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml)
-![Coverage](https://img.shields.io/badge/KB-15%20Guides%20%C2%B7%2018%20Patterns%20%C2%B7%2044%20Repo%20Audits-teal)
+![Coverage](https://img.shields.io/badge/KB-16%20Guides%20%C2%B7%2019%20Patterns%20%C2%B7%2046%20Repo%20Audits-teal)
 
 A source-verified engineering knowledge base for AI coding agents and engineers—distilling commit-anchored open-source repository audits, failure-mode postmortems, and cross-project architectural patterns into an agent-ready playbook.
 
@@ -128,9 +128,14 @@ python3 scripts/check-kb.py
 - **Pattern**: [Background Computer-Use (`cua-driver`) & Four-Layer Local Automation Routing](./patterns/background-computer-use-cua-driver-and-agent-desktop-routing.md)
 - **Audited Repos**: [`trycua/cua`](./repos/trycua__cua.md)
 
+### 16. Zero-Asset Procedural World, GPU Zero-Readback Shallow Water & Cut-Safe 180° Shutter
+- **Guide**: [Zero-Asset Procedural World, GPU Zero-Readback Shallow Water & Cut-Safe 180° Shutter Export](./guides/godot-procedural-world-and-gpu-simulation.md)
+- **Pattern**: [Godot 4.7+ Procedural World, Zero-Readback GPU Simulation & Parity-Aligned `tmix`](./patterns/godot-procedural-world-and-gpu-simulation.md)
+- **Audited Repos**: [`godotengine/godot`](./repos/godotengine__godot.md) · [`kanaworksai-hue/beach-sandbox`](./repos/kanaworksai-hue__beach-sandbox.md) · [`kanaworksai-hue/tobidasu`](./repos/kanaworksai-hue__tobidasu.md) · [`FFmpeg/FFmpeg`](./repos/FFmpeg__FFmpeg.md)
+
 ---
 
-## Audited Repositories (44)
+## Audited Repositories (46)
 
 | Repository | Pinned Commit | Engineering Summary | Source Audit |
 |---|---|---|---|
@@ -165,6 +170,8 @@ python3 scripts/check-kb.py
 | [`huangserva/manhattan-free-roam`](https://github.com/huangserva/manhattan-free-roam) | `bb92af6` | OSM + Three.js 20,077-building Manhattan explorer pairing 2-triangle parallax facades, `2048²` baked streetlight maps, gimbal-free GL5 splines, and 580-drone Cycles pipelines. | [Audit](./repos/huangserva__manhattan-free-roam.md) |
 | [`huytieu/COG-second-brain`](https://github.com/huytieu/COG-second-brain) | `144c7a3` | Pure-Markdown Obsidian+Git vault & 43-skill/10-agent multi-host pack (not an MCP server); strong V-model/CRM patterns, heavy bloat & doc drift. | [Audit](./repos/huytieu__COG-second-brain.md) |
 | [`hzwer/Practical-RIFE`](https://github.com/hzwer/Practical-RIFE) | `bbfd2ea` | Arbitrary-timestep IFNet optical-flow interpolator supporting 2-frame `2:3` 60fps cadence, SSIM cut protection, and `256px` mirror padding. | [Audit](./repos/hzwer__Practical-RIFE.md) |
+| [`kanaworksai-hue/beach-sandbox`](https://github.com/kanaworksai-hue/beach-sandbox) | `c2c4607` | Godot 4.7+ `RenderingDevice` KP07 shallow-water & sand erosion compute pipeline using `rgba32f` even-substep ping-pong, `Texture2DRD`, and SPIR-V-safe `pick()`. | [Audit](./repos/kanaworksai-hue__beach-sandbox.md) |
+| [`kanaworksai-hue/tobidasu`](https://github.com/kanaworksai-hue/tobidasu) | `b3edd8f` | Dual-state `ArrayMesh` 2D-to-3D `TileMapLayer` pop-up diorama plugin encoding `VERTEX`/`CUSTOM0` with `UV_INSET=0.02px` and half-pixel MSAA bleed clamps. | [Audit](./repos/kanaworksai-hue__tobidasu.md) |
 | [`karpathy/llm-council`](https://github.com/karpathy/llm-council) | `92e1fcc` | Karpathy's 3-stage LLM council (FastAPI + React + OpenRouter); audit flags missing Stage 2 shuffling/self-eval filter and Stage 3 name leaks. | [Audit](./repos/karpathy__llm-council.md) |
 | [`kwatcharasupat/bandit-v2`](https://github.com/kwatcharasupat/bandit-v2) | `d5563d9` | 64-band cinematic 3-stem (speech/music/sfx) audio separator with SeqBand RNNs; Apache-2.0 code paired with CC BY-SA 4.0 weights. | [Audit](./repos/kwatcharasupat__bandit-v2.md) |
 | [`motion-canvas/motion-canvas`](https://github.com/motion-canvas/motion-canvas) | `7b91435` | Procedural 2D Canvas animation engine pairing TS generator coroutines (`time`/`fixedTime` dual tracks) with direct RGBA `rawvideo` FFmpeg piping. | [Audit](./repos/motion-canvas__motion-canvas.md) |
