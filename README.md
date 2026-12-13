@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![KB Lint](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml/badge.svg)](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml)
-![Coverage](https://img.shields.io/badge/KB-16%20Guides%20%C2%B7%2019%20Patterns%20%C2%B7%2046%20Repo%20Audits-teal)
+![Coverage](https://img.shields.io/badge/KB-17%20Guides%20%C2%B7%2020%20Patterns%20%C2%B7%2049%20Repo%20Audits-teal)
 
 A source-verified engineering knowledge base for AI coding agents and engineers—distilling commit-anchored open-source repository audits, failure-mode postmortems, and cross-project architectural patterns into an agent-ready playbook.
 
@@ -133,9 +133,14 @@ python3 scripts/check-kb.py
 - **Pattern**: [Godot 4.7+ Procedural World, Zero-Readback GPU Simulation & Parity-Aligned `tmix`](./patterns/godot-procedural-world-and-gpu-simulation.md)
 - **Audited Repos**: [`godotengine/godot`](./repos/godotengine__godot.md) · [`kanaworksai-hue/beach-sandbox`](./repos/kanaworksai-hue__beach-sandbox.md) · [`kanaworksai-hue/tobidasu`](./repos/kanaworksai-hue__tobidasu.md) · [`FFmpeg/FFmpeg`](./repos/FFmpeg__FFmpeg.md)
 
+### 17. Unreal Engine 5.8 Live-Editor MCP, Safety Nets & 5-Gate Circuit Breaker
+- **Guide**: [Unreal Engine 5.8 Live-Editor MCP Workflow: 3 Meta-Tools, PID Isolation, Real Compile Logs & 5-Gate Circuit Breaker](./guides/unreal-engine-mcp-live-editor-workflow.md)
+- **Pattern**: [Unreal Engine Live-Editor MCP, Blast-Radius Safety Nets & 5-Gate Vertical Slice](./patterns/unreal-engine-mcp-live-editor-agent-workflow.md)
+- **Audited Repos**: [`EpicGames/unreal-engine-skills-for-claude-code-plugin`](./repos/EpicGames__unreal-engine-skills-for-claude-code-plugin.md) · [`chongdashu/unreal-mcp`](./repos/chongdashu__unreal-mcp.md) · [`ahujasid/mcp-for-blender`](./repos/ahujasid__mcp-for-blender.md)
+
 ---
 
-## Audited Repositories (46)
+## Audited Repositories (49)
 
 | Repository | Pinned Commit | Engineering Summary | Source Audit |
 |---|---|---|---|
@@ -143,6 +148,7 @@ python3 scripts/check-kb.py
 | [`2akouwu/reverify`](https://github.com/2akouwu/reverify) | `f32ea84` | Zero-dep Python MCP/CLI claim verifier with CORE anti-gaming weights, Unicorn/Z3/angr tiers, SHA-256 ledger, and summary-free context rollover. | [Audit](./repos/2akouwu__reverify.md) |
 | [`Donchitos/Claude-Code-Game-Studios`](https://github.com/Donchitos/Claude-Code-Game-Studios) | `abc0de7` | Game-studio Claude Code governance harness (`v1.3.0`) pairing 49 agents and 78 skills with pure Shell `40KB` read guards, section hash receipts, and deterministic JS replay. | [Audit](./repos/Donchitos__Claude-Code-Game-Studios.md) |
 | [`EL4CTEO/blender-skills`](https://github.com/EL4CTEO/blender-skills) | `e21818b` | 28 modular Blender 5.2+ agent skills wrapping headless 3D production in single-JSON `@@JSON@@` contracts, 5.x API migration tables, and `BVHTree` + Workbench turnaround QA. | [Audit](./repos/EL4CTEO__blender-skills.md) |
+| [`EpicGames/unreal-engine-skills-for-claude-code-plugin`](https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin) | `0e27bde` | Official MIT UE 5.8 live-editor MCP plugin collapsing 300+ `AllToolsets` tools into 3 meta-tools (`bEnableToolSearch=True`), plus `create-toolset` and `unreal-skill` workflows. | [Audit](./repos/EpicGames__unreal-engine-skills-for-claude-code-plugin.md) |
 | [`FFmpeg/FFmpeg`](https://github.com/FFmpeg/FFmpeg) | `64b26fd` | Core multimedia engine powering frame-boundary cuts, `qsin` crossfades, Lanczos scaling, `h264_nvenc` piping, EBU R128 loudness QA, and `tmix` motion blur. | [Audit](./repos/FFmpeg__FFmpeg.md) |
 | [`JuneYaooo/rea-video`](https://github.com/JuneYaooo/rea-video) | `0d0d1e1` | Video-forensics planner fusing kinematics checks and Bayesian VLM scoring to classify 11 visual sources into tiered `VIDEO.md` packs. | [Audit](./repos/JuneYaooo__rea-video.md) |
 | [`MemPalace/mempalace`](https://github.com/MemPalace/mempalace) | `87ae502` | Local-first verbatim AI memory (`sqlite_exact`, 3-tool light MCP, temporal KG); audited for Antigravity JSONL & CJK tokenization gaps. | [Audit](./repos/MemPalace__mempalace.md) |
@@ -153,9 +159,11 @@ python3 scripts/check-kb.py
 | [`Tejashmakwana/motionmaxxing`](https://github.com/Tejashmakwana/motionmaxxing) | `8c8ec0f` | Empirical commercial motion anti-slop system (`4,288` human actions): bans `scale: 0`, locks `10f` median `softLand`, caps overshoot at `<= 8.8%`, and ships 4 automated verification scripts. | [Audit](./repos/Tejashmakwana__motionmaxxing.md) |
 | [`Tencent-Hunyuan/Hunyuan3D-2`](https://github.com/Tencent-Hunyuan/Hunyuan3D-2) | `f8db630` | Two-stage 3D generator pairing sharp-edge `ShapeVAE` + `FlashVDM` (`6 GB` VRAM) and CUDA PBR baking; documents `EU/UK/KR` territorial bans and `1M MAU` license limits. | [Audit](./repos/Tencent-Hunyuan__Hunyuan3D-2.md) |
 | [`addyosmani/agent-skills`](https://github.com/addyosmani/agent-skills) | `e997ac5` | MIT SDLC skill suite (`v0.6.18`) encoding 26 skills, reasoning-stripped verification, non-zero Semgrep/axe empty-scan gates, and 95% trajectory ratchet evals across 10+ hosts. | [Audit](./repos/addyosmani__agent-skills.md) |
+| [`ahujasid/mcp-for-blender`](https://github.com/ahujasid/mcp-for-blender) | `7f31a46` | Python TCP Blender MCP bridge (`localhost:9876`) with `50ms` `bpy.app.timers` main-thread draining, `BLENDER_MCP_SAFE_MODE=1` AST guard, and `DISABLE_TELEMETRY=true` opt-out. | [Audit](./repos/ahujasid__mcp-for-blender.md) |
 | [`artellblender/springbones`](https://github.com/artellblender/springbones) | `77ee0fb` | Single-file Blender spring-bone physics add-on using bone-parented anchor empties, semi-implicit Euler particles, `DAMPED_TRACK` / `COPY_LOCATION`, and `NLA Bake` export prep. | [Audit](./repos/artellblender__springbones.md) |
 | [`basicmachines-co/basic-memory`](https://github.com/basicmachines-co/basic-memory) | `9a99b36` | AGPL-3.0 Markdown knowledge graph & 17-tool MCP server with CJK `script_ngrams` FTS5, `sqlite-vec` hybrid search, and `watchfiles` sync. | [Audit](./repos/basicmachines-co__basic-memory.md) |
 | [`browser-use/video-use`](https://github.com/browser-use/video-use) | `43cfc56` | Conversational video-editing agent skill using audio-first word indexing, on-demand frame verification, and lossless FFmpeg segment assembly. | [Audit](./repos/browser-use__video-use.md) |
+| [`chongdashu/unreal-mcp`](https://github.com/chongdashu/unreal-mcp) | `4e5f00d` | Community UE 5.5–5.7 C++ TCP + FastMCP bridge; source audit uncovers `Buffer[8192]` 1-byte overflow, `Kill(true)` vs `Future.Get()` deadlock, and `compiled: true` false positives. | [Audit](./repos/chongdashu__unreal-mcp.md) |
 | [`danielboxer/UVgami`](https://github.com/danielboxer/UVgami) | `6f27f00` | Headless-isolated Blender UV unwrapper (`OPTCUTS`/`PARTUV`/`XATLAS`) with `no_bpy` workers and `TimerPump` workaround for `blender -b`. | [Audit](./repos/danielboxer__UVgami.md) |
 | [`drashyakuruwa/Google-I-O-2026-Journey`](https://github.com/drashyakuruwa/Google-I-O-2026-Journey) | `0a92c98` | Zero-asset React Three Fiber isometric 3D chronicle with a 13×13 grid, 10 parametric landmarks, timeline lighting, and Web Audio synth. | [Audit](./repos/drashyakuruwa__Google-I-O-2026-Journey.md) |
 | [`finiking/model-lab`](https://github.com/finiking/model-lab) | `71e379c` | Single-file WebGL A/B benchmark arena plus source audits of Chongqing 8D dioramas covering Metal ANGLE NaN guards and draw-call batching. | [Audit](./repos/finiking__model-lab.md) |

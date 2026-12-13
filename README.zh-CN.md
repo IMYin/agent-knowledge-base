@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![KB Lint](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml/badge.svg)](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml)
-![Coverage](https://img.shields.io/badge/KB-16%20专题指南%20%C2%B7%2019%20工程模式%20%C2%B7%2046%20源码剖析-teal)
+![Coverage](https://img.shields.io/badge/KB-17%20专题指南%20%C2%B7%2020%20工程模式%20%C2%B7%2049%20源码剖析-teal)
 
 面向 AI 编码智能体与软件工程师的**源码级工程知识库**：将绑定精确 Git Commit 与源码行号（`path#Lxx-Lyy`）的开源仓库解剖、常见踩坑边界与跨项目工程模式沉淀为可直接挂载复用的工程记忆体系。
 
@@ -131,9 +131,14 @@ python3 scripts/check-kb.py
 - **工程模式**：[Godot 4.7+ 零资产程序化世界、GPU 零回读浅水模拟与切镜安全 2× 运动模糊导出](./patterns/godot-procedural-world-and-gpu-simulation.md)
 - **源码剖析**：[`godotengine/godot`](./repos/godotengine__godot.md) · [`kanaworksai-hue/beach-sandbox`](./repos/kanaworksai-hue__beach-sandbox.md) · [`kanaworksai-hue/tobidasu`](./repos/kanaworksai-hue__tobidasu.md) · [`FFmpeg/FFmpeg`](./repos/FFmpeg__FFmpeg.md)
 
+### 17. Unreal Engine 5.8 实时编辑器 MCP、安全网与五闸门熔断
+- **专题指南**：[Unreal Engine 5.8 实时编辑器 MCP 防炸工程指南](./guides/unreal-engine-mcp-live-editor-workflow.md)
+- **工程模式**：[Unreal Engine 实时编辑器 MCP 操控、安全网与五闸门切片模式](./patterns/unreal-engine-mcp-live-editor-agent-workflow.md)
+- **源码剖析**：[`EpicGames/unreal-engine-skills-for-claude-code-plugin`](./repos/EpicGames__unreal-engine-skills-for-claude-code-plugin.md) · [`chongdashu/unreal-mcp`](./repos/chongdashu__unreal-mcp.md) · [`ahujasid/mcp-for-blender`](./repos/ahujasid__mcp-for-blender.md)
+
 ---
 
-## 已收录源码级仓库剖析（46 仓）
+## 已收录源码级仓库剖析（49 仓）
 
 | 开源仓库 | 审计 Commit | 一句话核心结论 | 详情 |
 |---|---|---|---|
@@ -141,6 +146,7 @@ python3 scripts/check-kb.py
 | [`2akouwu/reverify`](https://github.com/2akouwu/reverify) | `f32ea84` | 确定性工具裁决断言，账本与无摘要轮换抗幻觉 | [源码剖析](./repos/2akouwu__reverify.md) |
 | [`Donchitos/Claude-Code-Game-Studios`](https://github.com/Donchitos/Claude-Code-Game-Studios) | `abc0de7` | 49 角色配纯 Shell `40KB` 读档守门员、章节哈希增量回执与确定性回放 | [源码剖析](./repos/Donchitos__Claude-Code-Game-Studios.md) |
 | [`EL4CTEO/blender-skills`](https://github.com/EL4CTEO/blender-skills) | `e21818b` | 28 个 Blender 5.2+ 模块化技能：`@@JSON@@` 单行契约、`5.x` 迁移表与 `BVHTree` 接触表门禁 | [源码剖析](./repos/EL4CTEO__blender-skills.md) |
+| [`EpicGames/unreal-engine-skills-for-claude-code-plugin`](https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin) | `0e27bde` | Epic 官方 UE 5.8 实时编辑器 MCP 插件：`bEnableToolSearch=True` 3 元工具按需检索与 3 伴随技能 | [源码剖析](./repos/EpicGames__unreal-engine-skills-for-claude-code-plugin.md) |
 | [`FFmpeg/FFmpeg`](https://github.com/FFmpeg/FFmpeg) | `64b26fd` | 帧边界对齐、qsin 等功率交叉、Lanczos 与 NVENC/响度质检核心引擎 | [源码剖析](./repos/FFmpeg__FFmpeg.md) |
 | [`JuneYaooo/rea-video`](https://github.com/JuneYaooo/rea-video) | `0d0d1e1` | 确定性运动取证融合贝叶斯判源，沉淀分层 `VIDEO.md` | [源码剖析](./repos/JuneYaooo__rea-video.md) |
 | [`MemPalace/mempalace`](https://github.com/MemPalace/mempalace) | `87ae502` | 原话检索与 3 工具轻 MCP 出色，多宿主与中文检索需补丁 | [源码剖析](./repos/MemPalace__mempalace.md) |
@@ -151,9 +157,11 @@ python3 scripts/check-kb.py
 | [`Tejashmakwana/motionmaxxing`](https://github.com/Tejashmakwana/motionmaxxing) | `8c8ec0f` | 4,288 商业人类动作实证去机械系统：禁 `scale:0`、锁 `10f` 中位、`<=8.8%` 过冲与四重机检门禁 | [源码剖析](./repos/Tejashmakwana__motionmaxxing.md) |
 | [`Tencent-Hunyuan/Hunyuan3D-2`](https://github.com/Tencent-Hunyuan/Hunyuan3D-2) | `f8db630` | 两阶段 3D 生成：锐边 `ShapeVAE` + `FlashVDM` 与 CUDA 烘焙，附 `EU/UK/KR` 及 `1M MAU` 红线 | [源码剖析](./repos/Tencent-Hunyuan__Hunyuan3D-2.md) |
 | [`addyosmani/agent-skills`](https://github.com/addyosmani/agent-skills) | `e997ac5` | 26 套研发技能、剥离推理独立审查、防假绿门禁与 95% 棘轮评测 | [源码剖析](./repos/addyosmani__agent-skills.md) |
+| [`ahujasid/mcp-for-blender`](https://github.com/ahujasid/mcp-for-blender) | `7f31a46` | Blender Python TCP 实时桥：`50ms` `bpy.app.timers` 主线程排空、AST 安全模式与遥测关闭项 | [源码剖析](./repos/ahujasid__mcp-for-blender.md) |
 | [`artellblender/springbones`](https://github.com/artellblender/springbones) | `77ee0fb` | 单文件半隐式欧拉弹簧骨骼物理，用 `DAMPED_TRACK` 驱动披风并由 `NLA Bake` 导出 | [源码剖析](./repos/artellblender__springbones.md) |
 | [`basicmachines-co/basic-memory`](https://github.com/basicmachines-co/basic-memory) | `9a99b36` | 双向 Markdown 图谱扎实，默认英文向量与 AGPL-3.0 需防 | [源码剖析](./repos/basicmachines-co__basic-memory.md) |
 | [`browser-use/video-use`](https://github.com/browser-use/video-use) | `43cfc56` | 语音词级索引先定位再抽帧，FFmpeg 分段无损拼接剪辑 | [源码剖析](./repos/browser-use__video-use.md) |
+| [`chongdashu/unreal-mcp`](https://github.com/chongdashu/unreal-mcp) | `4e5f00d` | 社区 UE 5.5–5.7 C++ TCP 桥反面教材：8KB 栈越界、停服互锁与 `compiled: true` 静默假阳性 | [源码剖析](./repos/chongdashu__unreal-mcp.md) |
 | [`danielboxer/UVgami`](https://github.com/danielboxer/UVgami) | `6f27f00` | 零 `bpy` 隔离展 UV Worker（`OPTCUTS`/`PARTUV`/`XATLAS`）与 `blender -b` `TimerPump` 批处理方案 | [源码剖析](./repos/danielboxer__UVgami.md) |
 | [`drashyakuruwa/Google-I-O-2026-Journey`](https://github.com/drashyakuruwa/Google-I-O-2026-Journey) | `0a92c98` | 零资产 R3F 等轴测 3D 城，程序化建筑漫游技术母体 | [源码剖析](./repos/drashyakuruwa__Google-I-O-2026-Journey.md) |
 | [`finiking/model-lab`](https://github.com/finiking/model-lab) | `71e379c` | 单文件 3D 双盲评测台，拆解重庆沙盘零外链与渲染防坑 | [源码剖析](./repos/finiking__model-lab.md) |
