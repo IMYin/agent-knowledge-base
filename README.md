@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![KB Lint](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml/badge.svg)](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml)
-![Coverage](https://img.shields.io/badge/KB-17%20Guides%20%C2%B7%2020%20Patterns%20%C2%B7%2049%20Repo%20Audits-teal)
+![Coverage](https://img.shields.io/badge/KB-18%20Guides%20%C2%B7%2021%20Patterns%20%C2%B7%2050%20Repo%20Audits-teal)
 
 A source-verified engineering knowledge base for AI coding agents and engineers—distilling commit-anchored open-source repository audits, failure-mode postmortems, and cross-project architectural patterns into an agent-ready playbook.
 
@@ -138,9 +138,14 @@ python3 scripts/check-kb.py
 - **Pattern**: [Unreal Engine Live-Editor MCP, Blast-Radius Safety Nets & 5-Gate Vertical Slice](./patterns/unreal-engine-mcp-live-editor-agent-workflow.md)
 - **Audited Repos**: [`EpicGames/unreal-engine-skills-for-claude-code-plugin`](./repos/EpicGames__unreal-engine-skills-for-claude-code-plugin.md) · [`chongdashu/unreal-mcp`](./repos/chongdashu__unreal-mcp.md) · [`ahujasid/mcp-for-blender`](./repos/ahujasid__mcp-for-blender.md)
 
+### 18. AI 2D Pixel Character Sprite Sheets, Virtual-Grid DSP & Gait Physics QC
+- **Guide**: [AI 2D Pixel Character Sprite Sheet Pipeline: 2-Bone IK Mannequins, 2×4 Single-Pass, 10×10 Phase DSP & Physics QC](./guides/ai-2d-pixel-character-spritesheet-pipeline.md)
+- **Pattern**: [AI 2D Pixel Character Sprite Sheet & Anti-Boiling Pipeline](./patterns/ai-2d-pixel-character-spritesheet-and-anti-boiling-pipeline.md)
+- **Audited Repos**: [`cayden970207/nb3-pixel-character-craft`](./repos/cayden970207__nb3-pixel-character-craft.md) · [`patch-gg/pixelfx`](./repos/patch-gg__pixelfx.md)
+
 ---
 
-## Audited Repositories (49)
+## Audited Repositories (50)
 
 | Repository | Pinned Commit | Engineering Summary | Source Audit |
 |---|---|---|---|
@@ -163,6 +168,7 @@ python3 scripts/check-kb.py
 | [`artellblender/springbones`](https://github.com/artellblender/springbones) | `77ee0fb` | Single-file Blender spring-bone physics add-on using bone-parented anchor empties, semi-implicit Euler particles, `DAMPED_TRACK` / `COPY_LOCATION`, and `NLA Bake` export prep. | [Audit](./repos/artellblender__springbones.md) |
 | [`basicmachines-co/basic-memory`](https://github.com/basicmachines-co/basic-memory) | `9a99b36` | AGPL-3.0 Markdown knowledge graph & 17-tool MCP server with CJK `script_ngrams` FTS5, `sqlite-vec` hybrid search, and `watchfiles` sync. | [Audit](./repos/basicmachines-co__basic-memory.md) |
 | [`browser-use/video-use`](https://github.com/browser-use/video-use) | `43cfc56` | Conversational video-editing agent skill using audio-first word indexing, on-demand frame verification, and lossless FFmpeg segment assembly. | [Audit](./repos/browser-use__video-use.md) |
+| [`cayden970207/nb3-pixel-character-craft`](https://github.com/cayden970207/nb3-pixel-character-craft) | `8cacaba` | Zero-API local Python 2D pixel sprite-sheet pipeline pairing 4-tier gray 2-Bone IK mannequins, `2×4` single-pass cards, per-slot `10×10` phase + `3×3` median extraction, and gait-physics QC (`EXIT 2`). | [Audit](./repos/cayden970207__nb3-pixel-character-craft.md) |
 | [`chongdashu/unreal-mcp`](https://github.com/chongdashu/unreal-mcp) | `4e5f00d` | Community UE 5.5–5.7 C++ TCP + FastMCP bridge; source audit uncovers `Buffer[8192]` 1-byte overflow, `Kill(true)` vs `Future.Get()` deadlock, and `compiled: true` false positives. | [Audit](./repos/chongdashu__unreal-mcp.md) |
 | [`danielboxer/UVgami`](https://github.com/danielboxer/UVgami) | `6f27f00` | Headless-isolated Blender UV unwrapper (`OPTCUTS`/`PARTUV`/`XATLAS`) with `no_bpy` workers and `TimerPump` workaround for `blender -b`. | [Audit](./repos/danielboxer__UVgami.md) |
 | [`drashyakuruwa/Google-I-O-2026-Journey`](https://github.com/drashyakuruwa/Google-I-O-2026-Journey) | `0a92c98` | Zero-asset React Three Fiber isometric 3D chronicle with a 13×13 grid, 10 parametric landmarks, timeline lighting, and Web Audio synth. | [Audit](./repos/drashyakuruwa__Google-I-O-2026-Journey.md) |

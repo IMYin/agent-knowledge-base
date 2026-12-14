@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![KB Lint](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml/badge.svg)](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml)
-![Coverage](https://img.shields.io/badge/KB-17%20专题指南%20%C2%B7%2020%20工程模式%20%C2%B7%2049%20源码剖析-teal)
+![Coverage](https://img.shields.io/badge/KB-18%20专题指南%20%C2%B7%2021%20工程模式%20%C2%B7%2050%20源码剖析-teal)
 
 面向 AI 编码智能体与软件工程师的**源码级工程知识库**：将绑定精确 Git Commit 与源码行号（`path#Lxx-Lyy`）的开源仓库解剖、常见踩坑边界与跨项目工程模式沉淀为可直接挂载复用的工程记忆体系。
 
@@ -136,9 +136,14 @@ python3 scripts/check-kb.py
 - **工程模式**：[Unreal Engine 实时编辑器 MCP 操控、安全网与五闸门切片模式](./patterns/unreal-engine-mcp-live-editor-agent-workflow.md)
 - **源码剖析**：[`EpicGames/unreal-engine-skills-for-claude-code-plugin`](./repos/EpicGames__unreal-engine-skills-for-claude-code-plugin.md) · [`chongdashu/unreal-mcp`](./repos/chongdashu__unreal-mcp.md) · [`ahujasid/mcp-for-blender`](./repos/ahujasid__mcp-for-blender.md)
 
+### 18. AI 2D 像素角色精灵表、虚拟块格 DSP 与步态物理门禁
+- **专题指南**：[AI 2D 像素角色精灵表工程指南：4 阶灰白模、2×4 单次整周期、10×10 相位 DSP 与步态物理门禁](./guides/ai-2d-pixel-character-spritesheet-pipeline.md)
+- **工程模式**：[AI 2D 像素角色精灵表、虚拟块格提取与步态物理门禁模式](./patterns/ai-2d-pixel-character-spritesheet-and-anti-boiling-pipeline.md)
+- **源码剖析**：[`cayden970207/nb3-pixel-character-craft`](./repos/cayden970207__nb3-pixel-character-craft.md) · [`patch-gg/pixelfx`](./repos/patch-gg__pixelfx.md)
+
 ---
 
-## 已收录源码级仓库剖析（49 仓）
+## 已收录源码级仓库剖析（50 仓）
 
 | 开源仓库 | 审计 Commit | 一句话核心结论 | 详情 |
 |---|---|---|---|
@@ -161,6 +166,7 @@ python3 scripts/check-kb.py
 | [`artellblender/springbones`](https://github.com/artellblender/springbones) | `77ee0fb` | 单文件半隐式欧拉弹簧骨骼物理，用 `DAMPED_TRACK` 驱动披风并由 `NLA Bake` 导出 | [源码剖析](./repos/artellblender__springbones.md) |
 | [`basicmachines-co/basic-memory`](https://github.com/basicmachines-co/basic-memory) | `9a99b36` | 双向 Markdown 图谱扎实，默认英文向量与 AGPL-3.0 需防 | [源码剖析](./repos/basicmachines-co__basic-memory.md) |
 | [`browser-use/video-use`](https://github.com/browser-use/video-use) | `43cfc56` | 语音词级索引先定位再抽帧，FFmpeg 分段无损拼接剪辑 | [源码剖析](./repos/browser-use__video-use.md) |
+| [`cayden970207/nb3-pixel-character-craft`](https://github.com/cayden970207/nb3-pixel-character-craft) | `8cacaba` | 零 API 本地 Python 2D 像素精灵表管线：4 阶灰 2-Bone IK 白模、`2×4` 单次整周期、`10×10` 相位提取与步态物理 QC | [源码剖析](./repos/cayden970207__nb3-pixel-character-craft.md) |
 | [`chongdashu/unreal-mcp`](https://github.com/chongdashu/unreal-mcp) | `4e5f00d` | 社区 UE 5.5–5.7 C++ TCP 桥反面教材：8KB 栈越界、停服互锁与 `compiled: true` 静默假阳性 | [源码剖析](./repos/chongdashu__unreal-mcp.md) |
 | [`danielboxer/UVgami`](https://github.com/danielboxer/UVgami) | `6f27f00` | 零 `bpy` 隔离展 UV Worker（`OPTCUTS`/`PARTUV`/`XATLAS`）与 `blender -b` `TimerPump` 批处理方案 | [源码剖析](./repos/danielboxer__UVgami.md) |
 | [`drashyakuruwa/Google-I-O-2026-Journey`](https://github.com/drashyakuruwa/Google-I-O-2026-Journey) | `0a92c98` | 零资产 R3F 等轴测 3D 城，程序化建筑漫游技术母体 | [源码剖析](./repos/drashyakuruwa__Google-I-O-2026-Journey.md) |
