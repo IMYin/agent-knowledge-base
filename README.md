@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![KB Lint](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml/badge.svg)](https://github.com/IMYin/agent-knowledge-base/actions/workflows/kb-lint.yml)
-![Coverage](https://img.shields.io/badge/KB-18%20Guides%20%C2%B7%2021%20Patterns%20%C2%B7%2050%20Repo%20Audits-teal)
+![Coverage](https://img.shields.io/badge/KB-19%20Guides%20%C2%B7%2022%20Patterns%20%C2%B7%2055%20Repo%20Audits-teal)
 
 A source-verified engineering knowledge base for AI coding agents and engineers—distilling commit-anchored open-source repository audits, failure-mode postmortems, and cross-project architectural patterns into an agent-ready playbook.
 
@@ -143,9 +143,14 @@ python3 scripts/check-kb.py
 - **Pattern**: [AI 2D Pixel Character Sprite Sheet & Anti-Boiling Pipeline](./patterns/ai-2d-pixel-character-spritesheet-and-anti-boiling-pipeline.md)
 - **Audited Repos**: [`cayden970207/nb3-pixel-character-craft`](./repos/cayden970207__nb3-pixel-character-craft.md) · [`patch-gg/pixelfx`](./repos/patch-gg__pixelfx.md)
 
+### 19. Agentic Reverse Engineering, Evidence Workspace & Anti-Self-Grading Loop
+- **Guide**: [Agentic Reverse Engineering & Reverify Loop: 4+1 Hot-Cold Routing, 9-File Evidence Workspace, CORE 0.0 Anti-Gaming & Two-Tier Decompilation](./guides/agentic-reverse-engineering-and-reverify-loop.md)
+- **Pattern**: [Agentic Reverse Engineering, Evidence Workspace & Reverify Loop](./patterns/agentic-reverse-engineering-evidence-workspace-and-reverify-loop.md)
+- **Audited Repos**: [`morluto/rea`](./repos/morluto__rea.md) · [`aicodeking/leanrea`](./repos/aicodeking__leanrea.md) · [`2akouwu/reverify`](./repos/2akouwu__reverify.md) · [`vgrichina/re-skill`](./repos/vgrichina__re-skill.md) · [`MG1937/ASC`](./repos/MG1937__ASC.md) · [`skylot/jadx`](./repos/skylot__jadx.md)
+
 ---
 
-## Audited Repositories (50)
+## Audited Repositories (55)
 
 | Repository | Pinned Commit | Engineering Summary | Source Audit |
 |---|---|---|---|
@@ -156,6 +161,7 @@ python3 scripts/check-kb.py
 | [`EpicGames/unreal-engine-skills-for-claude-code-plugin`](https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin) | `0e27bde` | Official MIT UE 5.8 live-editor MCP plugin collapsing 300+ `AllToolsets` tools into 3 meta-tools (`bEnableToolSearch=True`), plus `create-toolset` and `unreal-skill` workflows. | [Audit](./repos/EpicGames__unreal-engine-skills-for-claude-code-plugin.md) |
 | [`FFmpeg/FFmpeg`](https://github.com/FFmpeg/FFmpeg) | `64b26fd` | Core multimedia engine powering frame-boundary cuts, `qsin` crossfades, Lanczos scaling, `h264_nvenc` piping, EBU R128 loudness QA, and `tmix` motion blur. | [Audit](./repos/FFmpeg__FFmpeg.md) |
 | [`JuneYaooo/rea-video`](https://github.com/JuneYaooo/rea-video) | `0d0d1e1` | Video-forensics planner fusing kinematics checks and Bayesian VLM scoring to classify 11 visual sources into tiered `VIDEO.md` packs. | [Audit](./repos/JuneYaooo__rea-video.md) |
+| [`MG1937/ASC`](https://github.com/MG1937/ASC) | `7f25520` | Zero-cache sub-second Android APK/DEX fast scout (`mmap` ZIP central directory + prefix Deflate + MUTF-8 binary search) locating classes in ~100MB RAM. | [Audit](./repos/MG1937__ASC.md) |
 | [`MemPalace/mempalace`](https://github.com/MemPalace/mempalace) | `87ae502` | Local-first verbatim AI memory (`sqlite_exact`, 3-tool light MCP, temporal KG); audited for Antigravity JSONL & CJK tokenization gaps. | [Audit](./repos/MemPalace__mempalace.md) |
 | [`MengTo/Skills`](https://github.com/MengTo/Skills) | `8b526e8` | 223 Markdown frontend and motion skills enforcing anti-slop subtraction gates, quantitative design tokens, and sandboxed demo checks. | [Audit](./repos/MengTo__Skills.md) |
 | [`NiazMorshed2007/reanimate`](https://github.com/NiazMorshed2007/reanimate) | `3f7a55a` | Frame-accurate web and WebGL motion-cloning skill combining deterministic virtual clocks, 5 engine scene probes, easing fits, and pixel QA. | [Audit](./repos/NiazMorshed2007__reanimate.md) |
@@ -164,6 +170,7 @@ python3 scripts/check-kb.py
 | [`Tejashmakwana/motionmaxxing`](https://github.com/Tejashmakwana/motionmaxxing) | `8c8ec0f` | Empirical commercial motion anti-slop system (`4,288` human actions): bans `scale: 0`, locks `10f` median `softLand`, caps overshoot at `<= 8.8%`, and ships 4 automated verification scripts. | [Audit](./repos/Tejashmakwana__motionmaxxing.md) |
 | [`Tencent-Hunyuan/Hunyuan3D-2`](https://github.com/Tencent-Hunyuan/Hunyuan3D-2) | `f8db630` | Two-stage 3D generator pairing sharp-edge `ShapeVAE` + `FlashVDM` (`6 GB` VRAM) and CUDA PBR baking; documents `EU/UK/KR` territorial bans and `1M MAU` license limits. | [Audit](./repos/Tencent-Hunyuan__Hunyuan3D-2.md) |
 | [`addyosmani/agent-skills`](https://github.com/addyosmani/agent-skills) | `e997ac5` | MIT SDLC skill suite (`v0.6.18`) encoding 26 skills, reasoning-stripped verification, non-zero Semgrep/axe empty-scan gates, and 95% trajectory ratchet evals across 10+ hosts. | [Audit](./repos/addyosmani__agent-skills.md) |
+| [`aicodeking/leanrea`](https://github.com/aicodeking/leanrea) | `09ba4aa` | Zero-MCP 66-line CLI reverse-engineering skill cutting context tokens by `-60%`, turns by `-56%`, and latency by `-38%` via single-turn POSIX aggregation. | [Audit](./repos/aicodeking__leanrea.md) |
 | [`ahujasid/mcp-for-blender`](https://github.com/ahujasid/mcp-for-blender) | `7f31a46` | Python TCP Blender MCP bridge (`localhost:9876`) with `50ms` `bpy.app.timers` main-thread draining, `BLENDER_MCP_SAFE_MODE=1` AST guard, and `DISABLE_TELEMETRY=true` opt-out. | [Audit](./repos/ahujasid__mcp-for-blender.md) |
 | [`artellblender/springbones`](https://github.com/artellblender/springbones) | `77ee0fb` | Single-file Blender spring-bone physics add-on using bone-parented anchor empties, semi-implicit Euler particles, `DAMPED_TRACK` / `COPY_LOCATION`, and `NLA Bake` export prep. | [Audit](./repos/artellblender__springbones.md) |
 | [`basicmachines-co/basic-memory`](https://github.com/basicmachines-co/basic-memory) | `9a99b36` | AGPL-3.0 Markdown knowledge graph & 17-tool MCP server with CJK `script_ngrams` FTS5, `sqlite-vec` hybrid search, and `watchfiles` sync. | [Audit](./repos/basicmachines-co__basic-memory.md) |
@@ -188,6 +195,7 @@ python3 scripts/check-kb.py
 | [`kanaworksai-hue/tobidasu`](https://github.com/kanaworksai-hue/tobidasu) | `b3edd8f` | Dual-state `ArrayMesh` 2D-to-3D `TileMapLayer` pop-up diorama plugin encoding `VERTEX`/`CUSTOM0` with `UV_INSET=0.02px` and half-pixel MSAA bleed clamps. | [Audit](./repos/kanaworksai-hue__tobidasu.md) |
 | [`karpathy/llm-council`](https://github.com/karpathy/llm-council) | `92e1fcc` | Karpathy's 3-stage LLM council (FastAPI + React + OpenRouter); audit flags missing Stage 2 shuffling/self-eval filter and Stage 3 name leaks. | [Audit](./repos/karpathy__llm-council.md) |
 | [`kwatcharasupat/bandit-v2`](https://github.com/kwatcharasupat/bandit-v2) | `d5563d9` | 64-band cinematic 3-stem (speech/music/sfx) audio separator with SeqBand RNNs; Apache-2.0 code paired with CC BY-SA 4.0 weights. | [Audit](./repos/kwatcharasupat__bandit-v2.md) |
+| [`morluto/rea`](https://github.com/morluto/rea) | `cb7627e` | Content-addressed (`ev_<sha256>`) reverse-engineering MCP server with `hot-cold` 4+1 tool discovery, `ResidualUnknown` chains, and streaming UTF-16 pagination. | [Audit](./repos/morluto__rea.md) |
 | [`motion-canvas/motion-canvas`](https://github.com/motion-canvas/motion-canvas) | `7b91435` | Procedural 2D Canvas animation engine pairing TS generator coroutines (`time`/`fixedTime` dual tracks) with direct RGBA `rawvideo` FFmpeg piping. | [Audit](./repos/motion-canvas__motion-canvas.md) |
 | [`mrdoob/three.js`](https://github.com/mrdoob/three.js) | `940edbc` | JavaScript 3D engine offering ping-pong animation mixers, glTF spline interpolation, and WebGL2/WebGPU backends for deterministic code films. | [Audit](./repos/mrdoob__three.js.md) |
 | [`patch-gg/pixelfx`](https://github.com/patch-gg/pixelfx) | `5294518` | Dual-`Uint32Array` CPU pixel VFX rasterizer pairing `4×4` Bayer hard dithering, `12fps` stepped IK rigs, `120Hz` physics substeps, and automated pixel QA gates. | [Audit](./repos/patch-gg__pixelfx.md) |
@@ -195,7 +203,9 @@ python3 scripts/check-kb.py
 | [`remotion-dev/remotion`](https://github.com/remotion-dev/remotion) | `53975c8` | Deterministic React video engine mapping frames to pure trees via `useCurrentFrame`, `mulberry32`, `delayRender` barriers, and Rust/FFmpeg. | [Audit](./repos/remotion-dev__remotion.md) |
 | [`rough-stuff/rough`](https://github.com/rough-stuff/rough) | `56a2762` | Backend-agnostic sketchy vector IR (`RoughGenerator -> OpSet[]`) for double-stroke hand-drawn primitives and deterministic `8fps` boiling ink lines. | [Audit](./repos/rough-stuff__rough.md) |
 | [`sarpstar/cinecode`](https://github.com/sarpstar/cinecode) | `c8a3e75` | Zero-dependency CDP capture harness with `k->0->k` SHA `--verify` determinism gate, staggered headless rendering, BT.709 & `-14 LUFS` mastering. | [Audit](./repos/sarpstar__cinecode.md) |
+| [`skylot/jadx`](https://github.com/skylot/jadx) | `32290b9` | Production Android DEX-to-Java decompiler featuring dominance-frontier SSA, `RegionMaker`, `-r --single-class` targeted mode, and `JadxZipSecurity` guards. | [Audit](./repos/skylot__jadx.md) |
 | [`trycua/cua`](https://github.com/trycua/cua) | `3ba6c9d` | MIT Rust background computer-use driver (`libs/cua-driver`) with AX RPC + SkyLight SPI input, `250`-node `since:"latest"` diffs, 64-step `run_steps`, zero-IO QuickJS sandbox, and UniFFI SDKs. | [Audit](./repos/trycua__cua.md) |
+| [`vgrichina/re-skill`](https://github.com/vgrichina/re-skill) | `64c3bff` | Domain-agnostic 9-file reverse-engineering workspace skill enforcing 2–3 step live notes, 10-step `dead_ends.md` circuit breaking, and checker mutation self-tests. | [Audit](./repos/vgrichina__re-skill.md) |
 | [`wrong-nebula/forma`](https://github.com/wrong-nebula/forma) | `d968380` | `1.7 MB` pure-Rust (`GPL-3.0-or-later`) headless polyhedral 3D engine delivering `4 ms` watertight `.glb` / 4-view blueprints, semantic selectors, and transactional manifold rollback. | [Audit](./repos/wrong-nebula__forma.md) |
 | [`xikhar/papercraft`](https://github.com/xikhar/papercraft) | `30e9aaf` | Agent skill building Three.js r187 pop-up papercraft worlds (matte BRDF, `FlapSpring` hinges, PCSS shadows) rendered via Playwright WebCodecs. | [Audit](./repos/xikhar__papercraft.md) |
 | [`xinntao/Real-ESRGAN`](https://github.com/xinntao/Real-ESRGAN) | `a4abfb2` | Blind super-resolution framework with `SRVGGNetCompact`, DNI denoising interpolation, Py3.12 runtime shims, and in-VRAM 4K downscaling. | [Audit](./repos/xinntao__Real-ESRGAN.md) |
